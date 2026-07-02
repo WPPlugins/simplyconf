@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunksimplyconf=self.webpackChunksimplyconf||[]).push([[206],{37206:(e,s,n)=>{n.r(s),n.d(s,{clearReviews:()=>c});var c=function(){return{type:"reviews/noop"}}}}]);
