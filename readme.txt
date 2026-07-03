@@ -3,7 +3,7 @@ Contributors: kevonadonis
 Tags: conference, academic, abstracts, peer-review, submissions
 Requires at least: 5.0
 Tested up to: 7.0
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -108,6 +108,10 @@ Yes. Visit [simplyconf.com](https://simplyconf.com) for the managed hosted versi
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix - Default event settings are now seeded correctly on activation. The `seed/` data was missing from the packaged plugin, which caused a PHP warning ("unexpected output during activation") and left new events without their default settings.
+* Hardening - The settings seeder now fails gracefully if the seed file is unavailable.
+
 = 1.0.0 =
 * Initial release
 * Event management with configurable settings
@@ -123,6 +127,9 @@ Yes. Visit [simplyconf.com](https://simplyconf.com) for the managed hosted versi
 * Internationalization support
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Fixes default settings not being seeded on activation (and the related activation warning). Recommended for all users.
 
 = 1.0.0 =
 Initial release of SimplyConf.

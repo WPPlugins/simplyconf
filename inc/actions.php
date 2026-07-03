@@ -8,9 +8,13 @@ function simplyconf_load_default_settings( $event_id ) {
 	$settings_tbl = SimplyConf_DB::get_table('settings');
 
 	// load default abs settings form for this event
+	$seed_file = SIMPLYCONF_PATH . 'seed/default.settings.json';
 	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reading local file, not remote URL.
-	$setting_seed = file_get_contents( SIMPLYCONF_PATH . 'seed/default.settings.json' );
+	$setting_seed = is_readable( $seed_file ) ? file_get_contents( $seed_file ) : '';
 	$settings     = json_decode( $setting_seed, true );
+	if ( ! is_array( $settings ) ) {
+		return;
+	}
 	foreach ($settings as $key => $setting) {
 		$wpdb->insert(
 			$settings_tbl,
@@ -65,9 +69,13 @@ function simplyconf_add_missing_settings( $event_id = null ) {
 	}
 
 	// Load the default settings from seed file
+	$seed_file = SIMPLYCONF_PATH . 'seed/default.settings.json';
 	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reading local file, not remote URL.
-	$setting_seed     = file_get_contents( SIMPLYCONF_PATH . 'seed/default.settings.json' );
+	$setting_seed     = is_readable( $seed_file ) ? file_get_contents( $seed_file ) : '';
 	$default_settings = json_decode( $setting_seed, true );
+	if ( ! is_array( $default_settings ) ) {
+		return;
+	}
 
 	foreach ($event_ids as $eid) {
 		// Get existing setting names for this event
