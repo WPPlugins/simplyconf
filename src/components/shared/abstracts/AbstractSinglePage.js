@@ -1,6 +1,7 @@
 import { CheckCircleOutlined, FileAddOutlined } from '@ant-design/icons';
 import useAbstractFormState from '@hooks/useAbstractFormState';
 import AuthorManagement from '@shared/abstracts/AuthorManagement';
+import CountLabel from '@shared/abstracts/CountLabel';
 import DocumentsStep from '@shared/attachments/DocumentsStep';
 import ConditionalCustomFields from '@shared/customFields/ConditionalCustomFields';
 import SaveStatusIndicator from '@shared/SaveStatusIndicator';
@@ -31,6 +32,13 @@ const stripHtmlTags = (html) => {
 	if (!html) return '';
 	return html.replace(/<[^>]*>/g, '');
 };
+
+// Plain-text word count for the title field
+const countWords = (text) =>
+	(text || '')
+		.trim()
+		.split(/\s+/)
+		.filter((w) => w.length > 0).length;
 
 const AbstractSinglePage = ({ abstractId: propAbstractId }) => {
 	const {
@@ -65,6 +73,8 @@ const AbstractSinglePage = ({ abstractId: propAbstractId }) => {
 		isAuthorsEnabled,
 		useWYSIWYGEditor,
 		maxCharacterCount,
+		maxTitleCount,
+		countMode,
 		draftStatus,
 		isEditingLocked,
 		saveStatus,
@@ -197,8 +207,11 @@ const AbstractSinglePage = ({ abstractId: propAbstractId }) => {
 								>
 									<Input
 										data-testid='abstract-title-input'
-										maxLength={255}
-										showCount
+										maxLength={
+											countMode === 'word'
+												? 255
+												: Math.min(maxTitleCount || 255, 255)
+										}
 										value={abstractData.title || ''}
 										onChange={(e) => {
 											const value = e.target.value;
@@ -208,13 +221,23 @@ const AbstractSinglePage = ({ abstractId: propAbstractId }) => {
 										}}
 									/>
 								</Form.Item>
+								<CountLabel
+									words={countWords(abstractData.title)}
+									characters={(abstractData.title || '').length}
+									max={
+										countMode === 'word'
+											? maxTitleCount
+											: Math.min(maxTitleCount || 255, 255)
+									}
+									mode={countMode}
+								/>
 							</Card>
 
 							{/* Description */}
 							<Card style={{ marginBottom: 16 }}>
 								<Text strong style={{ display: 'block', marginBottom: 8 }}>
 									{sprintf(
-										__('%s Description', 'simplyconf'),
+										__('%s Text', 'simplyconf'),
 										getTerm('abstract', 1)
 									)}
 								</Text>
@@ -228,12 +251,13 @@ const AbstractSinglePage = ({ abstractId: propAbstractId }) => {
 											<WYSIWYGEditor
 												value={abstractData.description || ''}
 												placeholder={sprintf(
-													__('Enter %s description...', 'simplyconf'),
+													__('Enter %s text...', 'simplyconf'),
 													getTerm('abstract', 1).toLowerCase()
 												)}
 												disabled={isEditingLocked}
 												minHeight={300}
 												maxLength={maxCharacterCount}
+												countMode={countMode}
 												showCharCount={true}
 												onChange={(value) => {
 													const plainText = getPlainTextFromHTML(value);
@@ -252,19 +276,12 @@ const AbstractSinglePage = ({ abstractId: propAbstractId }) => {
 													}));
 												}}
 											/>
-											<div
-												style={{
-													textAlign: 'right',
-													marginTop: 4,
-													fontSize: '12px',
-													color: '#666',
-												}}
-											>
-												{descriptionStats.words} {__('words', 'simplyconf')} •{' '}
-												{descriptionStats.characters}
-												{maxCharacterCount ? ` / ${maxCharacterCount}` : ''}{' '}
-												{__('characters', 'simplyconf')}
-											</div>
+											<CountLabel
+												words={descriptionStats.words}
+												characters={descriptionStats.characters}
+												max={maxCharacterCount}
+												mode={countMode}
+											/>
 										</>
 									) : (
 										<>
@@ -272,15 +289,14 @@ const AbstractSinglePage = ({ abstractId: propAbstractId }) => {
 												data-testid='abstract-description-input'
 												rows={8}
 												value={stripHtmlTags(abstractData.description || '')}
-												maxLength={maxCharacterCount}
+												maxLength={
+													countMode === 'word' ? undefined : maxCharacterCount
+												}
 												onChange={(e) => {
 													const value = e.target.value;
 													setDescriptionStats({
 														characters: value.length,
-														words: value
-															.trim()
-															.split(/\s+/)
-															.filter((w) => w.length > 0).length,
+														words: countWords(value),
 													});
 													form.setFieldValue('description', value);
 													setAbstractData((prev) => ({
@@ -293,19 +309,12 @@ const AbstractSinglePage = ({ abstractId: propAbstractId }) => {
 													}));
 												}}
 											/>
-											<div
-												style={{
-													textAlign: 'right',
-													marginTop: 4,
-													fontSize: '12px',
-													color: '#666',
-												}}
-											>
-												{descriptionStats.words} {__('words', 'simplyconf')} •{' '}
-												{descriptionStats.characters}
-												{maxCharacterCount ? ` / ${maxCharacterCount}` : ''}{' '}
-												{__('characters', 'simplyconf')}
-											</div>
+											<CountLabel
+												words={descriptionStats.words}
+												characters={descriptionStats.characters}
+												max={maxCharacterCount}
+												mode={countMode}
+											/>
 										</>
 									)}
 								</Form.Item>

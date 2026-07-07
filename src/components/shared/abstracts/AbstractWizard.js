@@ -2,6 +2,7 @@ import { CheckCircleOutlined, FileAddOutlined } from '@ant-design/icons';
 import useAbstractFormState from '@hooks/useAbstractFormState';
 import AbstractView from '@shared/abstracts/AbstractView';
 import AuthorManagement from '@shared/abstracts/AuthorManagement';
+import CountLabel from '@shared/abstracts/CountLabel';
 import DocumentsStep from '@shared/attachments/DocumentsStep';
 import ConditionalCustomFields from '@shared/customFields/ConditionalCustomFields';
 import SaveStatusIndicator from '@shared/SaveStatusIndicator';
@@ -37,6 +38,13 @@ const stripHtmlTags = (html) => {
 	if (!html) return '';
 	return html.replace(/<[^>]*>/g, '');
 };
+
+// Plain-text word count for the title field
+const countWords = (text) =>
+	(text || '')
+		.trim()
+		.split(/\s+/)
+		.filter((w) => w.length > 0).length;
 
 const AbstractWizard = ({ abstractId: propAbstractId }) => {
 	const dispatch = useDispatch();
@@ -80,6 +88,8 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 		isAuthorsEnabled,
 		useWYSIWYGEditor,
 		maxCharacterCount,
+		maxTitleCount,
+		countMode,
 		draftStatus,
 		submittedStatus,
 		initialStatus,
@@ -248,8 +258,11 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 					>
 						<Input
 							data-testid='abstract-title-input'
-							maxLength={255}
-							showCount
+							maxLength={
+								countMode === 'word'
+									? 255
+									: Math.min(maxTitleCount || 255, 255)
+							}
 							value={abstractData.title || ''}
 							onChange={(e) => {
 								const value = e.target.value;
@@ -258,11 +271,21 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 								setFormData((prev) => ({ ...prev, title: value }));
 							}}
 						/>
+						<CountLabel
+							words={countWords(abstractData.title)}
+							characters={(abstractData.title || '').length}
+							max={
+								countMode === 'word'
+									? maxTitleCount
+									: Math.min(maxTitleCount || 255, 255)
+							}
+							mode={countMode}
+						/>
 					</Form.Item>
 					<Form.Item
 						name='description'
 						label={sprintf(
-							__('%s Description', 'simplyconf'),
+							__('%s Text', 'simplyconf'),
 							getTerm('abstract', 1)
 						)}
 						rules={[{ required: true }]}
@@ -272,12 +295,13 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 								<WYSIWYGEditor
 									value={abstractData.description || ''}
 									placeholder={sprintf(
-										__('Enter %s description...', 'simplyconf'),
+										__('Enter %s text...', 'simplyconf'),
 										getTerm('abstract', 1).toLowerCase()
 									)}
 									disabled={isEditingLocked}
 									minHeight={250}
 									maxLength={maxCharacterCount}
+									countMode={countMode}
 									showCharCount={true}
 									onChange={(value) => {
 										const plainText = getPlainTextFromHTML(value);
@@ -293,19 +317,12 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 										setFormData((prev) => ({ ...prev, description: value }));
 									}}
 								/>
-								<div
-									style={{
-										textAlign: 'right',
-										marginTop: 4,
-										fontSize: '12px',
-										color: '#666',
-									}}
-								>
-									{descriptionStats.words} {__('words', 'simplyconf')} •{' '}
-									{descriptionStats.characters}
-									{maxCharacterCount ? ` / ${maxCharacterCount}` : ''}{' '}
-									{__('characters', 'simplyconf')}
-								</div>
+								<CountLabel
+									words={descriptionStats.words}
+									characters={descriptionStats.characters}
+									max={maxCharacterCount}
+									mode={countMode}
+								/>
 							</>
 						) : (
 							<>
@@ -313,15 +330,14 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 									data-testid='abstract-description-input'
 									rows={6}
 									value={stripHtmlTags(abstractData.description || '')}
-									maxLength={maxCharacterCount}
+									maxLength={
+										countMode === 'word' ? undefined : maxCharacterCount
+									}
 									onChange={(e) => {
 										const value = e.target.value;
 										setDescriptionStats({
 											characters: value.length,
-											words: value
-												.trim()
-												.split(/\s+/)
-												.filter((w) => w.length > 0).length,
+											words: countWords(value),
 										});
 										form.setFieldValue('description', value);
 										setAbstractData((prev) => ({
@@ -331,19 +347,12 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 										setFormData((prev) => ({ ...prev, description: value }));
 									}}
 								/>
-								<div
-									style={{
-										textAlign: 'right',
-										marginTop: 4,
-										fontSize: '12px',
-										color: '#666',
-									}}
-								>
-									{descriptionStats.words} {__('words', 'simplyconf')} •{' '}
-									{descriptionStats.characters}
-									{maxCharacterCount ? ` / ${maxCharacterCount}` : ''}{' '}
-									{__('characters', 'simplyconf')}
-								</div>
+								<CountLabel
+									words={descriptionStats.words}
+									characters={descriptionStats.characters}
+									max={maxCharacterCount}
+									mode={countMode}
+								/>
 							</>
 						)}
 					</Form.Item>

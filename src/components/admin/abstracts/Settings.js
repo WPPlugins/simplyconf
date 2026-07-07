@@ -38,12 +38,12 @@ const AbstractSettingsPanel = () => (
 						<Col flex='auto'>
 							<div>
 								<Text strong>
-									{__('Enable Abstract Description', 'simplyconf')}
+									{__('Enable Abstract Text', 'simplyconf')}
 								</Text>
 								<div>
 									<Text type='secondary' style={{ fontSize: '12px' }}>
 										{__(
-											'Allow users to enter a description/abstract content',
+											'Allow users to enter the abstract text/content',
 											'simplyconf'
 										)}
 									</Text>
@@ -93,15 +93,68 @@ const AbstractSettingsPanel = () => (
 				</Card>
 			</Col>
 			<Col xs={24} md={12}>
+				<Card key='count_mode' className='simplyconf-settings-card'>
+					<Row justify='space-between' align='middle'>
+						<Col flex='auto'>
+							<div>
+								<Text strong>{__('Count Mode', 'simplyconf')}</Text>
+								<div>
+									<Text type='secondary' style={{ fontSize: '12px' }}>
+										{__(
+											'Measure the abstract text limit in characters or words',
+											'simplyconf'
+										)}
+									</Text>
+								</div>
+							</div>
+						</Col>
+						<Col style={{ minWidth: '150px' }}>
+							<Form.Item name='count_mode' style={{ marginBottom: 0 }}>
+								<Select>
+									<Option value='character'>
+										{__('Characters', 'simplyconf')}
+									</Option>
+									<Option value='word'>{__('Words', 'simplyconf')}</Option>
+								</Select>
+							</Form.Item>
+						</Col>
+					</Row>
+				</Card>
+			</Col>
+			<Col xs={24} md={12}>
+				<Card key='title_count' className='simplyconf-settings-card'>
+					<Row justify='space-between' align='middle'>
+						<Col flex='auto'>
+							<div>
+								<Text strong>{__('Abstract Title Limit', 'simplyconf')}</Text>
+								<div>
+									<Text type='secondary' style={{ fontSize: '12px' }}>
+										{__(
+											'Maximum characters or words in the abstract title (max 255 characters)',
+											'simplyconf'
+										)}
+									</Text>
+								</div>
+							</div>
+						</Col>
+						<Col style={{ minWidth: '150px' }}>
+							<Form.Item name='title_count' style={{ marginBottom: 0 }}>
+								<InputNumber min={5} max={255} style={{ width: '100%' }} />
+							</Form.Item>
+						</Col>
+					</Row>
+				</Card>
+			</Col>
+			<Col xs={24} md={12}>
 				<Card key='chars_count' className='simplyconf-settings-card'>
 					<Row justify='space-between' align='middle'>
 						<Col flex='auto'>
 							<div>
-								<Text strong>{__('Character Count Limit', 'simplyconf')}</Text>
+								<Text strong>{__('Abstract Text Limit', 'simplyconf')}</Text>
 								<div>
 									<Text type='secondary' style={{ fontSize: '12px' }}>
 										{__(
-											'Maximum number of characters allowed in abstract description',
+											'Maximum characters or words allowed in the abstract text (per the count mode)',
 											'simplyconf'
 										)}
 									</Text>

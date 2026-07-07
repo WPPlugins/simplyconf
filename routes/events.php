@@ -205,18 +205,43 @@ class SimplyConf_Event_Routes {
 			return new WP_Error('invalid_event_id', 'Could not locate event id', array( 'status' => 404 ));
 		}
 
-		// Allowlist of columns that callers may update
+		// Allowlist of columns callers may update. MUST mirror the events schema
+		// (inc/db.php): a real column missing here is silently dropped from edits
+		// (that's why deadlines / requires_reg_fee / the address fields stopped
+		// saving), and a non-column present here would make $wpdb->update fail
+		// the WHOLE row if a caller ever sent it. Excludes event_id (PK) and the
+		// system-managed created/modified.
 		$allowed_fields = array(
-			'name', 'initials', 'description', 'address', 'city', 'country',
-			'start_date', 'end_date', 'submission_start', 'submission_end',
-			'website', 'contact_email', 'status', 'default', 'timezone',
-			'max_submissions', 'allow_multiple_submissions',
+			'name', 'initials', 'description',
+			'address', 'street_address', 'city', 'state_province',
+			'postal_code', 'country',
+			'start_date', 'end_date', 'deadline', 'review_deadline',
+			'requires_reg_fee', 'default', 'status',
 		);
+
+		// Per-column typing. Date columns are nullable — a cleared value must be
+		// NULL, not the '' sanitize_text_field() yields (which errors on a DATE
+		// column under strict SQL). Boolean/int columns are tinyint — '' would
+		// likewise error, so coerce them to 0/1/int.
+		$date_fields = array( 'start_date', 'end_date', 'deadline', 'review_deadline' );
+		$bool_fields = array( 'requires_reg_fee', 'default' );
+		$int_fields  = array( 'status' );
 
 		$data = array();
 		foreach ($allowed_fields as $field) {
-			if (array_key_exists($field, $payload)) {
-				$data[ $field ] = sanitize_text_field($payload[ $field ]);
+			if ( ! array_key_exists($field, $payload)) {
+				continue;
+			}
+			$raw = $payload[ $field ];
+			if (in_array($field, $bool_fields, true)) {
+				$data[ $field ] = ( $raw === true || $raw === 1 || $raw === '1' ) ? 1 : 0;
+			} elseif (in_array($field, $int_fields, true)) {
+				$data[ $field ] = intval($raw);
+			} elseif (in_array($field, $date_fields, true)) {
+				$value          = sanitize_text_field($raw);
+				$data[ $field ] = ( $value === '' ) ? null : $value;
+			} else {
+				$data[ $field ] = sanitize_text_field($raw);
 			}
 		}
 

@@ -3,7 +3,7 @@ Contributors: kevonadonis
 Tags: conference, academic, abstracts, peer-review, submissions
 Requires at least: 5.0
 Tested up to: 7.0
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -107,6 +107,12 @@ Yes. Visit [simplyconf.com](https://simplyconf.com) for the managed hosted versi
 4. Export options for CSV, PDF abstract books, and conference programs
 
 == Changelog ==
+
+= 1.0.4 - 2026-07-07 =
+* Feature - Abstract title and text can now be limited by word count or character count. Organizers choose the unit under Abstract Settings ("Count Mode") and set separate limits for the title and the text. New events default to word-based limits (20-word title). Live counters under each field show the running count and turn red when the limit is exceeded.
+* Improvement - Renamed the "Abstract Description" field to "Abstract Text" throughout the submission forms and settings for clearer wording.
+* Fix - Event submission and review deadlines were not saved when editing an existing event (they saved correctly on creation). Editing an event now persists both deadlines, including clearing a date.
+* Fix - Editing an event could silently drop several fields (registration-fee toggle and address fields such as street, state/province, and postal code). The event update now saves the full set of event fields consistently.
 
 = 1.0.3 - 2026-07-07 =
 * Fix - Frontend abstract submissions could fail with a "Sorry, you are not allowed to do that" error that bounced authors back to the dashboard. The settings the submission form needs are now readable by any logged-in author (secret keys such as reCAPTCHA keys remain protected).

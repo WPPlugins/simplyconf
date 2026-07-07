@@ -22,8 +22,9 @@ import './WYSIWYGEditor.css';
  * @param {Function} props.onCustomButtonClick - Custom button click handler
  * @param {Object} props.style - Additional styles
  * @param {string} props.className - Additional CSS classes
- * @param {boolean} props.showCharCount - Whether to show character count
- * @param {number} props.maxLength - Maximum character count
+ * @param {boolean} props.showCharCount - Whether to show the count indicator
+ * @param {number} props.maxLength - Maximum count (characters or words per countMode)
+ * @param {string} props.countMode - 'character' (default) or 'word'
  * @param {string} props.domain - Translation domain
  *
  * @example
@@ -68,10 +69,12 @@ const WYSIWYGEditor = forwardRef(
 			className = '',
 			showCharCount = false,
 			maxLength = null,
+			countMode = 'character',
 			domain = 'simplyconf',
 		},
 		ref
 	) => {
+		const isWordMode = countMode === 'word';
 		// Map disabled to readOnly for consistency with other form components
 		const isReadOnly = readOnly || disabled;
 		// Convert HTML to EditorState
@@ -132,9 +135,25 @@ const WYSIWYGEditor = forwardRef(
 			return content.getPlainText().length;
 		};
 
-		// Enforce maxLength by blocking input when limit is reached
+		// Get word count
+		const getWordCountLive = () => {
+			if (!editorState) return 0;
+			const content = editorState.getCurrentContent();
+			return content
+				.getPlainText()
+				.trim()
+				.split(/\s+/)
+				.filter((w) => w.length > 0).length;
+		};
+
+		// The count shown/limited depends on the active mode.
+		const getActiveCount = () => (isWordMode ? getWordCountLive() : getCharCount());
+
+		// Enforce maxLength by blocking input when the limit is reached.
+		// Character mode is hard-capped per keystroke. Word mode is NOT hard-blocked
+		// here (blocking mid-word is jarring); it is validated at submission time.
 		const handleBeforeInput = (chars) => {
-			if (!maxLength) return 'not-handled';
+			if (!maxLength || isWordMode) return 'not-handled';
 			const currentLength = getCharCount();
 			if (currentLength + chars.length > maxLength) {
 				return 'handled';
@@ -143,7 +162,7 @@ const WYSIWYGEditor = forwardRef(
 		};
 
 		const handlePastedText = (text) => {
-			if (!maxLength) return false;
+			if (!maxLength || isWordMode) return false;
 			const currentLength = getCharCount();
 			if (currentLength + text.length > maxLength) {
 				// Truncate pasted text to fit within the limit
@@ -237,13 +256,16 @@ const WYSIWYGEditor = forwardRef(
 					<div
 						className='wysiwyg-char-count'
 						style={
-							maxLength && getCharCount() >= maxLength
+							maxLength && getActiveCount() >= maxLength
 								? { color: '#ff4d4f' }
 								: undefined
 						}
 					>
-						{getCharCount()}
+						{getActiveCount()}
 						{maxLength && ` / ${maxLength}`}
+						{isWordMode
+							? ` ${__('words', domain)}`
+							: ` ${__('characters', domain)}`}
 					</div>
 				)}
 			</div>

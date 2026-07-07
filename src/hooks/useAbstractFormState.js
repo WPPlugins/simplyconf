@@ -132,6 +132,12 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 	const charsCount = useSelector((state) =>
 		getSettingByNameAndCategory(state, 'abstract', 'chars_count', globalEventId)
 	);
+	const countModeSetting = useSelector((state) =>
+		getSettingByNameAndCategory(state, 'abstract', 'count_mode', globalEventId)
+	);
+	const titleCount = useSelector((state) =>
+		getSettingByNameAndCategory(state, 'abstract', 'title_count', globalEventId)
+	);
 	const submitLimit = useSelector((state) =>
 		getSettingByNameAndCategory(
 			state,
@@ -206,6 +212,18 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 		if (settingsLoading || !charsCount) return null;
 		return Number.parseInt(charsCount.value, 10) || null;
 	}, [settingsLoading, charsCount]);
+
+	// 'character' (default) or 'word' — how the abstract limits are measured.
+	const countMode = useMemo(() => {
+		return countModeSetting?.value === 'word' ? 'word' : 'character';
+	}, [countModeSetting]);
+
+	// Title limit (characters or words per countMode). Title is always hard-capped
+	// at 255 chars by the DB column, so char-mode enforcement clamps to that.
+	const maxTitleCount = useMemo(() => {
+		if (settingsLoading || !titleCount) return null;
+		return Number.parseInt(titleCount.value, 10) || null;
+	}, [settingsLoading, titleCount]);
 
 	const maxSubmitLimit = useMemo(() => {
 		if (settingsLoading || !submitLimit) return null;
@@ -543,13 +561,51 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 					getTerm('abstract', 1)
 				)
 			);
+		} else if (countMode === 'word' && maxTitleCount) {
+			// Word-mode title limit is validated at submission (character mode is
+			// hard-capped by the input's maxLength instead).
+			const titleWords = abstractData.title
+				.trim()
+				.split(/\s+/)
+				.filter((w) => w.length > 0).length;
+			if (titleWords > maxTitleCount) {
+				errors.push(
+					sprintf(
+						__(
+							'%1$s title must not exceed %2$d words (currently %3$d).',
+							'simplyconf'
+						),
+						getTerm('abstract', 1),
+						maxTitleCount,
+						titleWords
+					)
+				);
+			}
 		}
 
 		if (!abstractData.description || abstractData.description.trim() === '') {
 			errors.push(
 				sprintf(
-					__('%s description is required', 'simplyconf'),
+					__('%s text is required', 'simplyconf'),
 					getTerm('abstract', 1)
+				)
+			);
+		} else if (
+			countMode === 'word' &&
+			maxCharacterCount &&
+			descriptionStats.words > maxCharacterCount
+		) {
+			// Word-mode limit is enforced at submission (typing is not hard-blocked
+			// mid-word); character mode is hard-capped in the editor instead.
+			errors.push(
+				sprintf(
+					__(
+						'%1$s text must not exceed %2$d words (currently %3$d).',
+						'simplyconf'
+					),
+					getTerm('abstract', 1),
+					maxCharacterCount,
+					descriptionStats.words
 				)
 			);
 		}
@@ -870,6 +926,8 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 		isAuthorsEnabled,
 		useWYSIWYGEditor,
 		maxCharacterCount,
+		maxTitleCount,
+		countMode,
 		maxSubmitLimit,
 
 		// Status

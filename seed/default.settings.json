@@ -9,11 +9,27 @@
 	},
 	{
 		"category": "abstract",
+		"name": "count_mode",
+		"label": "Count Mode",
+		"type": "select",
+		"default_value": "word",
+		"description": "Whether the abstract title/text limits are measured in characters or words."
+	},
+	{
+		"category": "abstract",
+		"name": "title_count",
+		"label": "Abstract Title Limit",
+		"type": "number",
+		"default_value": 20,
+		"description": "Maximum number of characters or words allowed in the abstract title (hard-capped at 255 characters)."
+	},
+	{
+		"category": "abstract",
 		"name": "chars_count",
-		"label": "Character Count Limit",
+		"label": "Abstract Text Limit",
 		"type": "number",
 		"default_value": 250,
-		"description": "Maximum number of characters allowed in an abstract."
+		"description": "Maximum number of characters or words allowed in the abstract text."
 	},
 	{
 		"category": "abstract",
@@ -58,10 +74,10 @@
 	{
 		"category": "abstract",
 		"name": "show_description",
-		"label": "Show Abstract Description",
+		"label": "Show Abstract Text",
 		"type": "boolean",
 		"default_value": 1,
-		"description": "Display abstract descriptions in the frontend."
+		"description": "Display the abstract text in the frontend."
 	},
 	{
 		"category": "abstract",

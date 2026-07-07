@@ -41,6 +41,16 @@ class SimplyConf_Migrations {
             self::migrate_recaptcha_settings();
             self::set_migration_version('1.2.0');
         }
+
+        if (version_compare($current_version, '1.3.0', '<')) {
+            self::migrate_count_mode_setting();
+            self::set_migration_version('1.3.0');
+        }
+
+        if (version_compare($current_version, '1.4.0', '<')) {
+            self::migrate_title_count_setting();
+            self::set_migration_version('1.4.0');
+        }
     }
 
     /**
@@ -350,6 +360,96 @@ class SimplyConf_Migrations {
         }
 
         error_log('SimplyConf: Added reCAPTCHA settings for all events');
+    }
+
+    /**
+     * Migration: Seed count_mode (character|word) setting for all events
+     */
+    private static function migrate_count_mode_setting() {
+        global $wpdb;
+
+        if (!class_exists('SimplyConf_DB')) {
+            require_once SIMPLYCONF_PATH . 'inc/database.php';
+        }
+
+        $events_table   = SimplyConf_DB::get_table('events');
+        $settings_table = SimplyConf_DB::get_table('settings');
+
+        $events = $wpdb->get_results("SELECT event_id FROM $events_table");
+
+        if (empty($events)) {
+            return;
+        }
+
+        foreach ($events as $event) {
+            $existing = $wpdb->get_row($wpdb->prepare(
+                "SELECT setting_id FROM $settings_table WHERE event_id = %d AND name = %s",
+                $event->event_id,
+                'count_mode'
+            ));
+
+            if (!$existing) {
+                $wpdb->insert(
+                    $settings_table,
+                    array(
+                        'event_id' => $event->event_id,
+                        'category' => 'abstract',
+                        'name'     => 'count_mode',
+                        'label'    => 'Count Mode',
+                        'type'     => 'select',
+                        'value'    => 'character',
+                        'order'    => 99,
+                    )
+                );
+            }
+        }
+
+        error_log('SimplyConf: Seeded count_mode setting for all events');
+    }
+
+    /**
+     * Migration: Seed title_count (abstract title limit) setting for all events
+     */
+    private static function migrate_title_count_setting() {
+        global $wpdb;
+
+        if (!class_exists('SimplyConf_DB')) {
+            require_once SIMPLYCONF_PATH . 'inc/database.php';
+        }
+
+        $events_table   = SimplyConf_DB::get_table('events');
+        $settings_table = SimplyConf_DB::get_table('settings');
+
+        $events = $wpdb->get_results("SELECT event_id FROM $events_table");
+
+        if (empty($events)) {
+            return;
+        }
+
+        foreach ($events as $event) {
+            $existing = $wpdb->get_row($wpdb->prepare(
+                "SELECT setting_id FROM $settings_table WHERE event_id = %d AND name = %s",
+                $event->event_id,
+                'title_count'
+            ));
+
+            if (!$existing) {
+                $wpdb->insert(
+                    $settings_table,
+                    array(
+                        'event_id' => $event->event_id,
+                        'category' => 'abstract',
+                        'name'     => 'title_count',
+                        'label'    => 'Abstract Title Limit',
+                        'type'     => 'number',
+                        'value'    => 255,
+                        'order'    => 99,
+                    )
+                );
+            }
+        }
+
+        error_log('SimplyConf: Seeded title_count setting for all events');
     }
 
     /**
