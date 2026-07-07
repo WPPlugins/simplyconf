@@ -59,6 +59,7 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 		draftAbstractId,
 		isSavingDraft,
 		setIsSavingDraft,
+		isSubmitting,
 		isDraftMode,
 		descriptionStats,
 		setDescriptionStats,
@@ -580,7 +581,8 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 								size='large'
 								icon={<CheckCircleOutlined />}
 								data-testid='wizard-submit-btn'
-								disabled={isEditingLocked}
+								loading={isSubmitting}
+								disabled={isEditingLocked || isSubmitting}
 								style={{
 									minWidth: '160px',
 									height: '48px',

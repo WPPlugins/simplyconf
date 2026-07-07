@@ -22,7 +22,11 @@ class SimplyConf_Setting_Routes {
 			array(
 				'methods'             => 'GET',
 				'callback'            => array( $this, 'get_settings' ),
-				'permission_callback' => array( $this, 'get_settings_permission' ),
+				// Any authenticated user may READ settings — the frontend
+				// (e.g. the submission-limit check) needs them. Secret values
+				// are stripped for non-admins in get_settings(). Mutations
+				// below remain restricted to manage_options.
+				'permission_callback' => array( $this, 'get_settings_read_permission' ),
 				'args'                => array(
 					'event_id' => array(
 						'required'          => true,
@@ -92,6 +96,32 @@ class SimplyConf_Setting_Routes {
 		return current_user_can('manage_options');
 	}
 
+	/**
+	 * Read permission for GET /settings: any authenticated user. The frontend
+	 * submission app reads settings (e.g. submit_limit); it authenticates via
+	 * JWT or cookie but is not an administrator. Secret values are stripped for
+	 * non-admins in get_settings().
+	 */
+	public function get_settings_read_permission() {
+		return is_user_logged_in();
+	}
+
+	/**
+	 * Blank out secret values (API/secret keys, passwords, tokens) so they are
+	 * never exposed to non-admin readers of the settings collection.
+	 */
+	private function redact_secret_settings( $results ) {
+		if ( current_user_can('manage_options') ) {
+			return $results;
+		}
+		foreach ( (array) $results as $row ) {
+			if ( isset($row->name) && preg_match('/secret|private|password|token|_key$/i', $row->name) ) {
+				$row->value = '';
+			}
+		}
+		return $results;
+	}
+
 	public function get_settings( $req ) {
 		global $wpdb;
 		$event_id = absint($req->get_param('event_id'));
@@ -101,7 +131,7 @@ class SimplyConf_Setting_Routes {
 				$event_id
 			)
 		);
-		return rest_ensure_response($results);
+		return rest_ensure_response($this->redact_secret_settings($results));
 	}
 
 	public function get_public_user_settings( $req ) {

@@ -73,8 +73,11 @@ class SimplyConf_Auth_Routes {
 		}
 
 		// REST API logins don't render captcha widgets, so temporarily remove
-		// third-party authenticate filters (Jetpack, Wordfence, etc.) that
-		// expect captcha tokens from form submissions.
+		// third-party auth filters (Jetpack, Wordfence, Loginizer, etc.) that
+		// expect captcha tokens from form submissions. Both the top-level
+		// 'authenticate' filter and 'wp_authenticate_user' (which fires inside
+		// the core username/password callback) are cleared — many captcha
+		// plugins hook the latter.
 		$removed_filters = $this->suspend_third_party_auth_filters();
 
 		$user = wp_authenticate($username, $password);
@@ -329,22 +332,44 @@ class SimplyConf_Auth_Routes {
 	 * @return array Removed callbacks keyed by priority, for later restoration.
 	 */
 	private function suspend_third_party_auth_filters() {
+		// Filter hook => list of WordPress core callbacks to KEEP. Any callback
+		// not in the keep-list is a third party (captcha/brute-force) and is
+		// removed for the duration of the REST login. 'wp_authenticate_user'
+		// has no core callbacks, so everything on it is third-party.
+		$hooks = array(
+			'authenticate'         => array(
+				'wp_authenticate_username_password',
+				'wp_authenticate_email_password',
+				'wp_authenticate_spam_check',
+				'wp_authenticate_application_password',
+				'wp_authenticate_cookie',
+			),
+			'wp_authenticate_user' => array(),
+		);
+
+		$removed = array();
+		foreach ($hooks as $hook => $core_callbacks) {
+			$removed[ $hook ] = $this->suspend_filter_callbacks($hook, $core_callbacks);
+		}
+		return $removed;
+	}
+
+	/**
+	 * Remove non-core callbacks from a single filter hook.
+	 *
+	 * @param string $hook           Filter hook name.
+	 * @param array  $core_callbacks Function names to keep.
+	 * @return array Removed callbacks keyed by priority.
+	 */
+	private function suspend_filter_callbacks( $hook, $core_callbacks ) {
 		global $wp_filter;
 		$removed = array();
 
-		if ( ! isset($wp_filter['authenticate'])) {
+		if ( ! isset($wp_filter[ $hook ])) {
 			return $removed;
 		}
 
-		$core_callbacks = array(
-			'wp_authenticate_username_password',
-			'wp_authenticate_email_password',
-			'wp_authenticate_spam_check',
-			'wp_authenticate_application_password',
-			'wp_authenticate_cookie',
-		);
-
-		foreach ($wp_filter['authenticate']->callbacks as $priority => $callbacks) {
+		foreach ($wp_filter[ $hook ]->callbacks as $priority => $callbacks) {
 			foreach ($callbacks as $key => $callback) {
 				$func = $callback['function'];
 
@@ -358,7 +383,7 @@ class SimplyConf_Auth_Routes {
 
 				if ( ! in_array($func_name, $core_callbacks, true)) {
 					$removed[ $priority ][ $key ] = $callback;
-					unset($wp_filter['authenticate']->callbacks[ $priority ][ $key ]);
+					unset($wp_filter[ $hook ]->callbacks[ $priority ][ $key ]);
 				}
 			}
 		}
@@ -367,20 +392,21 @@ class SimplyConf_Auth_Routes {
 	}
 
 	/**
-	 * Restore previously removed authenticate filter callbacks.
+	 * Restore previously removed auth filter callbacks.
 	 *
-	 * @param array $removed Callbacks returned by suspend_third_party_auth_filters().
+	 * @param array $removed Callbacks keyed by hook, from suspend_third_party_auth_filters().
 	 */
 	private function restore_auth_filters( $removed ) {
 		global $wp_filter;
 
-		if ( empty($removed) || ! isset($wp_filter['authenticate'])) {
-			return;
-		}
-
-		foreach ($removed as $priority => $callbacks) {
-			foreach ($callbacks as $key => $callback) {
-				$wp_filter['authenticate']->callbacks[ $priority ][ $key ] = $callback;
+		foreach ( (array) $removed as $hook => $priorities ) {
+			if ( empty($priorities) || ! isset($wp_filter[ $hook ])) {
+				continue;
+			}
+			foreach ($priorities as $priority => $callbacks) {
+				foreach ($callbacks as $key => $callback) {
+					$wp_filter[ $hook ]->callbacks[ $priority ][ $key ] = $callback;
+				}
 			}
 		}
 	}

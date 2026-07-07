@@ -123,9 +123,13 @@ export const changeGlobalEvent = createAsyncThunk(
 	async (newEventId, { dispatch }) => {
 		// Import the clear actions dynamically to avoid circular dependencies
 		const { clearAbstracts } = await import('./abstractSlice');
-		const { clearReviews } = await import('simplyconf-reviews/state/reviewSlice');
+		const { clearReviews } = await import(
+			'simplyconf-reviews/state/reviewSlice'
+		);
 		const { clearTracks } = await import('./trackSlice');
-		const { clearSessions } = await import('simplyconf-schedules/state/sessionSlice');
+		const { clearSessions } = await import(
+			'simplyconf-schedules/state/sessionSlice'
+		);
 		const { clearUsers } = await import('./userSlice');
 		const { clearCustomFields } = await import('./customFieldsSlice');
 

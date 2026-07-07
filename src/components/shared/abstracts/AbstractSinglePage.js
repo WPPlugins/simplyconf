@@ -46,6 +46,7 @@ const AbstractSinglePage = ({ abstractId: propAbstractId }) => {
 		loading,
 		draftAbstractId,
 		isSavingDraft,
+		isSubmitting,
 		isDraftMode,
 		descriptionStats,
 		setDescriptionStats,
@@ -468,7 +469,8 @@ const AbstractSinglePage = ({ abstractId: propAbstractId }) => {
 								size='large'
 								icon={<CheckCircleOutlined />}
 								data-testid='single-page-submit-btn'
-								disabled={isEditingLocked}
+								loading={isSubmitting}
+								disabled={isEditingLocked || isSubmitting}
 								style={{ fontWeight: 'bold' }}
 								onClick={async () => {
 									try {

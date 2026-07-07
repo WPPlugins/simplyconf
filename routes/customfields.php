@@ -125,6 +125,27 @@ class SimplyConf_Custom_Fields_Routes {
 		return current_user_can('manage_options');
 	}
 
+	/**
+	 * Cast boolean-ish TINYINT columns to real integers. $wpdb returns every
+	 * column as a string, and the string "0" is truthy in JavaScript — which
+	 * made the admin table render every field as Required/Shown = "Yes"
+	 * regardless of its stored value. Returning real 0/1 fixes that.
+	 *
+	 * @param object|null $field A custom field row.
+	 * @return object|null The same row with boolean columns cast to int.
+	 */
+	private function cast_field_booleans( $field ) {
+		if ( ! is_object($field) ) {
+			return $field;
+		}
+		foreach ( array( 'required', 'show_in_admin', 'show_in_frontend', 'show_in_registration' ) as $col ) {
+			if ( isset($field->$col) ) {
+				$field->$col = (int) $field->$col;
+			}
+		}
+		return $field;
+	}
+
 	public function get_custom_fields( $request ) {
 		global $wpdb;
 		$event_id = $request->get_param('event_id');
@@ -154,6 +175,8 @@ class SimplyConf_Custom_Fields_Routes {
 			$fields = $wpdb->get_results($query);
 		}
 
+		$fields = array_map( array( $this, 'cast_field_booleans' ), (array) $fields );
+
 		return rest_ensure_response($fields);
 	}
 
@@ -164,7 +187,7 @@ class SimplyConf_Custom_Fields_Routes {
 		if ( ! $field) {
 			return new WP_Error('invalid_field_id', 'Could not locate field id', array( 'status' => 404 ));
 		}
-		return rest_ensure_response($field);
+		return rest_ensure_response($this->cast_field_booleans($field));
 	}
 
 	public function create_or_update_custom_field( $request ) {

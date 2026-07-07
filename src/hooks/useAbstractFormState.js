@@ -60,6 +60,7 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 	const draftAbstractIdRef = useRef(null);
 	const limitAlertShownRef = useRef(false);
 	const [_isSubmitted, setIsSubmitted] = useState(false);
+	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [isSavingDraft, setIsSavingDraft] = useState(false);
 	const [currentAbstractStatus, setCurrentAbstractStatus] = useState(null);
 
@@ -741,6 +742,7 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 			return;
 		}
 
+		setIsSubmitting(true);
 		try {
 			if (isEdit && !isDraftMode) {
 				await dispatch(
@@ -810,6 +812,8 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 					? __('Update failed', 'simplyconf')
 					: __('Submission failed', 'simplyconf')
 			);
+		} finally {
+			setIsSubmitting(false);
 		}
 	};
 
@@ -837,6 +841,7 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 		draftAbstractId,
 		isSavingDraft,
 		setIsSavingDraft,
+		isSubmitting,
 		isDraftMode,
 		currentAbstractStatus,
 		descriptionStats,

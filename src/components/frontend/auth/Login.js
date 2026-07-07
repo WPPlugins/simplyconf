@@ -7,13 +7,15 @@ import {
 	login,
 	resetPassword,
 } from '@state/authSlice';
-import { getSettings } from '@state/settingSlice';
 import { showSuccess } from '@utils/feedback';
-import { useRegistrationEnabled } from '@utils/userSettings';
+import {
+	useRegistrationEnabled,
+	useSmartUserSettings,
+} from '@utils/userSettings';
 import { __ } from '@wordpress/i18n';
 import { Button, Card, Col, Form, Input, Row, Space, Typography } from 'antd';
 import PropTypes from 'prop-types';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import Register from './Register';
@@ -23,18 +25,18 @@ const { Title, Paragraph, Text } = Typography;
 const Login = ({ onLogin }) => {
 	const dispatch = useDispatch();
 	const navigate = useNavigate();
-	const eventId = useSelector((state) => state.events.globalId);
 	const isRegistrationEnabled = useRegistrationEnabled();
 	const { executeRecaptcha } = useRecaptcha();
 	const { isLoading, hasError, errorMessage, successMessage, progress } =
 		useSelector((state) => state.auth);
 
-	// Fetch user settings when component mounts
-	useEffect(() => {
-		if (eventId) {
-			dispatch(getSettings(eventId));
-		}
-	}, [dispatch, eventId]);
+	// Load user-category settings (e.g. enable_user_registration, which gates
+	// the "Create one" link). The login page is normally viewed while logged
+	// out, so this must use the PUBLIC settings endpoint — useSmartUserSettings
+	// picks public vs. authenticated automatically. Fetching the admin-only
+	// /settings here 403s for anonymous visitors and left the register link
+	// permanently hidden.
+	useSmartUserSettings();
 	// Check URL for password reset params (from email link redirect)
 	const urlParams = new URLSearchParams(window.location.search);
 	const urlResetKey = urlParams.get('reset_key') || '';
@@ -239,14 +241,20 @@ const Login = ({ onLogin }) => {
 									<div style={{ textAlign: 'center' }}>
 										<Space direction='vertical' size='small'>
 											{isRegistrationEnabled && (
-												<Button
-													type='link'
-													onClick={() => navigate('/register')}
-													style={{ padding: 0 }}
-												>
+												<Text type='secondary'>
 													{__("Don't have an account?", 'simplyconf')}{' '}
-													<Text strong>{__('Create one', 'simplyconf')}</Text>
-												</Button>
+													<Button
+														type='link'
+														onClick={() => navigate('/register')}
+														style={{
+															padding: 0,
+															height: 'auto',
+															fontWeight: 600,
+														}}
+													>
+														{__('Create one', 'simplyconf')}
+													</Button>
+												</Text>
 											)}
 											<Button
 												type='link'

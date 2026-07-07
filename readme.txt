@@ -3,7 +3,7 @@ Contributors: kevonadonis
 Tags: conference, academic, abstracts, peer-review, submissions
 Requires at least: 5.0
 Tested up to: 7.0
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -108,16 +108,23 @@ Yes. Visit [simplyconf.com](https://simplyconf.com) for the managed hosted versi
 
 == Changelog ==
 
-= 1.0.2 =
+= 1.0.3 - 2026-07-07 =
+* Fix - Frontend abstract submissions could fail with a "Sorry, you are not allowed to do that" error that bounced authors back to the dashboard. The settings the submission form needs are now readable by any logged-in author (secret keys such as reCAPTCHA keys remain protected).
+* Fix - Logins were rejected with "Invalid security code" on sites running third-party captcha or security plugins (Jetpack, Wordfence, Loginizer, etc.). SimplyConf's REST login now correctly bypasses those form-only captcha checks.
+* Fix - The "Create one" registration link no longer failed to appear on the login page when registration was enabled, and it is now styled so the link itself is the clickable call to action.
+* Fix - The admin Custom Fields list incorrectly showed every field's Required / Show columns as "Yes" regardless of the stored value.
+* Improvement - The Submit button now shows a loading spinner and is disabled while a submission is processing, giving clear feedback and preventing accidental double-submission.
+
+= 1.0.2 - 2026-07-06 =
 * Fix - The abstract action menu (View/Edit/Delete) could render with invisible text on some host themes that force light button colors. Its colors are now enforced so it stays readable regardless of the active theme, and it also opens on click/tap (not hover only).
 * Improvement - Mobile responsiveness overhaul of the frontend and admin: list action headers and filters now stack and stay reachable on phones, wide data tables become stacked cards below the tablet breakpoint (no more sideways scrolling), modals fit the viewport, and touch targets are larger.
 * Hardening - All popups (menus, dropdowns, selects) now render at the page root so host-theme wrappers can no longer clip them.
 
-= 1.0.1 =
+= 1.0.1 - 2026-07-02 =
 * Fix - Default event settings are now seeded correctly on activation. The `seed/` data was missing from the packaged plugin, which caused a PHP warning ("unexpected output during activation") and left new events without their default settings.
 * Hardening - The settings seeder now fails gracefully if the seed file is unavailable.
 
-= 1.0.0 =
+= 1.0.0 - 2026-07-01 =
 * Initial release
 * Event management with configurable settings
 * Abstract submission system with wizard and single-page modes
@@ -132,6 +139,9 @@ Yes. Visit [simplyconf.com](https://simplyconf.com) for the managed hosted versi
 * Internationalization support
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Fixes abstract submissions failing for authors, logins blocked by third-party captcha plugins, the missing registration link, and incorrect Required flags in the admin custom fields list. Recommended for all users.
 
 = 1.0.1 =
 Fixes default settings not being seeded on activation (and the related activation warning). Recommended for all users.
