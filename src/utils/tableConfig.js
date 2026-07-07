@@ -11,6 +11,9 @@ export const getFrontendTableConfig = () => ({
 		boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
 	},
 	className: 'simplyconf-frontend-table',
+	// Keep wide tables inside their own horizontal scroll area on small screens
+	// instead of squeezing columns to ~1 char or breaking the page layout.
+	scroll: { x: 'max-content' },
 	rowClassName: (_record, index) =>
 		index % 2 === 0 ? 'table-row-light' : 'table-row-dark',
 });
@@ -29,6 +32,9 @@ export const getTablePagination = ({ total, entityName, pageSize = 20 }) => ({
 	showSizeChanger: true,
 	pageSizeOptions: ['10', '20', '50', '100'],
 	showQuickJumper: true,
+	// Collapse the size-changer / quick-jumper on narrow screens so the
+	// pagination row doesn't overflow the viewport.
+	responsive: true,
 	showTotal: (t, range) => `${range[0]}-${range[1]} of ${t} ${entityName}`,
 });
 

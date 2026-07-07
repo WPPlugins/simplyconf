@@ -436,3 +436,93 @@ a:hover {
 .sc-progress-bg {
 	background-color: var(--simplyconf-primary-color, #1890ff) !important;
 }
+
+/* ─────────────────────────────────────────────────────────────────────────
+ * Mobile responsive — action headers (Stage 1.1)
+ *
+ * Every list view renders `.simplyconf-page-header` as a `<Row space-between>`
+ * with the title on the left and a non-wrapping `<Space>` of fixed-width
+ * controls (search 300px, selects 150px, buttons) on the right. On phones that
+ * Space is 560–850px wide inside a ~300px screen, so the right-hand controls
+ * either get clipped (frontend) or force the whole page to scroll (wp-admin).
+ *
+ * Below 768px: stack the two columns, let the controls wrap, and make the
+ * search + selects fill the row so nothing overflows the viewport.
+ * ───────────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+	.simplyconf-page-header .sc-row {
+		flex-direction: column;
+		align-items: stretch;
+		row-gap: 12px;
+	}
+
+	.simplyconf-page-header .sc-row > .sc-col {
+		max-width: 100%;
+		flex: 1 1 100%;
+	}
+
+	/* Controls Space: allow wrapping and take the full width. */
+	.simplyconf-page-header .sc-space.sc-space-horizontal {
+		display: flex;
+		flex-wrap: wrap;
+		width: 100%;
+		row-gap: 8px;
+	}
+
+	/* Buttons keep their natural width and wrap onto shared rows. */
+	.simplyconf-page-header .sc-space-horizontal > .sc-space-item {
+		flex: 0 1 auto;
+	}
+
+	/* Search and selects span the full row (override inline width:300/150). */
+	.simplyconf-page-header .sc-space-item:has(.sc-input-affix-wrapper),
+	.simplyconf-page-header .sc-space-item:has(.sc-input),
+	.simplyconf-page-header .sc-space-item:has(.sc-select) {
+		flex: 1 1 100%;
+	}
+
+	.simplyconf-page-header .sc-space-item .sc-input-affix-wrapper,
+	.simplyconf-page-header .sc-space-item .sc-input,
+	.simplyconf-page-header .sc-space-item .sc-select {
+		width: 100% !important;
+		min-width: 0 !important;
+	}
+
+	/* Admin entity sub-nav (Stage 2.1) — the Wrapper header lays out the page
+	 * title next to a non-wrapping <Space> of nav buttons via an inline
+	 * `display:flex; justify-content:space-between`. On phones the title got
+	 * crushed to one letter per line and the button strip (700px+) scrolled the
+	 * whole admin page. Stack the title above the nav and let both wrap. */
+	.simplyconf-wrapper-header > div {
+		flex-wrap: wrap;
+		row-gap: 12px;
+	}
+
+	.simplyconf-wrapper-header .sc-space,
+	.simplyconf-wrapper-header .sc-space-horizontal {
+		flex-wrap: wrap;
+	}
+
+	/* Modals (Stage 3.1) — StyledModal and Ant confirm dialogs use a fixed pixel
+	 * width (default 720) that overflows a phone. Cap every modal to the viewport
+	 * and pull it toward the top so the keyboard doesn't push it off-screen. */
+	.sc-modal {
+		max-width: calc(100vw - 16px) !important;
+		margin: 8px auto !important;
+		top: 8px !important;
+		padding-bottom: 0;
+	}
+
+	/* Touch targets (Stage 4) — the icon-only action buttons in the list
+	 * headers (refresh, columns, …) default to 32px, below the ~44px comfort
+	 * target on touch screens. Bump them up on mobile. */
+	.simplyconf-page-header .sc-btn,
+	.simplyconf-wrapper-header .sc-btn {
+		min-height: 40px;
+	}
+
+	.simplyconf-page-header .sc-btn.sc-btn-icon-only,
+	.simplyconf-wrapper-header .sc-btn.sc-btn-icon-only {
+		min-width: 40px;
+	}
+}

@@ -14,6 +14,7 @@ import {
 } from '@ant-design/icons';
 import { useTerminology } from '@hooks/useTerminology';
 import CustomFieldFileValue from '@shared/customFields/CustomFieldFileValue';
+import ResponsiveTable from '@shared/ResponsiveTable';
 import StyledModal from '@shared/StyledModal';
 import { deleteAbstract } from '@state/abstractSlice';
 import {
@@ -46,7 +47,6 @@ import {
 	Select,
 	Space,
 	Spin,
-	Table,
 	Tag,
 	Tooltip,
 	Typography,
@@ -604,7 +604,10 @@ const Submissions = () => {
 					<Popover
 						content={getActionPanel(record)}
 						title={__('Actions', 'simplyconf')}
-						trigger='hover'
+						// Also open on click/tap — hover-only is unreliable on
+						// touch and in some browsers. (Popups portal to <body>
+						// globally via ConfigProvider so host themes can't clip them.)
+						trigger={['hover', 'click']}
 						placement='right'
 						overlayStyle={{ zIndex: 1050 }}
 					>
@@ -902,7 +905,7 @@ const Submissions = () => {
 						</Space>
 					</div>
 				)}
-				<Table
+				<ResponsiveTable
 					dataSource={filteredData}
 					columns={getTableColumns()}
 					rowKey='abstract_id'

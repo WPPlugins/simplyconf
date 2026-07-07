@@ -552,6 +552,7 @@ const Events = () => {
 					rowKey='event_id'
 					rowSelection={rowSelection}
 					loading={isLoading}
+					scroll={{ x: 'max-content' }}
 					pagination={getTablePagination({
 						total: filteredData.length,
 						entityName: __('events', 'simplyconf'),

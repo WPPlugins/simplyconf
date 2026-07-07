@@ -357,6 +357,7 @@ const StatusManagement = () => {
 					loading={loading}
 					pagination={false}
 					size='middle'
+					scroll={{ x: 'max-content' }}
 					locale={{
 						emptyText: (
 							<div style={{ padding: '40px 0' }}>

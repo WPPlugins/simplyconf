@@ -3,7 +3,7 @@ Contributors: kevonadonis
 Tags: conference, academic, abstracts, peer-review, submissions
 Requires at least: 5.0
 Tested up to: 7.0
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -107,6 +107,11 @@ Yes. Visit [simplyconf.com](https://simplyconf.com) for the managed hosted versi
 4. Export options for CSV, PDF abstract books, and conference programs
 
 == Changelog ==
+
+= 1.0.2 =
+* Fix - The abstract action menu (View/Edit/Delete) could render with invisible text on some host themes that force light button colors. Its colors are now enforced so it stays readable regardless of the active theme, and it also opens on click/tap (not hover only).
+* Improvement - Mobile responsiveness overhaul of the frontend and admin: list action headers and filters now stack and stay reachable on phones, wide data tables become stacked cards below the tablet breakpoint (no more sideways scrolling), modals fit the viewport, and touch targets are larger.
+* Hardening - All popups (menus, dropdowns, selects) now render at the page root so host-theme wrappers can no longer clip them.
 
 = 1.0.1 =
 * Fix - Default event settings are now seeded correctly on activation. The `seed/` data was missing from the packaged plugin, which caused a PHP warning ("unexpected output during activation") and left new events without their default settings.

@@ -398,6 +398,7 @@ const UserAttachments = () => {
 						columns={columns}
 						rowKey='attachment_id'
 						loading={loading}
+						scroll={{ x: 'max-content' }}
 						pagination={getTablePagination({
 							total: userAttachments.length,
 							entityName: __('files', 'simplyconf'),

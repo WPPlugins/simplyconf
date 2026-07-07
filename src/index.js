@@ -317,7 +317,15 @@ const ThemeProvider = ({ children }) => {
 	}, [settings]);
 
 	return (
-		<ConfigProvider theme={getThemeTokens(settings || {})}>
+		<ConfigProvider
+			theme={getThemeTokens(settings || {})}
+			// Render every popup (Popover/Dropdown/Select/Tooltip/DatePicker) into
+			// <body> instead of the trigger's parent. The plugin runs inside
+			// arbitrary host themes on self-hosted sites, and a theme wrapper with
+			// `overflow:hidden` / `transform` / `contain` clips popups rendered
+			// in-place — which showed up as a blank action menu on abstracts.
+			getPopupContainer={() => document.body}
+		>
 			{children}
 		</ConfigProvider>
 	);

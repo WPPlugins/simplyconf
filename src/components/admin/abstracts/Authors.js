@@ -559,6 +559,7 @@ const Authors = () => {
 				dataSource={authors}
 				rowKey='author_id'
 				loading={loading}
+				scroll={{ x: 'max-content' }}
 				pagination={getTablePagination({
 					total: authors.length,
 					entityName: getTerm('author', 2).toLowerCase(),

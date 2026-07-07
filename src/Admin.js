@@ -347,7 +347,7 @@ const Admin = () => {
 			<Layout className='layout'>
 				<Header className='simplyconf-layout-header'>
 					<Row gutter={16}>
-						<Col className='gutter-row' span={19}>
+						<Col className='gutter-row' xs={24} md={19}>
 							<Menu
 								onClick={handleClick}
 								selectedKeys={[currentTab]}
@@ -355,11 +355,11 @@ const Admin = () => {
 								items={menuItems}
 							/>
 						</Col>
-						<Col className='gutter-row' span={5}>
+						<Col className='gutter-row' xs={24} md={5}>
 							{formatEvents && (
 								<Select
 									value={globalId}
-									style={{ width: 180 }}
+									style={{ width: '100%', maxWidth: 240 }}
 									onChange={handleEvtChange}
 									options={formatEvents}
 								/>

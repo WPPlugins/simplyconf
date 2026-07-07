@@ -401,6 +401,7 @@ const CustomFieldsAdmin = ({ eventId, usage = 'abstract', title }) => {
 				rowSelection={rowSelection}
 				loading={loading}
 				pagination={false}
+				scroll={{ x: 'max-content' }}
 				style={{
 					background: '#fff',
 					borderRadius: '8px',

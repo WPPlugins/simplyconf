@@ -9,6 +9,7 @@ import {
 } from '@ant-design/icons';
 import { useAbstractColumns } from '@hooks/useAbstractColumns';
 import { useTerminology } from '@hooks/useTerminology';
+import ResponsiveTable from '@shared/ResponsiveTable';
 import StyledModal from '@shared/StyledModal';
 import {
 	deleteAbstract,
@@ -48,7 +49,6 @@ import {
 	Select,
 	Space,
 	Spin,
-	Table,
 	Tag,
 	Typography,
 	theme,
@@ -821,10 +821,11 @@ const Abstracts = () => {
 			{absIsLoading ? (
 				<Spin tip={__('Loading...', 'simplyconf')}>
 					<div data-testid='abstracts-table'>
-						<Table
+						<ResponsiveTable
 							id='custom-container'
 							dataSource={dataMemo}
 							columns={columnsMemo}
+							rowKey='key'
 							rowSelection={rowSelection}
 							onRow={(record) => ({
 								'data-testid': `abstract-row-${record.abstract_id}`,
@@ -848,10 +849,11 @@ const Abstracts = () => {
 				</Spin>
 			) : (
 				<div data-testid='abstracts-table'>
-					<Table
+					<ResponsiveTable
 						id='custom-container'
 						dataSource={dataMemo}
 						columns={columnsMemo}
+						rowKey='key'
 						rowSelection={rowSelection}
 						onRow={(record) => ({
 							'data-testid': `abstract-row-${record.abstract_id}`,

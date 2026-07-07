@@ -124,6 +124,7 @@ const SessionTable = ({ sessions, loading, onEdit, onDelete }) => {
 			loading={loading}
 			pagination={false}
 			size='small'
+			scroll={{ x: 'max-content' }}
 		/>
 	);
 };
@@ -564,6 +565,7 @@ const Tracks = () => {
 						rowKey='track_id'
 						rowSelection={rowSelection}
 						loading={isLoading}
+						scroll={{ x: 'max-content' }}
 						pagination={getTablePagination({
 							total: filteredTracks.length,
 							entityName: __('tracks', 'simplyconf'),

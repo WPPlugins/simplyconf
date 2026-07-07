@@ -174,3 +174,28 @@ a {
 a:hover {
 	color: color-mix(in srgb, var(--simplyconf-primary-color, #1890ff) 85%, black);
 }
+
+/**
+ * Action-menu button text — theme hardening.
+ *
+ * On self-hosted sites the plugin renders inside arbitrary host themes, some of
+ * which force `button`/`a`/`span` text to a light color. That turned the action
+ * menu (the View/Edit/Delete popover on abstracts) into white-on-white —
+ * present but invisible. Pin the text colors for the default/danger buttons
+ * inside plugin popovers & dropdowns with enough specificity + !important to
+ * survive host-theme overrides. Scoped to popovers/dropdowns so it never
+ * touches the header buttons that are intentionally white on the gradient.
+ */
+.sc-popover .sc-btn.sc-btn-color-default,
+.sc-popover .sc-btn.sc-btn-color-default > span,
+.sc-dropdown .sc-btn.sc-btn-color-default,
+.sc-dropdown .sc-btn.sc-btn-color-default > span {
+	color: rgba(0, 0, 0, 0.88) !important;
+}
+
+.sc-popover .sc-btn.sc-btn-color-dangerous,
+.sc-popover .sc-btn.sc-btn-color-dangerous > span,
+.sc-dropdown .sc-btn.sc-btn-color-dangerous,
+.sc-dropdown .sc-btn.sc-btn-color-dangerous > span {
+	color: #ef4444 !important;
+}
