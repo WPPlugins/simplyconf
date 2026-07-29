@@ -26,6 +26,7 @@ const { Dragger } = Upload;
 const DocumentsStep = ({
 	abstractId,
 	draftAbstractId,
+	ensureDraft,
 	abstractData,
 	isEdit,
 	onBack,
@@ -162,6 +163,20 @@ const DocumentsStep = ({
 			return false;
 		}
 
+		// Resolve a real abstract id before uploading. On a new submission the
+		// draft may not exist yet (the auto-save is debounced), so an immediate
+		// drop would otherwise send entity_id=NaN → stored as 0 → orphaned file.
+		let uploadAbstractId = Number.parseInt(currentAbstractId, 10);
+		if (!uploadAbstractId || Number.isNaN(uploadAbstractId)) {
+			if (typeof ensureDraft === 'function') {
+				uploadAbstractId = await ensureDraft();
+			}
+			if (!uploadAbstractId || Number.isNaN(uploadAbstractId)) {
+				// ensureDraft already surfaced the reason (e.g. missing title).
+				return false;
+			}
+		}
+
 		try {
 			// Set uploading state
 			setUploadingFile(file.name);
@@ -169,7 +184,7 @@ const DocumentsStep = ({
 			await AttachmentService.uploadFile(
 				file,
 				'abstract',
-				currentAbstractId,
+				uploadAbstractId,
 				eventId,
 				{
 					filePurpose: 'document',
@@ -181,7 +196,7 @@ const DocumentsStep = ({
 			dispatch(
 				fetchAttachments({
 					entityType: 'abstract',
-					entityId: currentAbstractId,
+					entityId: uploadAbstractId,
 					eventId,
 				})
 			);

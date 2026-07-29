@@ -59,7 +59,22 @@ class SimplyConf_Feature_Registry {
 	 * @return array
 	 */
 	public static function get_all_features() {
-		return apply_filters( 'simplyconf_features', self::$features );
+		$features = self::$features;
+
+		// 'demo' is an internal, non-billable all-access tier used only by the
+		// demo site (a $0 WP Ultimo plan). It is granted every feature, including
+		// any added later. This is SaaS-only and NOT a self-hosted licensing
+		// bypass: plan slugs are consulted only in SaaS mode (self-hosted gates
+		// on licenses), and only network admins can create/assign WP Ultimo plans,
+		// so no customer or self-hosted install can reach this tier.
+		foreach ( $features as &$feature ) {
+			if ( ! in_array( 'demo', $feature['plans'], true ) ) {
+				$feature['plans'][] = 'demo';
+			}
+		}
+		unset( $feature );
+
+		return apply_filters( 'simplyconf_features', $features );
 	}
 
 	/**

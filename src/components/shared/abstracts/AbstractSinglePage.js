@@ -53,6 +53,7 @@ const AbstractSinglePage = ({ abstractId: propAbstractId }) => {
 		setAuthors,
 		loading,
 		draftAbstractId,
+		ensureDraft,
 		isSavingDraft,
 		isSubmitting,
 		isDraftMode,
@@ -352,6 +353,7 @@ const AbstractSinglePage = ({ abstractId: propAbstractId }) => {
 									<DocumentsStep
 										abstractId={Number.parseInt(abstractId, 10)}
 										draftAbstractId={Number.parseInt(draftAbstractId, 10)}
+										ensureDraft={ensureDraft}
 										abstractData={abstractData}
 										isEdit={isEdit}
 										disabled={isEditingLocked}

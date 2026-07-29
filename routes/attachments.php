@@ -251,6 +251,17 @@ class SimplyConf_Attachment_Routes {
 		$entity_type  = sanitize_text_field($params['entity_type']);
 		$entity_id    = intval($params['entity_id']);
 		$event_id     = intval($params['event_id']);
+
+		// A valid parent entity is required. Without it the row would be stored
+		// with entity_id=0 and orphaned (never shown in admin). Reject instead of
+		// silently succeeding — the client resolves a real id before uploading.
+		if ( $entity_id <= 0 ) {
+			return new WP_Error(
+				'invalid_entity',
+				'A valid parent entity is required before uploading.',
+				array( 'status' => 400 )
+			);
+		}
 		$file_purpose = sanitize_text_field($params['file_purpose'] ?? 'other');
 		$access_level = sanitize_text_field($params['access_level'] ?? 'private');
 

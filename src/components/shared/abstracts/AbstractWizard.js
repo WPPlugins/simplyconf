@@ -65,6 +65,7 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 		loading,
 		setLoading,
 		draftAbstractId,
+		ensureDraft,
 		isSavingDraft,
 		setIsSavingDraft,
 		isSubmitting,
@@ -532,6 +533,7 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 				<DocumentsStep
 					abstractId={Number.parseInt(abstractId, 10)}
 					draftAbstractId={Number.parseInt(draftAbstractId, 10)}
+					ensureDraft={ensureDraft}
 					abstractData={abstractData}
 					isEdit={isEdit}
 					onBack={() => setCurrent(current - 1)}

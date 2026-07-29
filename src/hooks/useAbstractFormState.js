@@ -652,6 +652,89 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 		return errors;
 	};
 
+	// Guarantee a persisted abstract exists before an attachment is linked to it.
+	// Attachments upload immediately on drop and are keyed by entity_id; for a new
+	// submission that id only exists once the debounced auto-save has created the
+	// draft. In single-page mode a user can drop a file before that fires, which
+	// used to upload with entity_id=NaN → stored as 0 → orphaned & invisible in
+	// admin. Callers await this and use the returned id as the upload's entity_id.
+	// Returns a positive abstract id, or null if it can't (no title / no status).
+	const ensureDraft = useCallback(async () => {
+		// Editing an existing abstract, or a draft already exists.
+		const existing = abstractId || draftAbstractIdRef.current;
+		if (existing && existing !== -1) {
+			return Number.parseInt(existing, 10);
+		}
+
+		// A create is already in flight (auto-save sentinel). Wait for it to land
+		// rather than racing a second create for the same submission.
+		if (draftAbstractIdRef.current === -1) {
+			for (let i = 0; i < 50; i++) {
+				await new Promise((resolve) => setTimeout(resolve, 100));
+				const id = draftAbstractIdRef.current;
+				if (id && id !== -1) {
+					return Number.parseInt(id, 10);
+				}
+			}
+			return null;
+		}
+
+		const formValues = form.getFieldsValue();
+		const title = (formValues.title || abstractData.title || '').trim();
+		if (!title) {
+			showWarning(
+				__('Please enter a title before adding attachments.', 'simplyconf')
+			);
+			return null;
+		}
+		if (!draftStatus?.status_id) {
+			showError(
+				__(
+					'Draft status not found. Please ensure statuses are configured for this event.',
+					'simplyconf'
+				)
+			);
+			return null;
+		}
+
+		// Claim the sentinel so a concurrent auto-save/upload doesn't double-create.
+		draftAbstractIdRef.current = -1;
+		try {
+			const result = await dispatch(
+				createAbstract({
+					payload: {
+						event_id: globalEventId,
+						track_id: formValues.track_id || abstractData.track_id || null,
+						title,
+						description:
+							formValues.description || abstractData.description || '',
+						status: Number.parseInt(draftStatus.status_id, 10),
+						authors: authors || [],
+						custom_fields: [],
+					},
+				})
+			).unwrap();
+			const newId = Number.parseInt(result.abstract_id, 10);
+			draftAbstractIdRef.current = newId;
+			setDraftAbstractId(newId);
+			return newId;
+		} catch (_error) {
+			draftAbstractIdRef.current = null;
+			showError(
+				__('Could not prepare the submission for upload.', 'simplyconf')
+			);
+			return null;
+		}
+	}, [
+		abstractId,
+		form,
+		abstractData,
+		draftStatus,
+		globalEventId,
+		authors,
+		dispatch,
+	]);
+
 	const handleSaveDraft = async () => {
 		try {
 			setIsSavingDraft(true);
@@ -895,6 +978,7 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 		loading,
 		setLoading,
 		draftAbstractId,
+		ensureDraft,
 		isSavingDraft,
 		setIsSavingDraft,
 		isSubmitting,
