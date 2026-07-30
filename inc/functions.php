@@ -383,6 +383,52 @@ function simplyconf_normalize_custom_fields( $custom_fields ) {
  * @param array $data Abstract data including event_id, track_id, session_id, title, description, status, custom_fields, authors
  * @return integer|WP_Error Abstract ID on success, WP_Error on failure
  */
+/**
+ * Whether the submission window for an event is closed for the CURRENT user.
+ *
+ * The deadline lives in events.deadline (a Y-m-d date) and is treated as
+ * inclusive through the END of that day in the site's timezone (wp_timezone()).
+ * Admins (manage_options) are exempt. Returns a WP_Error when submissions are
+ * closed, or null when they're still open (no deadline set / not yet passed /
+ * unparseable value).
+ *
+ * @param int $event_id
+ * @return WP_Error|null
+ */
+function simplyconf_check_submission_deadline( $event_id ) {
+	if ( current_user_can('manage_options') ) {
+		return null;
+	}
+
+	global $wpdb;
+	$events_tbl = SimplyConf_DB::get_table('events');
+	$deadline   = $wpdb->get_var(
+		$wpdb->prepare("SELECT deadline FROM $events_tbl WHERE event_id = %d", intval($event_id))
+	);
+
+	if ( empty($deadline) || $deadline === '0000-00-00' ) {
+		return null; // No deadline configured — always open.
+	}
+
+	try {
+		$tz  = wp_timezone();
+		$end = new DateTimeImmutable($deadline . ' 23:59:59', $tz);
+		$now = new DateTimeImmutable('now', $tz);
+	} catch ( Exception $e ) {
+		return null; // Unparseable deadline — don't block on bad data.
+	}
+
+	if ( $now > $end ) {
+		return new WP_Error(
+			'submission_deadline_passed',
+			'The submission deadline for this event has passed.',
+			array( 'status' => 403 )
+		);
+	}
+
+	return null;
+}
+
 function simplyconf_create_abstract( $data ) {
 	global $wpdb;
 
@@ -412,6 +458,26 @@ function simplyconf_create_abstract( $data ) {
 				'Submissions are closed for this event.',
 				array( 'status' => 403 )
 			);
+		}
+	}
+
+	// Block new SUBMISSIONS once the deadline has passed — but never block draft
+	// creation (a draft isn't a submission; the frontend auto-saves a draft the
+	// moment the author starts typing). Submitting a draft is separately gated in
+	// simplyconf_update_abstract on the draft→submitted transition.
+	$deadline_draft_id = $wpdb->get_var(
+		$wpdb->prepare(
+			"SELECT status_id FROM " . SimplyConf_DB::get_table('statuses') . " WHERE event_id = %d AND type = 'abstract' AND name = 'draft'",
+			$data['event_id']
+		)
+	);
+	$creating_as_draft = $deadline_draft_id
+		&& isset($data['status'])
+		&& (int) $data['status'] === (int) $deadline_draft_id;
+	if ( ! $creating_as_draft ) {
+		$deadline_error = simplyconf_check_submission_deadline($data['event_id']);
+		if ( is_wp_error($deadline_error) ) {
+			return $deadline_error;
 		}
 	}
 
@@ -677,6 +743,30 @@ function simplyconf_update_abstract( $abstract_id, $data ) {
 			$abstract_id
 		)
 	);
+
+	// Block submitting a draft after the deadline (admins exempt). Only the
+	// draft→submitted transition is gated — draft saves and edits to an
+	// already-submitted abstract are unaffected.
+	if ( isset($data['status']) ) {
+		$deadline_event_id = $wpdb->get_var(
+			$wpdb->prepare("SELECT event_id FROM {$abstracts_tbl} WHERE abstract_id = %d", $abstract_id)
+		);
+		$deadline_draft_id = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT status_id FROM " . SimplyConf_DB::get_table('statuses') . " WHERE event_id = %d AND type = 'abstract' AND name = 'draft'",
+				$deadline_event_id
+			)
+		);
+		$is_submitting = $deadline_draft_id
+			&& (int) $old_status === (int) $deadline_draft_id
+			&& (int) $data['status'] !== (int) $deadline_draft_id;
+		if ( $is_submitting ) {
+			$deadline_error = simplyconf_check_submission_deadline($deadline_event_id);
+			if ( is_wp_error($deadline_error) ) {
+				return $deadline_error;
+			}
+		}
+	}
 
 	// Update main abstract fields
 	$main_fields      = array(

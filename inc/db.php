@@ -132,7 +132,7 @@ $simplyconf_custom_fields_sql = "CREATE TABLE $simplyconf_custom_fields_tbl (
     `event_id` INT(11) NULL,
     `name` VARCHAR(100) NOT NULL,
     `label` VARCHAR(255) NOT NULL,
-    `type` ENUM('text','textarea','email','number','select','radio','checkbox','rating') NOT NULL,
+    `type` ENUM('text','textarea','email','number','select','radio','checkbox','rating','file_upload','header','paragraph') NOT NULL,
     `usage` ENUM('abstract','review','user','author') NOT NULL DEFAULT 'abstract',
     `options` TEXT,
     `required` TINYINT(1) DEFAULT 0,
@@ -147,9 +147,9 @@ $simplyconf_custom_fields_sql = "CREATE TABLE $simplyconf_custom_fields_tbl (
 ) $simplyconf_charset_collate;";
 dbDelta($simplyconf_custom_fields_sql);
 
-// Add file_upload to custom fields type ENUM (dbDelta cannot modify ENUMs)
+// Add file_upload + display-only header/paragraph to the type ENUM (dbDelta cannot modify ENUMs)
 $wpdb->query(
-	"ALTER TABLE $simplyconf_custom_fields_tbl MODIFY COLUMN `type` ENUM('text','textarea','email','number','select','radio','checkbox','rating','file_upload') NOT NULL"
+	"ALTER TABLE $simplyconf_custom_fields_tbl MODIFY COLUMN `type` ENUM('text','textarea','email','number','select','radio','checkbox','rating','file_upload','header','paragraph') NOT NULL"
 );
 
 // field values for abstracts, reviews, users, and authors

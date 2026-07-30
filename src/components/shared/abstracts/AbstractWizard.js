@@ -22,6 +22,7 @@ import {
 	Space,
 	Steps,
 	Tag,
+	Tooltip,
 	Typography,
 } from 'antd';
 import PropTypes from 'prop-types';
@@ -95,6 +96,7 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 		submittedStatus,
 		initialStatus,
 		isEditingLocked,
+		isSubmitDeadlineLocked,
 		saveStatus,
 		lastSaved,
 		handleStepChange,
@@ -546,7 +548,7 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 			title: getTerm('review', 1),
 			content: (
 				<div>
-					{abstractId || draftAbstractId ? (
+					{abstractId || draftAbstractId > 0 ? (
 						<AbstractView
 							abstractId={Number.parseInt(abstractId || draftAbstractId, 10)}
 							showNavigation={false}
@@ -587,27 +589,40 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 									{__('Save & Exit', 'simplyconf')}
 								</Button>
 							)}
-							<Button
-								type='primary'
-								size='large'
-								icon={<CheckCircleOutlined />}
-								data-testid='wizard-submit-btn'
-								loading={isSubmitting}
-								disabled={isEditingLocked || isSubmitting}
-								style={{
-									minWidth: '160px',
-									height: '48px',
-									fontSize: '16px',
-									fontWeight: 'bold',
-								}}
-								onClick={handleSubmit}
+							<Tooltip
+								title={
+									isSubmitDeadlineLocked
+										? __(
+												'The submission deadline for this event has passed.',
+												'simplyconf'
+											)
+										: null
+								}
 							>
-								{isEdit && !isDraftMode
-									? __('Update Abstract', 'simplyconf')
-									: isEdit && isDraftMode
-										? __('Submit Draft', 'simplyconf')
-										: __('Submit Abstract', 'simplyconf')}
-							</Button>
+								<Button
+									type='primary'
+									size='large'
+									icon={<CheckCircleOutlined />}
+									data-testid='wizard-submit-btn'
+									loading={isSubmitting}
+									disabled={
+										isEditingLocked || isSubmitting || isSubmitDeadlineLocked
+									}
+									style={{
+										minWidth: '160px',
+										height: '48px',
+										fontSize: '16px',
+										fontWeight: 'bold',
+									}}
+									onClick={handleSubmit}
+								>
+									{isEdit && !isDraftMode
+										? __('Update Abstract', 'simplyconf')
+										: isEdit && isDraftMode
+											? __('Submit Draft', 'simplyconf')
+											: __('Submit Abstract', 'simplyconf')}
+								</Button>
+							</Tooltip>
 						</Space>
 					</div>
 				</div>
@@ -663,7 +678,7 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 			</Row>
 			{!isEdit && (
 				<div style={{ marginTop: 16 }}>
-					{draftAbstractId ? (
+					{draftAbstractId > 0 ? (
 						<Tag color='blue' icon={<FileAddOutlined />}>
 							{sprintf(
 								__(

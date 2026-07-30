@@ -15,7 +15,13 @@ import CustomFieldFileUpload from './CustomFieldFileUpload';
 
 const { TextArea } = Input;
 const { Option } = Select;
-const { Text } = Typography;
+const { Text, Title } = Typography;
+
+// Display-only field types: informational content on a form (a section heading
+// or a rich-text blurb). They render static copy, take no input, hold no value,
+// and are never validated. The organizer's copy lives in the field's `label`
+// (heading text) and `description` (rich-text body).
+const DISPLAY_ONLY_FIELD_TYPES = ['header', 'paragraph'];
 
 /**
  * Unified renderer for all custom field types
@@ -37,11 +43,17 @@ function CustomFieldRenderer({
 		name,
 		label,
 		description,
+		help_text,
 		required,
 		options,
 		config = {},
 		field_id,
 	} = field;
+
+	// The blurb body for display-only types is stored in the help_text column
+	// (custom_fields has no `description` column); fall back to description just
+	// in case a caller passes a mapped object.
+	const displayContent = help_text || description || '';
 
 	// Helper function to safely convert values to numbers
 	const toNumber = (value, fallback = undefined) => {
@@ -339,6 +351,32 @@ function CustomFieldRenderer({
 			}
 		}
 	};
+
+	// Display-only types (section header / info paragraph): render static content
+	// with no Form.Item, no value, and no validation, regardless of form context.
+	if (DISPLAY_ONLY_FIELD_TYPES.includes(type)) {
+		return (
+			<div className='scf-blurb' style={{ marginBottom: 16 }}>
+				{/* Header: the label is the heading. Paragraph: no heading — the
+				    label is only the field's internal name, not shown. */}
+				{type === 'header' && label && (
+					<Title level={4} style={{ marginBottom: displayContent ? 4 : 0 }}>
+						{label}
+					</Title>
+				)}
+				{displayContent && (
+					// Body may be rich text (HTML) authored by the organizer in the
+					// field editor. Authors are trusted (admins/organizers).
+					// biome-ignore lint/security/noDangerouslySetInnerHtml: organizer-authored rich text
+					<div
+						className='scf-blurb__content'
+						// eslint-disable-next-line react/no-danger
+						dangerouslySetInnerHTML={{ __html: displayContent }}
+					/>
+				)}
+			</div>
+		);
+	}
 
 	// Wrap in Form.Item for consistent styling and validation
 	// Only use Form.Item if we have a proper form context

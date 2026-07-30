@@ -74,6 +74,18 @@ const Submissions = () => {
 	const isEventArchived =
 		currentEvent?.status === 0 || currentEvent?.status === '0';
 
+	// Submission deadline (events.deadline, a Y-m-d date) — inclusive through the
+	// end of that day. Blocks entering the create flow once it has passed; the
+	// server-side check in simplyconf_create_abstract/update is the backstop.
+	const isDeadlinePassed = (() => {
+		const dl = currentEvent?.deadline;
+		if (!dl || dl === '0000-00-00') return false;
+		const end = new Date(`${dl}T23:59:59`);
+		if (Number.isNaN(end.getTime())) return false;
+		return Date.now() > end.getTime();
+	})();
+	const isSubmissionClosed = isEventArchived || isDeadlinePassed;
+
 	const customFields = useSelector((state) =>
 		selectCustomFieldsByUsage(state, 'abstract')
 	);
@@ -826,13 +838,18 @@ const Submissions = () => {
 								title={
 									isEventArchived
 										? __('Submissions are closed for this event.', 'simplyconf')
-										: null
+										: isDeadlinePassed
+											? __(
+													'The submission deadline for this event has passed.',
+													'simplyconf'
+												)
+											: null
 								}
 							>
 								<Button
 									type='primary'
 									icon={<PlusOutlined />}
-									disabled={isEventArchived}
+									disabled={isSubmissionClosed}
 									onClick={() => {
 										// Find submit_limit setting from abstractSettings
 										const submitLimitSetting = abstractSettings.find(

@@ -1,7 +1,8 @@
 import { __ } from '@wordpress/i18n';
 import { ContentState, convertToRaw, EditorState, Modifier } from 'draft-js';
 import draftToHtml from 'draftjs-to-html';
-import { forwardRef, useEffect, useState } from 'react';
+import htmlToDraft from 'html-to-draftjs';
+import { forwardRef, useEffect, useRef, useState } from 'react';
 import { Editor } from 'react-draft-wysiwyg';
 import 'react-draft-wysiwyg/dist/react-draft-wysiwyg.css';
 import './WYSIWYGEditor.css';
@@ -77,18 +78,22 @@ const WYSIWYGEditor = forwardRef(
 		const isWordMode = countMode === 'word';
 		// Map disabled to readOnly for consistency with other form components
 		const isReadOnly = readOnly || disabled;
-		// Convert HTML to EditorState
+		// Convert HTML → EditorState, preserving formatting AND links (href). The
+		// old implementation stripped all tags to plain text, which dropped links
+		// and other markup every time an existing value was loaded/edited.
 		const createEditorState = (html) => {
 			if (html && html.trim() !== '') {
 				try {
-					// For now, create from plain text since HTML conversion is complex
-					// This ensures content is preserved even if formatting is lost initially
-					const plainText = html.replace(/<[^>]*>/g, ''); // Strip HTML tags
-					const contentState = ContentState.createFromText(plainText);
-					return EditorState.createWithContent(contentState);
+					const parsed = htmlToDraft(html);
+					if (parsed) {
+						const contentState = ContentState.createFromBlockArray(
+							parsed.contentBlocks,
+							parsed.entityMap
+						);
+						return EditorState.createWithContent(contentState);
+					}
 				} catch (error) {
 					console.warn('Error creating editor state from HTML:', error);
-					return EditorState.createEmpty();
 				}
 			}
 			return EditorState.createEmpty();
@@ -99,11 +104,13 @@ const WYSIWYGEditor = forwardRef(
 			createEditorState(value)
 		);
 
-		// Update editor state when value prop changes
+		// Track the last HTML the editor itself emitted so an external value change
+		// (e.g. loading a different field) resets the editor, but the editor's own
+		// onChange doesn't feed back and reset it mid-edit (which drops characters).
+		const lastEmittedRef = useRef(value);
 		useEffect(() => {
-			if (
-				value !== draftToHtml(convertToRaw(editorState.getCurrentContent()))
-			) {
+			if (value !== lastEmittedRef.current) {
+				lastEmittedRef.current = value;
 				setEditorState(createEditorState(value));
 			}
 		}, [value]);
@@ -123,8 +130,11 @@ const WYSIWYGEditor = forwardRef(
 				content === '<p><br></p>' ||
 				content === '<p></p>';
 
+			const emitted = isEmpty ? '' : content;
+			// Remember what we emitted so the value-prop effect doesn't reset us.
+			lastEmittedRef.current = emitted;
 			if (onChange) {
-				onChange(isEmpty ? '' : content);
+				onChange(emitted);
 			}
 		};
 

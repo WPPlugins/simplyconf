@@ -3,7 +3,7 @@ Contributors: kevonadonis
 Tags: conference, academic, abstracts, peer-review, submissions
 Requires at least: 5.0
 Tested up to: 7.0
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -107,6 +107,12 @@ Yes. Visit [simplyconf.com](https://simplyconf.com) for the managed hosted versi
 4. Export options for CSV, PDF abstract books, and conference programs
 
 == Changelog ==
+
+= 1.0.6 - 2026-07-30 =
+* Fix - A follow-up to the 1.0.5 attachment fix: on a new single-page submission the file could upload to a draft that the final submit didn't reuse, so it appeared in the media library but not on the submission. The submission now always reuses that draft, and the draft id is handled correctly (no more "Draft Saved (ID: -1)").
+* Feature - Submission deadlines are now enforced. Once an event's deadline passes, authors can no longer start a new submission or submit a draft; the button is disabled with a clear "deadline has passed" message and the server rejects late submissions. Organizers/admins are exempt, and already-submitted work can still be revised.
+* Feature - Two new custom field types, "Section Header" and "Info Text / Paragraph", let organizers add headings and rich-text instructions directly on submission and review forms (no answer collected).
+* Fix - The rich-text editor no longer strips links and formatting when you re-open existing content to edit it. This affected custom field text, abstract text, and email templates.
 
 = 1.0.5 - 2026-07-29 =
 * Fix - Files attached to a frontend abstract submission could be silently lost — the upload reported success but the file never reached the organizer and did not appear in the admin area. This happened when a file was added before the submission finished auto-saving as a draft (most common on the single-page submission form, where the upload area sits right next to the title field). Uploads now wait for the draft to be ready, so attachments are always saved to the correct submission.

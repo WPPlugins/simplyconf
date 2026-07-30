@@ -32,6 +32,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { sprintf } from 'sprintf-js';
 
+// Display-only custom field types (section header / info paragraph): they render
+// informational content, take no input and hold no value, so they're never
+// required and never contribute a stored custom_value on submission.
+const DISPLAY_ONLY_FIELD_TYPES = ['header', 'paragraph'];
+
 /**
  * Shared state, selectors, effects, and handlers for abstract form components.
  *
@@ -177,6 +182,19 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 	const canEditFinalStatus = isAdminMode;
 	const isEditingLocked = isEdit && isInFinalStatus && !canEditFinalStatus;
 
+	// After the submission deadline, block submitting a NEW abstract or a DRAFT
+	// (the server enforces the same). Editing an already-submitted abstract stays
+	// allowed (revisions); admins are always exempt.
+	const isSubmitDeadlineLocked = useMemo(() => {
+		if (isAdminMode) return false;
+		if (isEdit && !isDraftMode) return false;
+		const dl = currentEvent?.deadline;
+		if (!dl || dl === '0000-00-00') return false;
+		const end = new Date(`${dl}T23:59:59`);
+		if (Number.isNaN(end.getTime())) return false;
+		return Date.now() > end.getTime();
+	}, [isAdminMode, isEdit, isDraftMode, currentEvent]);
+
 	const isAttachmentsEnabled = useMemo(() => {
 		if (settingsLoading) return true;
 		return getBooleanSetting(showAttachments, false);
@@ -269,8 +287,9 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 			}
 
 			if (!isEdit) {
+				// Claim the in-flight sentinel in the REF only — never in state, or
+				// "-1" leaks into the UI ("Draft Saved (ID: -1)").
 				draftAbstractIdRef.current = -1;
-				setDraftAbstractId(-1);
 				return createAbstract({ payload: draftPayload });
 			}
 
@@ -285,7 +304,18 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 					const parsedId = Number.parseInt(newAbstractId, 10);
 					draftAbstractIdRef.current = parsedId;
 					setDraftAbstractId(parsedId);
+				} else {
+					// Couldn't resolve an id — release the sentinel so saves aren't
+					// wedged at -1.
+					draftAbstractIdRef.current = null;
 				}
+			}
+		},
+		() => {
+			// Save failed (e.g. deadline/limit rejection): release the in-flight
+			// sentinel so the next edit can retry instead of being stuck at -1.
+			if (draftAbstractIdRef.current === -1) {
+				draftAbstractIdRef.current = null;
 			}
 		}
 	);
@@ -629,7 +659,7 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 
 		if (visibleCustomFields.length > 0) {
 			visibleCustomFields.forEach((field) => {
-				if (field.required) {
+				if (field.required && !DISPLAY_ONLY_FIELD_TYPES.includes(field.type)) {
 					const customFieldValue = abstractData.custom_fields?.find(
 						(cf) => String(cf.field_id) === String(field.field_id)
 					)?.value;
@@ -714,7 +744,19 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 					},
 				})
 			).unwrap();
-			const newId = Number.parseInt(result.abstract_id, 10);
+			// createAbstract returns a normalizr result ({ result, entities }),
+			// NOT { abstract_id }. Extract the id the same way the auto-save does.
+			const newId = Number.parseInt(
+				result?.result ?? Object.keys(result?.entities?.abstracts || {})[0],
+				10
+			);
+			if (!newId || Number.isNaN(newId)) {
+				draftAbstractIdRef.current = null;
+				showError(
+					__('Could not prepare the submission for upload.', 'simplyconf')
+				);
+				return null;
+			}
 			draftAbstractIdRef.current = newId;
 			setDraftAbstractId(newId);
 			return newId;
@@ -746,10 +788,12 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 				visibleCustomFields.length > 0 &&
 				Object.keys(formValues).length > 0
 			) {
-				const custom_fields = visibleCustomFields.map((field) => ({
-					field_id: field.field_id,
-					value: formValues[field.field_id] ?? formValues[field.name] ?? '',
-				}));
+				const custom_fields = visibleCustomFields
+					.filter((field) => !DISPLAY_ONLY_FIELD_TYPES.includes(field.type))
+					.map((field) => ({
+						field_id: field.field_id,
+						value: formValues[field.field_id] ?? formValues[field.name] ?? '',
+					}));
 				currentData = { ...currentData, custom_fields };
 			}
 
@@ -806,7 +850,16 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 					createAbstract({ payload: draftPayload })
 				).unwrap();
 
-				setDraftAbstractId(result.abstract_id);
+				// createAbstract returns a normalizr result ({ result, entities }),
+				// not { abstract_id } — extract the id the same way elsewhere does.
+				const newDraftId = Number.parseInt(
+					result?.result ?? Object.keys(result?.entities?.abstracts || {})[0],
+					10
+				);
+				if (newDraftId && !Number.isNaN(newDraftId)) {
+					draftAbstractIdRef.current = newDraftId;
+					setDraftAbstractId(newDraftId);
+				}
 				showSuccess(__('Draft saved successfully!', 'simplyconf'));
 			}
 		} catch (_error) {
@@ -840,10 +893,12 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 					formValues[field.name] !== undefined
 			);
 			if (hasFieldsInForm) {
-				const custom_fields = visibleCustomFields.map((field) => ({
-					field_id: field.field_id,
-					value: formValues[field.field_id] ?? formValues[field.name] ?? '',
-				}));
+				const custom_fields = visibleCustomFields
+					.filter((field) => !DISPLAY_ONLY_FIELD_TYPES.includes(field.type))
+					.map((field) => ({
+						field_id: field.field_id,
+						value: formValues[field.field_id] ?? formValues[field.name] ?? '',
+					}));
 				setAbstractData((prev) => ({ ...prev, custom_fields }));
 				abstractData.custom_fields = custom_fields;
 			}
@@ -911,10 +966,15 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 				setIsSubmitted(true);
 				setCurrentAbstractStatus(submittedStatusId);
 				showSuccess(__('Draft submitted successfully!', 'simplyconf'));
-			} else if (draftAbstractId) {
+			} else if (draftAbstractId || draftAbstractIdRef.current > 0) {
+				// Reuse the draft that auto-save / ensureDraft already created (any
+				// attachments are keyed to its id). Fall back to the ref in case the
+				// state var lagged, so we never mint a NEW abstract here and strand
+				// the uploaded file on the old draft id.
+				const targetDraftId = draftAbstractId || draftAbstractIdRef.current;
 				await dispatch(
 					updateAbstract({
-						absId: draftAbstractId,
+						absId: targetDraftId,
 						payload: {
 							...abstractData,
 							event_id: globalEventId,
@@ -945,11 +1005,17 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 				navigate,
 				isAdminMode ? 'abstracts' : 'submissions'
 			);
-		} catch (_error) {
+		} catch (error) {
+			// Surface the server's specific reason (e.g. deadline passed / submission
+			// limit / archived) instead of a generic failure. The thunks reject with
+			// the API message string (rejectWithValue).
+			const serverMessage =
+				typeof error === 'string' ? error : error?.message || '';
 			showError(
-				isEdit
-					? __('Update failed', 'simplyconf')
-					: __('Submission failed', 'simplyconf')
+				serverMessage ||
+					(isEdit
+						? __('Update failed', 'simplyconf')
+						: __('Submission failed', 'simplyconf'))
 			);
 		} finally {
 			setIsSubmitting(false);
@@ -1020,6 +1086,7 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 		initialStatus,
 		currentStatusObject,
 		isEditingLocked,
+		isSubmitDeadlineLocked,
 
 		// Attachments
 		currentAttachments,

@@ -51,6 +51,30 @@ class SimplyConf_Migrations {
             self::migrate_title_count_setting();
             self::set_migration_version('1.4.0');
         }
+
+        if (version_compare($current_version, '1.5.0', '<')) {
+            self::migrate_custom_field_display_types();
+            self::set_migration_version('1.5.0');
+        }
+    }
+
+    /**
+     * Migration: allow the display-only 'header' and 'paragraph' custom field
+     * types. The type column is an ENUM (dbDelta can't modify it), so an invalid
+     * value is silently truncated to '' — the field then renders as a text input.
+     */
+    private static function migrate_custom_field_display_types() {
+        global $wpdb;
+
+        if (!class_exists('SimplyConf_DB')) {
+            require_once SIMPLYCONF_PATH . 'inc/database.php';
+        }
+
+        $custom_fields_table = SimplyConf_DB::get_table('custom_fields');
+        $wpdb->query(
+            "ALTER TABLE $custom_fields_table MODIFY COLUMN `type` ENUM('text','textarea','email','number','select','radio','checkbox','rating','file_upload','header','paragraph') NOT NULL"
+        );
+        error_log('SimplyConf: Added header/paragraph to the custom_fields type ENUM');
     }
 
     /**

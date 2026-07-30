@@ -15,6 +15,7 @@ import {
 	selectCustomFieldsByUsage,
 	updateCustomField,
 } from '@state/customFieldsSlice';
+import { WYSIWYGEditor } from '@utils';
 import { showSuccess } from '@utils/feedback';
 import { __ } from '@wordpress/i18n';
 import {
@@ -63,6 +64,10 @@ const CustomFieldsAdmin = ({ eventId, usage = 'abstract', title }) => {
 
 		// File upload type
 		{ value: 'file_upload', label: __('File Upload', 'simplyconf') },
+
+		// Display-only types (no input): informational content on the form
+		{ value: 'header', label: __('Section Header', 'simplyconf') },
+		{ value: 'paragraph', label: __('Info Text / Paragraph', 'simplyconf') },
 	];
 	const dispatch = useDispatch();
 	const fields = useSelector((state) =>
@@ -516,15 +521,40 @@ const CustomFieldsAdmin = ({ eventId, usage = 'abstract', title }) => {
 												];
 												const ratingTypes = ['rating'];
 												const fileUploadTypes = ['file_upload'];
+												const displayTypes = ['header', 'paragraph'];
 
 												// Only show configuration card if there are specific options for this field type
 												const hasConfiguration =
 													optionBasedTypes.includes(fieldType) ||
 													ratingTypes.includes(fieldType) ||
-													fileUploadTypes.includes(fieldType);
+													fileUploadTypes.includes(fieldType) ||
+													displayTypes.includes(fieldType);
 
 												return hasConfiguration ? (
 													<>
+														{/* Rich-text content for display-only types (header/paragraph). */}
+														{displayTypes.includes(fieldType) && (
+															<Form.Item
+																name='help_text'
+																label={
+																	fieldType === 'header'
+																		? __('Sub-text (optional)', 'simplyconf')
+																		: __('Content', 'simplyconf')
+																}
+																extra={__(
+																	'Informational content shown on the form. No answer is collected for this field.',
+																	'simplyconf'
+																)}
+															>
+																<WYSIWYGEditor
+																	placeholder={__(
+																		'Enter the text to display on the form…',
+																		'simplyconf'
+																	)}
+																	minHeight={150}
+																/>
+															</Form.Item>
+														)}
 														{/* Options for selection-based fields */}
 														{optionBasedTypes.includes(fieldType) && (
 															<Form.Item

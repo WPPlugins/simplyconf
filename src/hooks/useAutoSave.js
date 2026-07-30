@@ -6,18 +6,23 @@ export const useAutoSave = (
 	data,
 	saveAction,
 	delay = 3000,
-	onSaveSuccess = null
+	onSaveSuccess = null,
+	onSaveError = null
 ) => {
 	const [saveStatus, setSaveStatus] = useState('saved'); // 'saving', 'saved', 'error'
 	const [lastSaved, setLastSaved] = useState(null);
 	const dispatch = useDispatch();
 	const isFirstRender = useRef(true);
 	const onSaveSuccessRef = useRef(onSaveSuccess);
+	const onSaveErrorRef = useRef(onSaveError);
 
-	// Keep callback ref updated
+	// Keep callback refs updated
 	useEffect(() => {
 		onSaveSuccessRef.current = onSaveSuccess;
 	}, [onSaveSuccess]);
+	useEffect(() => {
+		onSaveErrorRef.current = onSaveError;
+	}, [onSaveError]);
 
 	// Debounced save function
 	const debouncedSave = useRef(
@@ -42,6 +47,9 @@ export const useAutoSave = (
 			} catch (error) {
 				setSaveStatus('error');
 				console.error('Auto-save failed:', error);
+				if (onSaveErrorRef.current) {
+					onSaveErrorRef.current(error);
+				}
 			}
 		}, delay)
 	).current;

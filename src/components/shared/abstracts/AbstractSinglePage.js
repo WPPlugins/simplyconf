@@ -19,6 +19,7 @@ import {
 	Select,
 	Space,
 	Tag,
+	Tooltip,
 	Typography,
 } from 'antd';
 import PropTypes from 'prop-types';
@@ -78,6 +79,7 @@ const AbstractSinglePage = ({ abstractId: propAbstractId }) => {
 		countMode,
 		draftStatus,
 		isEditingLocked,
+		isSubmitDeadlineLocked,
 		saveStatus,
 		lastSaved,
 		handleSaveAndExit,
@@ -119,7 +121,7 @@ const AbstractSinglePage = ({ abstractId: propAbstractId }) => {
 			</Row>
 			{!isEdit && (
 				<div style={{ marginTop: 16 }}>
-					{draftAbstractId ? (
+					{draftAbstractId > 0 ? (
 						<Tag color='blue' icon={<FileAddOutlined />}>
 							{sprintf(
 								__(
@@ -475,32 +477,45 @@ const AbstractSinglePage = ({ abstractId: propAbstractId }) => {
 									{__('Save & Exit', 'simplyconf')}
 								</Button>
 							)}
-							<Button
-								type='primary'
-								size='large'
-								icon={<CheckCircleOutlined />}
-								data-testid='single-page-submit-btn'
-								loading={isSubmitting}
-								disabled={isEditingLocked || isSubmitting}
-								style={{ fontWeight: 'bold' }}
-								onClick={async () => {
-									try {
-										await form.validateFields();
-									} catch (_err) {
-										showError(
-											__('Please fill in all required fields', 'simplyconf')
-										);
-										return;
-									}
-									handleSubmit();
-								}}
+							<Tooltip
+								title={
+									isSubmitDeadlineLocked
+										? __(
+												'The submission deadline for this event has passed.',
+												'simplyconf'
+											)
+										: null
+								}
 							>
-								{isEdit && !isDraftMode
-									? __('Update Abstract', 'simplyconf')
-									: isEdit && isDraftMode
-										? __('Submit Draft', 'simplyconf')
-										: __('Submit Abstract', 'simplyconf')}
-							</Button>
+								<Button
+									type='primary'
+									size='large'
+									icon={<CheckCircleOutlined />}
+									data-testid='single-page-submit-btn'
+									loading={isSubmitting}
+									disabled={
+										isEditingLocked || isSubmitting || isSubmitDeadlineLocked
+									}
+									style={{ fontWeight: 'bold' }}
+									onClick={async () => {
+										try {
+											await form.validateFields();
+										} catch (_err) {
+											showError(
+												__('Please fill in all required fields', 'simplyconf')
+											);
+											return;
+										}
+										handleSubmit();
+									}}
+								>
+									{isEdit && !isDraftMode
+										? __('Update Abstract', 'simplyconf')
+										: isEdit && isDraftMode
+											? __('Submit Draft', 'simplyconf')
+											: __('Submit Abstract', 'simplyconf')}
+								</Button>
+							</Tooltip>
 						</Space>
 					</div>
 				</Form>
