@@ -16,7 +16,7 @@ import { showError, showSuccess } from '@utils/feedback';
 import { __ } from '@wordpress/i18n';
 import { Button, Card, Modal, Spin, Typography, Upload } from 'antd';
 import PropTypes from 'prop-types';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { sprintf } from 'sprintf-js';
 
@@ -40,6 +40,23 @@ const DocumentsStep = ({
 	// Use abstractId for edit mode, draftAbstractId for new abstracts
 	const currentAbstractId = abstractId || draftAbstractId;
 	const eventId = abstractData.event_id;
+
+	// Load this abstract's existing attachments when the step mounts (edit/view
+	// of an existing submission). Without this, DocumentsStep only ever fetched
+	// after an upload, so previously-uploaded files could be missing from the
+	// list until the store happened to be populated elsewhere.
+	useEffect(() => {
+		const id = Number.parseInt(currentAbstractId, 10);
+		if (id > 0) {
+			dispatch(
+				fetchAttachments({
+					entityType: 'abstract',
+					entityId: id,
+					eventId,
+				})
+			);
+		}
+	}, [currentAbstractId, eventId, dispatch]);
 
 	// Get settings
 	const showAttachments = useSelector((state) =>
@@ -119,14 +136,21 @@ const DocumentsStep = ({
 	if (!isAttachmentsEnabled) {
 		return (
 			<div>
-				<div style={{ textAlign: 'center' }}>
-					<Button onClick={onBack} style={{ marginRight: 8 }}>
-						{__('Back', 'simplyconf')}
-					</Button>
-					<Button type='primary' onClick={onNext}>
-						{__('Continue', 'simplyconf')}
-					</Button>
-				</div>
+				{/* Step navigation only in wizard mode (single-page has no steps) */}
+				{(onBack || onNext) && (
+					<div style={{ textAlign: 'center' }}>
+						{onBack && (
+							<Button onClick={onBack} style={{ marginRight: 8 }}>
+								{__('Back', 'simplyconf')}
+							</Button>
+						)}
+						{onNext && (
+							<Button type='primary' onClick={onNext}>
+								{__('Continue', 'simplyconf')}
+							</Button>
+						)}
+					</div>
+				)}
 			</div>
 		);
 	}
@@ -378,21 +402,32 @@ const DocumentsStep = ({
 				)}
 			</Card>
 
-			<div style={{ textAlign: 'center', marginTop: 24 }}>
-				<Button onClick={onBack} style={{ marginRight: 8 }} disabled={disabled}>
-					{__('Back', 'simplyconf')}
-				</Button>
-				<Button
-					type='primary'
-					onClick={onNext}
-					disabled={
-						disabled ||
-						(isAttachmentsRequired && currentAttachments.length === 0)
-					}
-				>
-					{__('Next', 'simplyconf')}
-				</Button>
-			</div>
+			{/* Step navigation only in wizard mode (single-page has no steps) */}
+			{(onBack || onNext) && (
+				<div style={{ textAlign: 'center', marginTop: 24 }}>
+					{onBack && (
+						<Button
+							onClick={onBack}
+							style={{ marginRight: 8 }}
+							disabled={disabled}
+						>
+							{__('Back', 'simplyconf')}
+						</Button>
+					)}
+					{onNext && (
+						<Button
+							type='primary'
+							onClick={onNext}
+							disabled={
+								disabled ||
+								(isAttachmentsRequired && currentAttachments.length === 0)
+							}
+						>
+							{__('Next', 'simplyconf')}
+						</Button>
+					)}
+				</div>
+			)}
 		</div>
 	);
 };
@@ -406,8 +441,9 @@ DocumentsStep.propTypes = {
 		description: PropTypes.string,
 	}).isRequired,
 	isEdit: PropTypes.bool.isRequired,
-	onBack: PropTypes.func.isRequired,
-	onNext: PropTypes.func.isRequired,
+	// Optional: only supplied in wizard (stepped) mode; single-page omits them.
+	onBack: PropTypes.func,
+	onNext: PropTypes.func,
 	disabled: PropTypes.bool,
 };
 

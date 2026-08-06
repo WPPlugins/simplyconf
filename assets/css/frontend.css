@@ -199,3 +199,61 @@ a:hover {
 .sc-dropdown .sc-btn.sc-btn-color-dangerous > span {
 	color: #ef4444 !important;
 }
+
+/**
+ * Content-area button text — theme hardening (submission flow, etc.).
+ *
+ * The popover/dropdown hardening above only covers the action menu. The same
+ * host-theme problem (forcing button/span text to a light colour, e.g.
+ * `color: #fff !important` on a wrapper) also hit the buttons inside the routed
+ * content — Back / Next / Save & Exit / Cancel on the submission form and the
+ * like — turning them white-on-white (present but unreadable). Pin legible text
+ * for the default/danger buttons within the content region only. Scoped to
+ * `.simplyconf-frontend-content` so the header buttons, which are intentionally
+ * white on the gradient, are never affected.
+ */
+.simplyconf-frontend-content .sc-btn.sc-btn-color-default,
+.simplyconf-frontend-content .sc-btn.sc-btn-color-default > span {
+	color: rgba(0, 0, 0, 0.88) !important;
+}
+
+.simplyconf-frontend-content .sc-btn.sc-btn-color-dangerous,
+.simplyconf-frontend-content .sc-btn.sc-btn-color-dangerous > span {
+	color: #ef4444 !important;
+}
+
+/* Solid/primary buttons keep white text on their coloured fill. */
+.simplyconf-frontend-content .sc-btn-primary,
+.simplyconf-frontend-content .sc-btn-primary > span {
+	color: #fff !important;
+}
+
+/**
+ * Modal & drawer buttons — same theme hardening.
+ *
+ * antd renders modals/drawers in a portal on <body>, so they sit OUTSIDE
+ * `.simplyconf-frontend-content` and aren't covered by the rules above. This
+ * catches the author modal, confirmation dialogs, and any drawer — their
+ * default/danger buttons (Cancel, Remove, …) stay legible, and primary buttons
+ * keep white text.
+ */
+.sc-modal .sc-btn.sc-btn-color-default,
+.sc-modal .sc-btn.sc-btn-color-default > span,
+.sc-drawer .sc-btn.sc-btn-color-default,
+.sc-drawer .sc-btn.sc-btn-color-default > span {
+	color: rgba(0, 0, 0, 0.88) !important;
+}
+
+.sc-modal .sc-btn.sc-btn-color-dangerous,
+.sc-modal .sc-btn.sc-btn-color-dangerous > span,
+.sc-drawer .sc-btn.sc-btn-color-dangerous,
+.sc-drawer .sc-btn.sc-btn-color-dangerous > span {
+	color: #ef4444 !important;
+}
+
+.sc-modal .sc-btn-primary,
+.sc-modal .sc-btn-primary > span,
+.sc-drawer .sc-btn-primary,
+.sc-drawer .sc-btn-primary > span {
+	color: #fff !important;
+}

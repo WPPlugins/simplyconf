@@ -294,8 +294,10 @@ class SimplyConf_License_Manager {
 			'url'        => home_url()
 		);
 
-		// Use local store URL for development, production URL otherwise
-		$store_url = defined('WP_DEBUG') && WP_DEBUG ? 'http://simplyconfcom.local' : 'https://simplyconf.com';
+		// Store URL: production by default. Override for local dev by defining
+		// SIMPLYCONF_STORE_URL in wp-config — NOT tied to WP_DEBUG (a client with
+		// debugging on must still reach the real store).
+		$store_url = defined('SIMPLYCONF_STORE_URL') ? SIMPLYCONF_STORE_URL : 'https://simplyconf.com';
 		$response = wp_remote_post( $store_url, array( 'body' => $api_params, 'timeout' => 15, 'sslverify' => true ) );
 
 		// Debug logging (license key intentionally omitted)
@@ -438,8 +440,10 @@ class SimplyConf_License_Manager {
 			'url'        => home_url()
 		);
 
-		// Use local store URL for development, production URL otherwise
-		$store_url = defined('WP_DEBUG') && WP_DEBUG ? 'http://simplyconfcom.local' : 'https://simplyconf.com';
+		// Store URL: production by default. Override for local dev by defining
+		// SIMPLYCONF_STORE_URL in wp-config — NOT tied to WP_DEBUG (a client with
+		// debugging on must still reach the real store).
+		$store_url = defined('SIMPLYCONF_STORE_URL') ? SIMPLYCONF_STORE_URL : 'https://simplyconf.com';
 		$response = wp_remote_post( $store_url, array( 'body' => $api_params, 'timeout' => 15, 'sslverify' => true ) );
 
 		if ( is_wp_error( $response ) ) {

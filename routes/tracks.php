@@ -38,7 +38,7 @@ class SimplyConf_Track_Routes {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( $this, 'create_track' ),
-				'permission_callback' => array( $this, 'get_permission' ),
+				'permission_callback' => array( $this, 'write_permission' ),
 			)
 		);
 		register_rest_route(
@@ -47,7 +47,7 @@ class SimplyConf_Track_Routes {
 			array(
 				'methods'             => 'PUT',
 				'callback'            => array( $this, 'update_track' ),
-				'permission_callback' => array( $this, 'get_permission' ),
+				'permission_callback' => array( $this, 'write_permission' ),
 			)
 		);
 		register_rest_route(
@@ -56,7 +56,7 @@ class SimplyConf_Track_Routes {
 			array(
 				'methods'             => 'DELETE',
 				'callback'            => array( $this, 'delete_track' ),
-				'permission_callback' => array( $this, 'get_permission' ),
+				'permission_callback' => array( $this, 'write_permission' ),
 			)
 		);
 
@@ -65,6 +65,16 @@ class SimplyConf_Track_Routes {
 	public function get_permission( $request ) {
 		$is_authenticated = is_user_logged_in();
 		return apply_filters('simplyconf_permission_check', $is_authenticated, 'tracks');
+	}
+
+	/**
+	 * Writes (create/update/delete tracks) are conference-structure changes —
+	 * admin only. GET stays on get_permission so the frontend can read tracks.
+	 * Was get_permission (is_user_logged_in) → any logged-in user could
+	 * create/modify/delete tracks.
+	 */
+	public function write_permission( $request ) {
+		return apply_filters( 'simplyconf_permission_check', current_user_can('manage_options'), 'tracks_write' );
 	}
 
 	public function get_tracks( $req ) {

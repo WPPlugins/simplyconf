@@ -71,7 +71,7 @@ class SimplyConf_Abstract_Routes {
 			array(
 				'methods'             => 'DELETE',
 				'callback'            => array( $this, 'delete_abstract' ),
-				'permission_callback' => array( $this, 'get_permission' ),
+				'permission_callback' => array( $this, 'delete_abstract_permission' ),
 			)
 		);
 	}
@@ -111,6 +111,22 @@ class SimplyConf_Abstract_Routes {
 	}
 
 	public function update_abstract_permission( $request ) {
+		return $this->can_write_abstract( $request, 'update_abstract' );
+	}
+
+	public function delete_abstract_permission( $request ) {
+		return $this->can_write_abstract( $request, 'delete_abstract' );
+	}
+
+	/**
+	 * Write authorization for a single abstract: admin, the owner, or a track
+	 * chair for the abstract's track. Previously PUT allowed ANY user holding
+	 * ANY event role (which every author has → any participant could edit any
+	 * abstract), and DELETE only checked is_user_logged_in (any user could
+	 * delete any abstract). Both were broken object-level access control.
+	 * Add-ons may still widen via the simplyconf_permission_check filter.
+	 */
+	private function can_write_abstract( $request, $action ) {
 		if ( ! is_user_logged_in() ) {
 			return false;
 		}
@@ -118,28 +134,24 @@ class SimplyConf_Abstract_Routes {
 			return true;
 		}
 		global $wpdb;
-		$abstract_id   = intval( $request->get_param('id') );
-		$abstracts_tbl = SimplyConf_DB::get_table('abstracts');
-		$abstract      = $wpdb->get_row(
-			$wpdb->prepare( "SELECT submit_by, event_id FROM $abstracts_tbl WHERE abstract_id = %d", $abstract_id )
+		$abstract_id = intval( $request->get_param('id') );
+		$abstract    = $wpdb->get_row(
+			$wpdb->prepare( "SELECT submit_by, event_id FROM {$this->abstracts_tbl} WHERE abstract_id = %d", $abstract_id )
 		);
 		if ( ! $abstract ) {
 			return false;
 		}
-		// Author owns the abstract.
+		// Owner may manage their own abstract.
 		if ( intval( $abstract->submit_by ) === get_current_user_id() ) {
 			return true;
 		}
-		// User has any event-scoped role (reviewer, track_chair, etc.).
-		$roles_tbl = SimplyConf_DB::get_table('event_user_roles');
-		$has_role  = $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT COUNT(*) FROM $roles_tbl WHERE event_id = %d AND user_id = %d",
-				$abstract->event_id,
-				get_current_user_id()
-			)
-		);
-		return apply_filters( 'simplyconf_permission_check', (bool) $has_role, 'update_abstract' );
+		// Track chair for this abstract's track may manage it.
+		if ( function_exists('simplyconf_is_track_chair_for_abstract')
+			&& simplyconf_is_track_chair_for_abstract( $abstract_id, intval( $abstract->event_id ) ) ) {
+			return true;
+		}
+		// Everyone else denied by default (reviewers review via the reviews API).
+		return apply_filters( 'simplyconf_permission_check', false, $action );
 	}
 
 	public function get_abstracts( $req ) {

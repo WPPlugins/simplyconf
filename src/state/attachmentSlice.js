@@ -235,28 +235,30 @@ const attachmentSlice = createSlice({
 				state.errorMessage = '';
 				const newAttachments = action.payload || [];
 
-				// Check if this is a filtered fetch or a full fetch
-				const isFilteredFetch =
-					newAttachments.length > 0 &&
-					newAttachments.every(
-						(a) =>
-							a.entity_type === newAttachments[0]?.entity_type &&
-							a.entity_id === newAttachments[0]?.entity_id
-					);
+				// Classify by the QUERY (thunk arg), not the result. A per-entity
+				// fetch that returns EMPTY must only clear that entity's rows — the
+				// old code keyed off newAttachments[0], so an empty entity fetch
+				// fell through to "replace all" and wiped every attachment in the
+				// store (e.g. an existing file vanishing when a sibling entity
+				// fetch came back empty).
+				const arg = action.meta?.arg || {};
+				const isFilteredFetch = !!(arg.entityType && arg.entityId);
 
-				if (isFilteredFetch && newAttachments.length > 0) {
-					// Remove existing attachments for this specific entity to avoid duplicates
-					const entityType = newAttachments[0].entity_type;
-					const entityId = newAttachments[0].entity_id;
+				if (isFilteredFetch) {
+					const entityType = arg.entityType;
+					const entityId = String(arg.entityId);
 
+					// Drop this entity's existing rows, then add the (possibly
+					// empty) fresh result — never touching other entities.
 					state.attachments = state.attachments.filter(
-						(a) => !(a.entity_type === entityType && a.entity_id === entityId)
+						(a) =>
+							!(
+								a.entity_type === entityType && String(a.entity_id) === entityId
+							)
 					);
-
-					// Add new attachments
 					state.attachments.push(...newAttachments);
 				} else {
-					// Full fetch or mixed entities - replace all attachments
+					// Full/event-wide fetch — replace all.
 					state.attachments = newAttachments;
 				}
 

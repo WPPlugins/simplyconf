@@ -40,7 +40,10 @@ class SimplyConf_Users_Routes {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( $this, 'create_user' ),
-				'permission_callback' => array( $this, 'get_permission' ),
+				// Creating WP users is an admin action (public self-registration
+				// goes through /auth/register). Was is_user_logged_in → any
+				// logged-in user could create arbitrary WP accounts.
+				'permission_callback' => array( $this, 'admin_permission' ),
 			)
 		);
 		register_rest_route(
@@ -77,7 +80,10 @@ class SimplyConf_Users_Routes {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( $this, 'set_event_user_role' ),
-				'permission_callback' => array( $this, 'get_permission' ),
+				// Assigning event roles is an admin action (the bulk sibling
+				// /event-users/roles already required this). Was is_user_logged_in
+				// → any logged-in user could self-escalate to track_chair/reviewer.
+				'permission_callback' => array( $this, 'admin_permission' ),
 			)
 		);
 		register_rest_route(

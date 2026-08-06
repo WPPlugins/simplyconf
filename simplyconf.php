@@ -3,8 +3,9 @@
  * Plugin Name: SimplyConf
  * Plugin URI: https://simplyconf.com
  * Description: A lightweight and flexible conference submission and event management plugin for WordPress. Create events, accept submissions, manage users, and export submission data — all from your dashboard.
- * Version: 1.0.6
- * Author: Kevon Adonis
+ * Version: 1.0.7
+ * Author: SimplyConf
+ * Author URI: https://simplyconf.com
  * Text Domain: simplyconf
  * Domain Path: /languages
  * License: GPL-2.0+
@@ -17,18 +18,53 @@
 defined('ABSPATH') or die("ERROR: You do not have permission to access this page");
 
 /**
+ * Plugins-screen links.
+ * Left (action) links: Settings + Licenses. Right (meta) links: Docs + Support,
+ * and drop the default "Visit plugin site" (redundant with the By SimplyConf author link).
+ */
+add_filter('plugin_action_links_' . plugin_basename(__FILE__), function ($links) {
+	return array_merge(array(
+		'<a href="' . esc_url(admin_url('admin.php?page=simplyconf')) . '">' . esc_html__('Settings', 'simplyconf') . '</a>',
+		'<a href="' . esc_url(admin_url('admin.php?page=simplyconf#settings/licenses')) . '">' . esc_html__('Licenses', 'simplyconf') . '</a>',
+	), $links);
+});
+add_filter('plugin_row_meta', function ($links, $file) {
+	if (plugin_basename(__FILE__) !== $file) {
+		return $links;
+	}
+	$visit = __('Visit plugin site');
+	foreach ($links as $i => $l) {
+		if (false !== strpos($l, $visit)) {
+			unset($links[$i]);
+		}
+	}
+	$links[] = '<a href="https://simplyconf.com/docs/" target="_blank" rel="noopener noreferrer">' . esc_html__('Docs', 'simplyconf') . '</a>';
+	$links[] = '<a href="https://simplyconf.com/support/" target="_blank" rel="noopener noreferrer">' . esc_html__('Support', 'simplyconf') . '</a>';
+	return $links;
+}, 10, 2);
+
+/**
  * Define Plugins Contants
  */
 define('SIMPLYCONF_PATH', trailingslashit(plugin_dir_path(__FILE__)));
 define('SIMPLYCONF_URL', trailingslashit(plugins_url('/', __FILE__)));
-define('SIMPLYCONF_VERSION', '1.0.6');
-define('SIMPLYCONF_BUILD', '1.0.6-20260730.4386fe1');
+define('SIMPLYCONF_VERSION', '1.0.7');
+define('SIMPLYCONF_BUILD', '1.0.7-20260806.8c065d2');
 
 
 /**
  * Run register init
  */
 register_activation_hook(__FILE__, 'simplyconf_activate');
+register_deactivation_hook(__FILE__, 'simplyconf_deactivate');
+
+/**
+ * Deactivation: clear the add-on update-check cron.
+ */
+function simplyconf_deactivate() {
+	require_once SIMPLYCONF_PATH . 'inc/class-simplyconf-addon-updater.php';
+	SimplyConf_Addon_Updater::unschedule_cron();
+}
 
 function simplyconf_activate( $network_wide ) {
 	// Check if this is a network-wide activation
@@ -97,6 +133,14 @@ require_once SIMPLYCONF_PATH . 'inc/class-simplyconf-feature-registry.php';
 require_once SIMPLYCONF_PATH . 'inc/class-simplyconf-feature-manager.php';
 require_once SIMPLYCONF_PATH . 'inc/class-simplyconf-license-manager.php';
 SimplyConf_License_Manager::instance();
+
+// Add-on update checker + self-diagnosing admin notices (Tier 1 messaging).
+require_once SIMPLYCONF_PATH . 'inc/class-simplyconf-addon-updater.php';
+require_once SIMPLYCONF_PATH . 'inc/class-simplyconf-notices.php';
+SimplyConf_Addon_Updater::instance();
+if ( is_admin() ) {
+	SimplyConf_Notices::instance();
+}
 
 // Load WP Ultimo integration if in multisite
 if ( is_multisite() ) {

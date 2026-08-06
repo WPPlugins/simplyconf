@@ -39,8 +39,14 @@ axiosInstance.interceptors.request.use(
 		const currentToken = localStorage.getItem('simplyconf_token');
 		if (currentToken) {
 			config.headers.Authorization = `Bearer ${currentToken}`;
-		} else if (window.simplyconf?.nonce) {
-			// Cookie-based auth (admin area) — send WP REST nonce for CSRF protection
+		}
+		// Send the WP REST nonce whenever we have one, in ADDITION to any Bearer
+		// token. The browser also sends the auth cookie (withCredentials), and
+		// WordPress requires a valid nonce on cookie-authenticated REST requests —
+		// otherwise it either resets the request to logged-out (401) or, with a
+		// stale nonce, returns "Cookie check failed" (403). Sending both lets
+		// either auth path succeed.
+		if (window.simplyconf?.nonce) {
 			config.headers['X-WP-Nonce'] = window.simplyconf.nonce;
 		}
 		return config;
@@ -54,7 +60,13 @@ axiosInstance.interceptors.request.use(
 // Add a response interceptor
 axiosInstance.interceptors.response.use(
 	(response) => {
-		// Any status code that lie within the range of 2xx cause this function to trigger
+		// WordPress returns a refreshed X-WP-Nonce on valid cookie-authenticated
+		// requests. Adopt it so a long session never drifts to a stale nonce
+		// (which would later fail with "Cookie check failed").
+		const freshNonce = response?.headers?.['x-wp-nonce'];
+		if (freshNonce && window.simplyconf) {
+			window.simplyconf.nonce = freshNonce;
+		}
 		return response;
 	},
 	(error) => {

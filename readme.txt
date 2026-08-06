@@ -3,7 +3,7 @@ Contributors: kevonadonis
 Tags: conference, academic, abstracts, peer-review, submissions
 Requires at least: 5.0
 Tested up to: 7.0
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -108,6 +108,14 @@ Yes. Visit [simplyconf.com](https://simplyconf.com) for the managed hosted versi
 
 == Changelog ==
 
+= 1.0.7 - 2026-08-06 =
+* Security & reliability - Tightened the permission checks across the REST API so that viewing, creating, editing, and deleting content is limited to the appropriate roles. This covers abstracts, tracks, author records, event roles, user accounts, and file attachments.
+* Fix - The single-page submission form no longer shows the "Back" and "Next" buttons on the attachments section — those only apply to the multi-step (wizard) layout.
+* Fix - On some site themes, buttons in the submission and dashboard screens could appear with unreadable white-on-white text. Their text colour is now pinned to a legible value regardless of the active theme (header buttons are unaffected).
+* Fix - Resolved a "Cookie check failed" error that could appear immediately after logging in on the frontend. The dashboard now refreshes its security token on login so your session is recognised right away.
+* Fix - Files already attached to a submission now reliably appear when you open it to view or edit. Previously an uploaded attachment could be missing from the list, and an unrelated empty attachment query could clear the list entirely.
+* Maintenance - Expanded the automated test suite with additional API-level permission and workflow coverage to catch regressions earlier.
+
 = 1.0.6 - 2026-07-30 =
 * Fix - A follow-up to the 1.0.5 attachment fix: on a new single-page submission the file could upload to a draft that the final submit didn't reuse, so it appeared in the media library but not on the submission. The submission now always reuses that draft, and the draft id is handled correctly (no more "Draft Saved (ID: -1)").
 * Feature - Submission deadlines are now enforced. Once an event's deadline passes, authors can no longer start a new submission or submit a draft; the button is disabled with a clear "deadline has passed" message and the server rejects late submissions. Organizers/admins are exempt, and already-submitted work can still be revised.
@@ -154,6 +162,9 @@ Yes. Visit [simplyconf.com](https://simplyconf.com) for the managed hosted versi
 * Internationalization support
 
 == Upgrade Notice ==
+
+= 1.0.7 =
+Strengthens permission checks across the REST API and expands automated test coverage. Recommended for all users.
 
 = 1.0.3 =
 Fixes abstract submissions failing for authors, logins blocked by third-party captcha plugins, the missing registration link, and incorrect Required flags in the admin custom fields list. Recommended for all users.

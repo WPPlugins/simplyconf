@@ -80,7 +80,7 @@ const Frontend = () => {
 	const [roles, setRoles] = useState([]);
 	const [loading, setLoading] = useState(true);
 	const [sessionChecked, setSessionChecked] = useState(false);
-	const [sessionCheckTrigger, setSessionCheckTrigger] = useState(0); // Used to force session re-check
+	const [sessionCheckTrigger] = useState(0); // login now full-reloads, so this stays 0
 	const [antdLocale, setAntdLocale] = useState(null);
 	const [direction, setDirection] = useState('ltr');
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -282,9 +282,12 @@ const Frontend = () => {
 		return (
 			<Login
 				onLogin={() => {
-					// Re-check session after login by incrementing trigger
-					setSessionChecked(false);
-					setSessionCheckTrigger((prev) => prev + 1);
+					// Full reload after the AJAX login so WordPress re-localizes a
+					// fresh, valid REST nonce for the now-authenticated session.
+					// Without a reload the page keeps the logged-out nonce, which
+					// fails WP's cookie-auth nonce check ("Cookie check failed") on
+					// the fallback path. Mirrors the standalone-login redirect.
+					window.location.reload();
 				}}
 			/>
 		);
@@ -447,7 +450,7 @@ const Frontend = () => {
 				</Drawer>
 
 				{/* Main Content */}
-				<div style={{ padding: '0' }}>
+				<div className='simplyconf-frontend-content' style={{ padding: '0' }}>
 					{isEventDeleted ? (
 						<Alert
 							type='error'

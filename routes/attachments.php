@@ -262,6 +262,29 @@ class SimplyConf_Attachment_Routes {
 				array( 'status' => 400 )
 			);
 		}
+
+		// Object-level write check: uploading to an abstract is restricted to its
+		// owner, a track chair for its track, or an admin. upload_permission only
+		// checks is_user_logged_in, so without this any logged-in user could
+		// attach files onto anyone's submission.
+		if ( 'abstract' === $entity_type && ! current_user_can('manage_options') ) {
+			global $wpdb;
+			$abstracts_tbl = SimplyConf_DB::get_table('abstracts');
+			$abstract      = $wpdb->get_row(
+				$wpdb->prepare( "SELECT submit_by, event_id FROM {$abstracts_tbl} WHERE abstract_id = %d", $entity_id )
+			);
+			$is_owner = $abstract && (int) $abstract->submit_by === get_current_user_id();
+			$is_chair = $abstract && function_exists('simplyconf_is_track_chair_for_abstract')
+				&& simplyconf_is_track_chair_for_abstract( $entity_id, (int) $abstract->event_id );
+			if ( ! $is_owner && ! $is_chair ) {
+				return new WP_Error(
+					'forbidden',
+					'You do not have permission to add attachments to this abstract.',
+					array( 'status' => 403 )
+				);
+			}
+		}
+
 		$file_purpose = sanitize_text_field($params['file_purpose'] ?? 'other');
 		$access_level = sanitize_text_field($params['access_level'] ?? 'private');
 

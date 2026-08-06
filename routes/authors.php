@@ -53,7 +53,12 @@ class SimplyConf_Author_Routes {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( $this, 'create_author' ),
-				'permission_callback' => array( $this, 'get_permission' ),
+				// Author records are managed by the admin panel and, for
+				// submitters, inline via the abstract create/update endpoints
+				// (which are ownership-gated). Direct writes are admin-only —
+				// was is_user_logged_in, letting any user create/edit/delete
+				// participant author records (PII).
+				'permission_callback' => array( $this, 'admin_permission' ),
 			)
 		);
 
@@ -64,7 +69,7 @@ class SimplyConf_Author_Routes {
 			array(
 				'methods'             => 'PUT',
 				'callback'            => array( $this, 'update_author' ),
-				'permission_callback' => array( $this, 'get_permission' ),
+				'permission_callback' => array( $this, 'admin_permission' ),
 			)
 		);
 
@@ -75,7 +80,7 @@ class SimplyConf_Author_Routes {
 			array(
 				'methods'             => 'DELETE',
 				'callback'            => array( $this, 'delete_author' ),
-				'permission_callback' => array( $this, 'get_permission' ),
+				'permission_callback' => array( $this, 'admin_permission' ),
 			)
 		);
 
@@ -97,7 +102,9 @@ class SimplyConf_Author_Routes {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( $this, 'link_author_to_user' ),
-				'permission_callback' => array( $this, 'get_permission' ),
+				// Linking an author record to a WP user account is privileged and
+				// admin-panel-only. Was is_user_logged_in.
+				'permission_callback' => array( $this, 'admin_permission' ),
 			)
 		);
 
