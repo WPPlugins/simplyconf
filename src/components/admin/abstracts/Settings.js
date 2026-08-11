@@ -37,9 +37,7 @@ const AbstractSettingsPanel = () => (
 					>
 						<Col flex='auto'>
 							<div>
-								<Text strong>
-									{__('Enable Abstract Text', 'simplyconf')}
-								</Text>
+								<Text strong>{__('Enable Abstract Text', 'simplyconf')}</Text>
 								<div>
 									<Text type='secondary' style={{ fontSize: '12px' }}>
 										{__(

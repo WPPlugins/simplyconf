@@ -262,9 +262,7 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 						<Input
 							data-testid='abstract-title-input'
 							maxLength={
-								countMode === 'word'
-									? 255
-									: Math.min(maxTitleCount || 255, 255)
+								countMode === 'word' ? 255 : Math.min(maxTitleCount || 255, 255)
 							}
 							value={abstractData.title || ''}
 							onChange={(e) => {
@@ -287,10 +285,7 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 					</Form.Item>
 					<Form.Item
 						name='description'
-						label={sprintf(
-							__('%s Text', 'simplyconf'),
-							getTerm('abstract', 1)
-						)}
+						label={sprintf(__('%s Text', 'simplyconf'), getTerm('abstract', 1))}
 						rules={[{ required: true }]}
 					>
 						{useWYSIWYGEditor ? (

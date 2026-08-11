@@ -14,7 +14,12 @@ import PropTypes from 'prop-types';
  * @param {number|null} props.max - Limit in the active unit (null = no limit).
  * @param {string} props.mode - 'character' (default) or 'word'.
  */
-const CountLabel = ({ words = 0, characters = 0, max = null, mode = 'character' }) => {
+const CountLabel = ({
+	words = 0,
+	characters = 0,
+	max = null,
+	mode = 'character',
+}) => {
 	const isWordMode = mode === 'word';
 	const activeCount = isWordMode ? words : characters;
 	const isOver = max != null && activeCount > max;

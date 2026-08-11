@@ -27,7 +27,7 @@ import {
 	useSmartUserSettings,
 	validatePassword,
 } from '@utils/userSettings';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import {
 	Button,
 	Card,
@@ -349,9 +349,13 @@ const Register = ({ onRegistrationComplete, onBackToLogin }) => {
 						>
 							<Input.Password
 								prefix={<LockOutlined />}
-								placeholder={__(
-									`Create a strong password (min. ${passwordRequirements.minLength} characters)`,
-									'simplyconf'
+								placeholder={sprintf(
+									// translators: %d is the minimum number of password characters
+									__(
+										'Create a strong password (min. %d characters)',
+										'simplyconf'
+									),
+									passwordRequirements.minLength
 								)}
 								onChange={handlePasswordChange}
 								maxLength={passwordRequirements.maxLength}

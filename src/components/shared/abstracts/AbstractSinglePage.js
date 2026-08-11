@@ -239,10 +239,7 @@ const AbstractSinglePage = ({ abstractId: propAbstractId }) => {
 							{/* Description */}
 							<Card style={{ marginBottom: 16 }}>
 								<Text strong style={{ display: 'block', marginBottom: 8 }}>
-									{sprintf(
-										__('%s Text', 'simplyconf'),
-										getTerm('abstract', 1)
-									)}
+									{sprintf(__('%s Text', 'simplyconf'), getTerm('abstract', 1))}
 								</Text>
 								<Form.Item
 									name='description'

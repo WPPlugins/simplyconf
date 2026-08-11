@@ -3,7 +3,7 @@ Contributors: kevonadonis
 Tags: conference, academic, abstracts, peer-review, submissions
 Requires at least: 5.0
 Tested up to: 7.0
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -107,6 +107,10 @@ Yes. Visit [simplyconf.com](https://simplyconf.com) for the managed hosted versi
 4. Export options for CSV, PDF abstract books, and conference programs
 
 == Changelog ==
+
+= 1.0.8 - 2026-08-11 =
+* Improvement - Overhauled the translations for all 11 supported languages (French, German, Spanish, Italian, Japanese, Dutch, Polish, Portuguese (BR), Russian, Turkish, and Simplified Chinese). Conference-specific terms (tracks, speakers, abstracts, reviews) are now translated correctly and consistently, and previously untranslated screens are now fully localized.
+* Fix - The password strength hint on the registration form now localizes correctly, inserting the minimum length into the translated text in every language.
 
 = 1.0.7 - 2026-08-06 =
 * Security & reliability - Tightened the permission checks across the REST API so that viewing, creating, editing, and deleting content is limited to the appropriate roles. This covers abstracts, tracks, author records, event roles, user accounts, and file attachments.

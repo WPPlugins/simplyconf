@@ -615,10 +615,7 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 
 		if (!abstractData.description || abstractData.description.trim() === '') {
 			errors.push(
-				sprintf(
-					__('%s text is required', 'simplyconf'),
-					getTerm('abstract', 1)
-				)
+				sprintf(__('%s text is required', 'simplyconf'), getTerm('abstract', 1))
 			);
 		} else if (
 			countMode === 'word' &&

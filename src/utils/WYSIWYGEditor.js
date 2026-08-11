@@ -157,7 +157,8 @@ const WYSIWYGEditor = forwardRef(
 		};
 
 		// The count shown/limited depends on the active mode.
-		const getActiveCount = () => (isWordMode ? getWordCountLive() : getCharCount());
+		const getActiveCount = () =>
+			isWordMode ? getWordCountLive() : getCharCount();
 
 		// Enforce maxLength by blocking input when the limit is reached.
 		// Character mode is hard-capped per keystroke. Word mode is NOT hard-blocked
