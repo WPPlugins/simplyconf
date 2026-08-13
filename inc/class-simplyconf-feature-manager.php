@@ -58,7 +58,6 @@ class SimplyConf_Feature_Manager {
 	public function has_feature( $feature_slug ) {
 		// Validate feature exists in registry
 		if ( ! SimplyConf_Feature_Registry::feature_exists( $feature_slug ) ) {
-			$this->log_access_attempt( $feature_slug, 'invalid_feature' );
 			return false;
 		}
 
@@ -85,9 +84,6 @@ class SimplyConf_Feature_Manager {
 
 		// Cache result
 		$this->cache[ $cache_key ] = $has_access;
-
-		// Log access attempt
-		$this->log_access_attempt( $feature_slug, $has_access ? 'granted' : 'denied' );
 
 		return $has_access;
 	}
@@ -621,31 +617,6 @@ class SimplyConf_Feature_Manager {
 		}
 
 		return $features;
-	}
-
-	/**
-	 * Log feature access attempts
-	 *
-	 * @param string $feature_slug Feature slug.
-	 * @param string $result Result of access check.
-	 */
-	private function log_access_attempt( $feature_slug, $result ) {
-		// Only log denied access attempts and only if WP_DEBUG is enabled
-		if ( ! defined( 'WP_DEBUG' ) || ! WP_DEBUG || $result === 'granted' ) {
-			return;
-		}
-
-		$log_entry = sprintf(
-			'[%s] Feature: %s | Result: %s | Site: %d | User: %d | IP: %s',
-			current_time( 'mysql' ),
-			$feature_slug,
-			$result,
-			get_current_blog_id(),
-			get_current_user_id(),
-			sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? 'unknown' ) )
-		);
-
-		error_log( 'SimplyConf Feature Access: ' . $log_entry );
 	}
 
 	/**

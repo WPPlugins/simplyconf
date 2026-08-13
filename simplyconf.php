@@ -3,7 +3,7 @@
  * Plugin Name: SimplyConf
  * Plugin URI: https://simplyconf.com
  * Description: A lightweight and flexible conference submission and event management plugin for WordPress. Create events, accept submissions, manage users, and export submission data — all from your dashboard.
- * Version: 1.0.8
+ * Version: 1.0.9
  * Author: SimplyConf
  * Author URI: https://simplyconf.com
  * Text Domain: simplyconf
@@ -48,8 +48,8 @@ add_filter('plugin_row_meta', function ($links, $file) {
  */
 define('SIMPLYCONF_PATH', trailingslashit(plugin_dir_path(__FILE__)));
 define('SIMPLYCONF_URL', trailingslashit(plugins_url('/', __FILE__)));
-define('SIMPLYCONF_VERSION', '1.0.8');
-define('SIMPLYCONF_BUILD', '1.0.8-20260811.ba2513d');
+define('SIMPLYCONF_VERSION', '1.0.9');
+define('SIMPLYCONF_BUILD', '1.0.9-20260813.d26ecd0');
 
 
 /**

@@ -27,7 +27,7 @@ import {
 	useSmartUserSettings,
 	validatePassword,
 } from '@utils/userSettings';
-import { __, sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 import {
 	Button,
 	Card,
@@ -44,6 +44,7 @@ import PropTypes from 'prop-types';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import { sprintf } from 'sprintf-js';
 
 const { Title, Paragraph, Text } = Typography;
 const { TextArea } = Input;
