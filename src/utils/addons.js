@@ -1,5 +1,6 @@
 // Import store directly instead of accessing via window
 import { store } from '@state/index';
+import { __ } from '@wordpress/i18n';
 
 /**
  * Check if an add-on is registered and active
@@ -167,7 +168,8 @@ export const requireAddon = (slug, FallbackComponent = null) => {
 			return (
 				<div style={{ padding: '20px', textAlign: 'center' }}>
 					<p>
-						This feature requires the <strong>{slug}</strong> add-on.
+						{__('This feature requires the', 'simplyconf')}{' '}
+						<strong>{slug}</strong> {__('add-on.', 'simplyconf')}
 					</p>
 				</div>
 			);

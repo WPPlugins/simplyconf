@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimplyConf 3.0.0\n"
 "Report-Msgid-Bugs-To: https://simplyconf.com\n"
-"POT-Creation-Date: 2026-08-11T13:29:25+0000\n"
+"POT-Creation-Date: 2026-08-23T18:56:12+0000\n"
 "PO-Revision-Date: 2025-12-05 16:59-0500\n"
 "Last-Translator: \n"
 "Language-Team: Chinese (Simplified)\n"
@@ -32,7 +32,7 @@ msgstr "{count} 个投稿已成功删除"
 msgid "* At least one file is required"
 msgstr "* 至少需要一个文件"
 
-#: src/hooks/useAbstractFormState.js:632
+#: src/hooks/useAbstractFormState.js:629
 msgid "%1$s text must not exceed %2$d words (currently %3$d)."
 msgstr "%1$s 文本不得超过 %2$d 字（当前为 %3$d 字）。"
 
@@ -61,7 +61,7 @@ msgstr "%d 个文件已成功删除"
 msgid "%s - Dashboard"
 msgstr "%s - 仪表盘"
 
-#: src/components/shared/abstracts/AbstractView.js:1084
+#: src/components/shared/abstracts/AbstractView.js:1094
 msgid "%s (%d)"
 msgstr "%s (%d)"
 
@@ -69,7 +69,7 @@ msgstr "%s (%d)"
 msgid "%s Add-On"
 msgstr "%s 附加组件"
 
-#: src/components/shared/abstracts/AbstractView.js:1305
+#: src/components/shared/abstracts/AbstractView.js:1315
 msgid "%s Created"
 msgstr "%s 已创建"
 
@@ -81,12 +81,12 @@ msgstr "%s 功能"
 msgid "%s Info"
 msgstr "%s 信息"
 
-#: src/hooks/useAbstractFormState.js:675
+#: src/hooks/useAbstractFormState.js:672
 msgid "%s is required"
 msgstr "%s 为必填项"
 
 #: src/components/shared/abstracts/AbstractSinglePage.js:176
-#: src/components/shared/abstracts/AbstractWizard.js:734
+#: src/components/shared/abstracts/AbstractWizard.js:729
 msgid "%s Locked"
 msgstr "%s 已锁定"
 
@@ -94,12 +94,12 @@ msgstr "%s 已锁定"
 msgid "%s Settings"
 msgstr "%s 设置"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:243
-#: src/components/shared/abstracts/AbstractWizard.js:291
+#: src/components/shared/abstracts/AbstractSinglePage.js:242
+#: src/components/shared/abstracts/AbstractWizard.js:288
 msgid "%s Text"
 msgstr "%s 文本"
 
-#: src/hooks/useAbstractFormState.js:619
+#: src/hooks/useAbstractFormState.js:618
 msgid "%s text is required"
 msgstr "%s 文本为必填项"
 
@@ -141,7 +141,7 @@ msgstr "🎨 配色方案"
 msgid "👥 Author Fields"
 msgstr "👥 作者字段"
 
-#: src/components/admin/abstracts/Settings.js:479
+#: src/components/admin/abstracts/Settings.js:477
 msgid "👥 Author Settings"
 msgstr "👥 作者设置"
 
@@ -149,7 +149,7 @@ msgstr "👥 作者设置"
 msgid "📌 Fixed Columns"
 msgstr "📌 固定列"
 
-#: src/components/admin/abstracts/Settings.js:484
+#: src/components/admin/abstracts/Settings.js:482
 msgid "📎 Attachment Settings"
 msgstr "📎 附件设置"
 
@@ -157,7 +157,7 @@ msgstr "📎 附件设置"
 msgid "📝 Abstract Fields"
 msgstr "📝 摘要字段"
 
-#: src/components/admin/abstracts/Settings.js:474
+#: src/components/admin/abstracts/Settings.js:472
 msgid "📝 Abstract Settings"
 msgstr "📝 摘要设置"
 
@@ -223,23 +223,23 @@ msgstr "摘要文档"
 msgid "Abstract PDF"
 msgstr "摘要 PDF"
 
-#: src/components/admin/abstracts/Settings.js:608
+#: src/components/admin/abstracts/Settings.js:606
 msgid "Abstract Settings"
 msgstr "摘要设置"
 
-#: src/hooks/useAbstractFormState.js:988 src/hooks/useAbstractFormState.js:1001
+#: src/hooks/useAbstractFormState.js:985 src/hooks/useAbstractFormState.js:998
 msgid "Abstract submitted successfully!"
 msgstr "摘要投稿成功！"
 
-#: src/components/admin/abstracts/Settings.js:153
+#: src/components/admin/abstracts/Settings.js:151
 msgid "Abstract Text Limit"
 msgstr "摘要正文字数限制"
 
-#: src/components/admin/abstracts/Settings.js:129
+#: src/components/admin/abstracts/Settings.js:127
 msgid "Abstract Title Limit"
 msgstr "摘要标题字数限制"
 
-#: src/hooks/useAbstractFormState.js:953
+#: src/hooks/useAbstractFormState.js:950
 msgid "Abstract updated successfully!"
 msgstr "摘要更新成功！"
 
@@ -258,20 +258,21 @@ msgstr "摘要已成功删除"
 
 #: src/components/admin/events/Events.js:811
 msgid ""
-"Accepted authors must complete a paid conference registration managed by the "
-"Payments add-on."
+"Accepted authors must complete a paid conference registration managed by the"
+" Payments add-on."
 msgstr "已录用的作者必须完成由付款插件管理的付费会议注册。"
 
 #: src/components/shared/attachments/FilePreview.js:217
 msgid "Access:"
 msgstr "访问权限："
 
-#: src/components/frontend/auth/Register.js:155
+#: src/components/frontend/auth/Register.js:85
+#: src/components/frontend/auth/Register.js:156
 msgid "Account"
 msgstr "账户"
 
-#: src/components/frontend/auth/Register.js:308
-#: src/components/frontend/auth/Register.js:504
+#: src/components/frontend/auth/Register.js:309
+#: src/components/frontend/auth/Register.js:505
 msgid "Account Information"
 msgstr "账户信息"
 
@@ -294,7 +295,7 @@ msgstr "行动项"
 #: src/components/admin/tracks/Tracks.js:422
 #: src/components/frontend/attachments/Attachments.js:289
 #: src/components/frontend/submissions/Submissions.js:618
-#: src/components/shared/abstracts/AbstractView.js:519
+#: src/components/shared/abstracts/AbstractView.js:529
 #: src/components/shared/attachments/FileList.js:451
 #: src/components/shared/customFields/CustomFieldsAdmin.js:297
 msgid "Actions"
@@ -312,8 +313,7 @@ msgstr "激活许可证"
 msgid ""
 "Activate or renew your license to access this feature. If you don't have a "
 "license yet, you can purchase one from our website."
-msgstr ""
-"激活或续订您的许可证以使用此功能。如果您还没有许可证，可以从我们的网站购买。"
+msgstr "激活或续订您的许可证以使用此功能。如果您还没有许可证，可以从我们的网站购买。"
 
 #: inc/class-simplyconf-addon-updater.php:196
 msgid "Activate your license for %s before updating."
@@ -325,8 +325,8 @@ msgstr "请激活您的 %s 许可证以获取更新和支持。"
 
 #: src/components/admin/licenses/Licenses.js:268
 msgid ""
-"Activate your license key to receive updates, support, and access to premium "
-"features."
+"Activate your license key to receive updates, support, and access to premium"
+" features."
 msgstr "请激活您的许可证密钥以获取更新、支持并使用高级功能。"
 
 #: src/components/admin/licenses/Licenses.js:212
@@ -392,15 +392,19 @@ msgstr "需要附加组件"
 msgid "Add-on updated to the latest version."
 msgstr "附加组件已更新至最新版本。"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:330
-#: src/components/shared/abstracts/AbstractWizard.js:402
+#: src/utils/addons.js:172
+msgid "add-on."
+msgstr "附加组件。"
+
+#: src/components/shared/abstracts/AbstractSinglePage.js:327
+#: src/components/shared/abstracts/AbstractWizard.js:397
 msgid "Additional Details"
 msgstr "更多详情"
 
-#: src/components/frontend/auth/Register.js:161
-#: src/components/frontend/auth/Register.js:417
-#: src/components/frontend/auth/Register.js:523
-#: src/components/shared/abstracts/AbstractView.js:757
+#: src/components/frontend/auth/Register.js:162
+#: src/components/frontend/auth/Register.js:418
+#: src/components/frontend/auth/Register.js:524
+#: src/components/shared/abstracts/AbstractView.js:767
 msgid "Additional Information"
 msgstr "更多信息"
 
@@ -437,6 +441,10 @@ msgstr "高级设置"
 #: src/components/admin/abstracts/Authors.js:527
 msgid "All %s"
 msgstr "全部%s"
+
+#: src/components/frontend/dashboard/widgets/ActionItems.js:81
+msgid "All caught up! No pending actions."
+msgstr "全部处理完毕！没有待处理的操作。"
 
 #: src/components/shared/attachments/FileList.js:335
 msgid "All Files"
@@ -476,19 +484,19 @@ msgstr "所有类型"
 msgid "Allow new users to register for accounts on your event"
 msgstr "允许新用户在您的会议活动上注册账户"
 
-#: src/components/admin/abstracts/Settings.js:75
+#: src/components/admin/abstracts/Settings.js:73
 msgid "Allow rich text formatting in abstract descriptions"
 msgstr "允许摘要描述使用富文本格式"
 
-#: src/components/admin/abstracts/Settings.js:45
+#: src/components/admin/abstracts/Settings.js:43
 msgid "Allow users to enter the abstract text/content"
 msgstr "允许用户输入摘要文本/内容"
 
-#: src/components/admin/abstracts/Settings.js:309
+#: src/components/admin/abstracts/Settings.js:307
 msgid "Allow users to upload files with their submissions"
 msgstr "允许用户在投稿时上传文件"
 
-#: src/components/admin/abstracts/Settings.js:411
+#: src/components/admin/abstracts/Settings.js:409
 #: src/components/shared/customFields/CustomFieldsAdmin.js:620
 msgid "Allowed File Types"
 msgstr "允许的文件类型"
@@ -497,7 +505,7 @@ msgstr "允许的文件类型"
 msgid "Allowed types:"
 msgstr "允许的类型："
 
-#: src/components/frontend/auth/Register.js:438
+#: src/components/frontend/auth/Register.js:439
 msgid "Almost Done!"
 msgstr "即将完成！"
 
@@ -568,24 +576,21 @@ msgstr "您确定要删除已选择的 {selectedRowKeys.length} 个{users}吗？
 
 #: src/components/admin/abstracts/Abstracts.js:503
 msgid ""
-"Are you sure you want to delete {selectedRowKeys.length} selected abstracts? "
-"This action cannot be undone."
-msgstr ""
-"您确定要删除已选择的 {selectedRowKeys.length} 篇摘要吗？此操作无法撤销。"
+"Are you sure you want to delete {selectedRowKeys.length} selected abstracts?"
+" This action cannot be undone."
+msgstr "您确定要删除已选择的 {selectedRowKeys.length} 篇摘要吗？此操作无法撤销。"
 
 #: src/components/admin/events/Events.js:152
 msgid ""
 "Are you sure you want to delete {selectedRowKeys.length} selected events? "
 "This action cannot be undone."
-msgstr ""
-"您确定要删除已选择的 {selectedRowKeys.length} 个会议活动吗？此操作无法撤销。"
+msgstr "您确定要删除已选择的 {selectedRowKeys.length} 个会议活动吗？此操作无法撤销。"
 
 #: src/components/admin/tracks/Tracks.js:263
 msgid ""
 "Are you sure you want to delete {selectedRowKeys.length} selected tracks? "
 "This action cannot be undone."
-msgstr ""
-"您确定要删除已选择的 {selectedRowKeys.length} 个分会场吗？此操作无法撤销。"
+msgstr "您确定要删除已选择的 {selectedRowKeys.length} 个分会场吗？此操作无法撤销。"
 
 #: src/components/admin/abstracts/Attachments.js:126
 #: src/components/shared/attachments/FileList.js:99
@@ -683,7 +688,7 @@ msgstr "分配分会场主席"
 msgid "Assigned"
 msgstr "已分配"
 
-#: src/components/shared/abstracts/AbstractView.js:290
+#: src/components/shared/abstracts/AbstractView.js:300
 msgid "Assigned Session"
 msgstr "已分配的会议场次"
 
@@ -691,11 +696,11 @@ msgstr "已分配的会议场次"
 msgid "At least"
 msgstr "至少"
 
-#: src/hooks/useAbstractFormState.js:650
+#: src/hooks/useAbstractFormState.js:647
 msgid "At least one %s is required"
 msgstr "至少需要一个%s"
 
-#: src/hooks/useAbstractFormState.js:657
+#: src/hooks/useAbstractFormState.js:654
 msgid "At least one attachment is required"
 msgstr "至少需要一个附件"
 
@@ -703,7 +708,7 @@ msgstr "至少需要一个附件"
 msgid "At most"
 msgstr "最多"
 
-#: src/components/admin/abstracts/Settings.js:334
+#: src/components/admin/abstracts/Settings.js:332
 msgid "Attachment Preference"
 msgstr "附件偏好设置"
 
@@ -713,8 +718,9 @@ msgstr "附件"
 
 #: src/Admin.js:186 src/components/admin/abstracts/Wrapper.js:48
 #: src/components/admin/abstracts/Wrapper.js:93
-#: src/components/shared/abstracts/AbstractSinglePage.js:353
-#: src/components/shared/abstracts/AbstractView.js:911
+#: src/components/shared/abstracts/AbstractSinglePage.js:350
+#: src/components/shared/abstracts/AbstractView.js:921
+#: src/components/shared/abstracts/AbstractWizard.js:528
 msgid "Attachments"
 msgstr "附件"
 
@@ -722,17 +728,27 @@ msgstr "附件"
 msgid "Attachments refreshed"
 msgstr "附件已刷新"
 
-#: src/components/admin/events/TerminologySettings.js:101 inc/functions.php:132
+#: src/components/admin/events/TerminologySettings.js:101
+#: inc/functions.php:132
 msgid "Attendee"
 msgstr "参会者"
 
-#: src/components/admin/events/TerminologySettings.js:102 inc/functions.php:132
+#: src/components/admin/events/TerminologySettings.js:102
+#: inc/functions.php:132
 msgid "Attendees"
 msgstr "参会者"
 
 #: src/components/shared/attachments/FileList.js:341
 msgid "Audio"
 msgstr "音频"
+
+#: src/components/frontend/auth/Register.js:86
+msgid "Auth"
+msgstr "身份验证"
+
+#: src/components/frontend/auth/Login.js:57
+msgid "Authenticate"
+msgstr "进行身份验证"
 
 #: src/components/admin/events/TerminologySettings.js:65
 #: src/components/admin/users/Users.js:283
@@ -767,11 +783,11 @@ msgstr "作者"
 msgid "Authors (%d)"
 msgstr "作者 (%d)"
 
-#: src/components/admin/abstracts/Settings.js:270
+#: src/components/admin/abstracts/Settings.js:268
 msgid "Auto-link Authors to Users"
 msgstr "自动将作者关联到用户"
 
-#: src/components/admin/abstracts/Settings.js:274
+#: src/components/admin/abstracts/Settings.js:272
 msgid "Automatically link authors to existing WordPress users based on email"
 msgstr "根据电子邮箱自动将作者关联到现有的WordPress用户"
 
@@ -779,20 +795,20 @@ msgstr "根据电子邮箱自动将作者关联到现有的WordPress用户"
 msgid "Available Track Chairs"
 msgstr "可用的分会场主席"
 
-#: src/components/shared/abstracts/AbstractWizard.js:365
-#: src/components/shared/abstracts/AbstractWizard.js:436
-#: src/components/shared/abstracts/AbstractWizard.js:497
+#: src/components/shared/abstracts/AbstractWizard.js:360
+#: src/components/shared/abstracts/AbstractWizard.js:431
+#: src/components/shared/abstracts/AbstractWizard.js:492
 #: src/components/shared/attachments/DocumentsStep.js:144
 #: src/components/shared/attachments/DocumentsStep.js:414
 msgid "Back"
 msgstr "返回"
 
-#: src/components/frontend/auth/Register.js:373
-#: src/components/frontend/auth/Register.js:600
+#: src/components/frontend/auth/Register.js:374
+#: src/components/frontend/auth/Register.js:601
 msgid "Back to Login"
 msgstr "返回登录"
 
-#: src/components/shared/abstracts/AbstractView.js:614
+#: src/components/shared/abstracts/AbstractView.js:624
 msgid "Back to Submissions"
 msgstr "返回投稿列表"
 
@@ -804,7 +820,7 @@ msgstr "基础字体大小"
 msgid "Basic Info"
 msgstr "基本信息"
 
-#: src/components/frontend/auth/Register.js:156
+#: src/components/frontend/auth/Register.js:157
 msgid "Basic Information"
 msgstr "基本信息"
 
@@ -895,14 +911,14 @@ msgstr "无法上传文件：缺少实体或会议活动上下文"
 msgid "Change Status"
 msgstr "更改状态"
 
-#: src/components/shared/abstracts/CountLabel.js:35
 #: src/components/shared/abstracts/CountLabel.js:40
+#: src/components/shared/abstracts/CountLabel.js:45
 #: src/components/shared/auth/PasswordStrengthIndicator.js:83
 #: src/components/shared/auth/PasswordStrengthIndicator.js:98
 msgid "characters"
 msgstr "个字符"
 
-#: src/components/admin/abstracts/Settings.js:115
+#: src/components/admin/abstracts/Settings.js:113
 msgid "Characters"
 msgstr "字符"
 
@@ -922,7 +938,7 @@ msgstr "复选框"
 msgid "Checked for add-on updates."
 msgstr "已检查插件更新。"
 
-#: src/components/admin/abstracts/Settings.js:205
+#: src/components/admin/abstracts/Settings.js:203
 msgid "Choose how users submit abstracts"
 msgstr "选择用户提交摘要的方式"
 
@@ -968,11 +984,16 @@ msgstr "点击以复制短代码"
 msgid "Click to select files or drag and drop"
 msgstr "点击选择文件或拖放文件"
 
+#: src/components/admin/abstracts/Abstracts.js:835
+#: src/components/admin/abstracts/Abstracts.js:863
+msgid "Click to sort"
+msgstr "点击排序"
+
 #: src/components/admin/abstracts/Authors.js:707
 #: src/components/admin/events/Events.js:620
 #: src/components/admin/tracks/TrackChairAssignmentModal.js:214
 #: src/components/admin/users/Users.js:980
-#: src/components/shared/abstracts/AbstractView.js:615
+#: src/components/shared/abstracts/AbstractView.js:625
 #: src/components/shared/attachments/FilePreview.js:195
 msgid "Close"
 msgstr "关闭"
@@ -991,6 +1012,11 @@ msgid ""
 "Comma-separated MIME types or extensions. Leave empty to allow all common "
 "document types."
 msgstr "以逗号分隔的 MIME 类型或扩展名。留空以允许所有常见文档类型。"
+
+#: src/components/frontend/auth/Login.js:59
+#: src/components/frontend/auth/Register.js:89
+msgid "Complete"
+msgstr "完成"
 
 #: src/components/shared/customFields/CustomFieldsAdmin.js:239
 msgid "Conditional"
@@ -1017,10 +1043,10 @@ msgstr "此会议活动不需要会议注册付款。"
 msgid "Configuration"
 msgstr "配置"
 
-#: src/components/admin/abstracts/Settings.js:611
+#: src/components/admin/abstracts/Settings.js:609
 msgid ""
-"Configure abstract submissions, author requirements, and attachment settings "
-"for this event"
+"Configure abstract submissions, author requirements, and attachment settings"
+" for this event"
 msgstr "为此会议活动配置摘要投稿、作者要求和附件设置"
 
 #: src/components/admin/abstracts/FormBuilder.js:33
@@ -1029,10 +1055,11 @@ msgstr "为摘要和作者配置自定义字段"
 
 #: src/components/admin/users/Settings.js:507
 msgid ""
-"Configure user registration, login, and password requirements for this event."
+"Configure user registration, login, and password requirements for this "
+"event."
 msgstr "为此会议活动配置用户注册、登录和密码要求。"
 
-#: src/components/frontend/auth/Register.js:166
+#: src/components/frontend/auth/Register.js:167
 msgid "Confirm & Submit"
 msgstr "确认并提交"
 
@@ -1044,7 +1071,7 @@ msgstr "确认并提交"
 msgid "Confirmation"
 msgstr "确认"
 
-#: src/components/admin/licenses/Licenses.js:408
+#: src/components/admin/licenses/Licenses.js:417
 msgid "Contact support for license-related issues"
 msgstr "如有许可证相关问题，请联系支持团队"
 
@@ -1065,15 +1092,19 @@ msgstr "继续"
 msgid "Core Identity Columns (Always Visible)"
 msgstr "核心身份列（始终可见）"
 
+#: src/components/shared/abstracts/AbstractView.js:1275
+msgid "Corresponding"
+msgstr "通讯作者"
+
 #: src/components/shared/abstracts/AuthorManagement.js:324
 msgid "Corresponding Author"
 msgstr "通讯作者"
 
-#: src/hooks/useAbstractFormState.js:756 src/hooks/useAbstractFormState.js:766
+#: src/hooks/useAbstractFormState.js:753 src/hooks/useAbstractFormState.js:763
 msgid "Could not prepare the submission for upload."
 msgstr "无法准备投稿以进行上传。"
 
-#: src/components/admin/abstracts/Settings.js:100
+#: src/components/admin/abstracts/Settings.js:98
 msgid "Count Mode"
 msgstr "计数模式"
 
@@ -1105,15 +1136,13 @@ msgid ""
 "Create a dedicated page for your conference participants to access their "
 "dashboard. This page will use the SimplyConf Dashboard block for optimal "
 "display."
-msgstr ""
-"为您的会议活动参会者创建一个专用页面，以便他们访问自己的仪表盘。此页面将使用 "
-"SimplyConf 仪表盘区块以实现最佳显示效果。"
+msgstr "为您的会议活动参会者创建一个专用页面，以便他们访问自己的仪表盘。此页面将使用 SimplyConf 仪表盘区块以实现最佳显示效果。"
 
-#: src/components/frontend/auth/Register.js:354
+#: src/components/frontend/auth/Register.js:355
 msgid "Create a strong password (min. %d characters)"
 msgstr "创建一个强密码（至少 %d 个字符）"
 
-#: src/components/frontend/auth/Register.js:564
+#: src/components/frontend/auth/Register.js:565
 msgid "Create Account"
 msgstr "创建账户"
 
@@ -1126,7 +1155,7 @@ msgid "Create Dashboard Page"
 msgstr "创建仪表盘页面"
 
 #: src/components/shared/abstracts/AbstractSinglePage.js:106
-#: src/components/shared/abstracts/AbstractWizard.js:663
+#: src/components/shared/abstracts/AbstractWizard.js:658
 msgid "Create New %s"
 msgstr "创建新 %s"
 
@@ -1134,7 +1163,7 @@ msgstr "创建新 %s"
 msgid "Create one"
 msgstr "创建一个"
 
-#: src/components/frontend/auth/Register.js:619
+#: src/components/frontend/auth/Register.js:620
 msgid "Create Your Account"
 msgstr "创建您的账户"
 
@@ -1146,11 +1175,15 @@ msgstr "创建您的账户"
 msgid "Created"
 msgstr "已创建"
 
+#: src/components/admin/users/ViewUser.js:161
+msgid "Created At"
+msgstr "创建时间"
+
 #: src/components/admin/events/StatusManagement.js:304
 msgid "Current Event"
 msgstr "当前会议活动"
 
-#: src/components/shared/abstracts/AbstractView.js:1359
+#: src/components/shared/abstracts/AbstractView.js:1369
 msgid "Current Status:"
 msgstr "当前状态："
 
@@ -1180,8 +1213,8 @@ msgstr "自定义会议网站的颜色、字体和布局"
 
 #: src/components/admin/events/TerminologySettings.js:188
 msgid ""
-"Customize how entities are labeled throughout the system. Leave fields blank "
-"to use default translations."
+"Customize how entities are labeled throughout the system. Leave fields blank"
+" to use default translations."
 msgstr "自定义系统中各实体的显示名称。留空字段将使用默认翻译。"
 
 #: src/components/admin/abstracts/Abstracts.js:893
@@ -1378,7 +1411,7 @@ msgstr "降序"
 #: src/components/admin/events/StatusManagement.js:461
 #: src/components/admin/tracks/Tracks.js:350
 #: src/components/admin/tracks/Tracks.js:631
-#: src/components/shared/abstracts/AbstractView.js:728
+#: src/components/shared/abstracts/AbstractView.js:738
 msgid "Description"
 msgstr "描述"
 
@@ -1386,7 +1419,7 @@ msgstr "描述"
 msgid "Detailed review notes and comments"
 msgstr "详细的评审说明和评论"
 
-#: src/components/frontend/auth/Register.js:160
+#: src/components/frontend/auth/Register.js:161
 msgid "Details"
 msgstr "详情"
 
@@ -1394,13 +1427,17 @@ msgstr "详情"
 msgid "Discount Codes"
 msgstr "优惠券代码"
 
-#: inc/class-simplyconf-notices.php:265 classes/frontend-dashboard.php:404
+#: inc/class-simplyconf-notices.php:265 classes/frontend-dashboard.php:414
 msgid "Dismiss"
 msgstr "忽略"
 
-#: src/components/admin/abstracts/Settings.js:241
+#: src/components/admin/abstracts/Settings.js:239
 msgid "Display author names and affiliations in abstract listings"
 msgstr "在摘要列表中显示作者姓名和所属机构"
+
+#: src/components/admin/users/ViewUser.js:131
+msgid "Display Name"
+msgstr "显示名称"
 
 #: src/components/shared/customFields/CustomFieldsAdmin.js:701
 msgid "Display Order"
@@ -1418,9 +1455,7 @@ msgstr "将此字段显示为前台表格中的一列"
 msgid ""
 "Displays a login form for conference participants. After login, users are "
 "redirected to the SimplyConf dashboard."
-msgstr ""
-"显示一个供会议参会者使用的登录表单。登录后，用户将被重定向到 SimplyConf 仪表"
-"盘。"
+msgstr "显示一个供会议参会者使用的登录表单。登录后，用户将被重定向到 SimplyConf 仪表盘。"
 
 #: blocks/register/index.js:91
 msgid ""
@@ -1451,7 +1486,7 @@ msgstr "还没有账号？"
 
 #: src/components/admin/abstracts/Attachments.js:284
 #: src/components/frontend/attachments/Attachments.js:303
-#: src/components/shared/abstracts/AbstractView.js:527
+#: src/components/shared/abstracts/AbstractView.js:537
 #: src/components/shared/attachments/FileList.js:226
 #: src/components/shared/attachments/FileList.js:287
 #: src/components/shared/attachments/FilePreview.js:188
@@ -1460,7 +1495,7 @@ msgstr "下载"
 
 #: src/components/admin/abstracts/Attachments.js:106
 #: src/components/frontend/attachments/Attachments.js:176
-#: src/components/shared/abstracts/AbstractView.js:478
+#: src/components/shared/abstracts/AbstractView.js:488
 #: src/components/shared/attachments/FileList.js:55
 #: src/components/shared/attachments/FilePreview.js:77
 msgid "Download failed. Please try again."
@@ -1481,20 +1516,21 @@ msgid "Draft"
 msgstr "草稿"
 
 #: src/components/shared/abstracts/AbstractSinglePage.js:127
-#: src/components/shared/abstracts/AbstractWizard.js:684
+#: src/components/shared/abstracts/AbstractWizard.js:679
 msgid "Draft Saved (ID: %d) - Only visible to you until submitted"
 msgstr "草稿已保存（ID：%d）- 提交前仅您可见"
 
-#: src/hooks/useAbstractFormState.js:837 src/hooks/useAbstractFormState.js:863
+#: src/hooks/useAbstractFormState.js:834 src/hooks/useAbstractFormState.js:860
 msgid "Draft saved successfully!"
 msgstr "草稿保存成功！"
 
-#: src/hooks/useAbstractFormState.js:722 src/hooks/useAbstractFormState.js:809
+#: src/hooks/useAbstractFormState.js:719 src/hooks/useAbstractFormState.js:806
 msgid ""
-"Draft status not found. Please ensure statuses are configured for this event."
+"Draft status not found. Please ensure statuses are configured for this "
+"event."
 msgstr "未找到草稿状态。请确保已为此会议活动配置状态。"
 
-#: src/hooks/useAbstractFormState.js:968
+#: src/hooks/useAbstractFormState.js:965
 msgid "Draft submitted successfully!"
 msgstr "草稿提交成功！"
 
@@ -1534,8 +1570,8 @@ msgstr "编辑"
 
 #: src/components/admin/abstracts/Authors.js:776
 #: src/components/shared/abstracts/AbstractSinglePage.js:104
-#: src/components/shared/abstracts/AbstractView.js:692
-#: src/components/shared/abstracts/AbstractWizard.js:661
+#: src/components/shared/abstracts/AbstractView.js:702
+#: src/components/shared/abstracts/AbstractWizard.js:656
 msgid "Edit %s"
 msgstr "编辑 %s"
 
@@ -1578,12 +1614,12 @@ msgid "Edit Track"
 msgstr "编辑分会场"
 
 #: src/components/shared/abstracts/AbstractSinglePage.js:144
-#: src/components/shared/abstracts/AbstractWizard.js:701
+#: src/components/shared/abstracts/AbstractWizard.js:696
 msgid "Editing Draft (Not yet submitted)"
 msgstr "正在编辑草稿（尚未提交）"
 
 #: src/components/shared/abstracts/AbstractSinglePage.js:149
-#: src/components/shared/abstracts/AbstractWizard.js:706
+#: src/components/shared/abstracts/AbstractWizard.js:701
 msgid "Editing Submitted %s"
 msgstr "正在编辑已提交的 %s"
 
@@ -1591,6 +1627,7 @@ msgstr "正在编辑已提交的 %s"
 #: src/components/admin/abstracts/Authors.js:625
 #: src/components/admin/abstracts/Authors.js:720
 #: src/components/admin/users/Users.js:195
+#: src/components/admin/users/ViewUser.js:121
 #: src/components/shared/authors/AuthorForm.js:103
 #: src/components/shared/customFields/CustomFieldsAdmin.js:54
 msgid "Email"
@@ -1600,11 +1637,11 @@ msgstr "电子邮件"
 msgid "Email address"
 msgstr "电子邮箱地址"
 
-#: src/components/frontend/auth/Register.js:318
+#: src/components/frontend/auth/Register.js:319
 msgid "Email Address"
 msgstr "电子邮箱地址"
 
-#: src/components/frontend/auth/Register.js:506
+#: src/components/frontend/auth/Register.js:507
 msgid "Email:"
 msgstr "电子邮箱："
 
@@ -1614,15 +1651,15 @@ msgstr "电子邮箱："
 msgid "Emails"
 msgstr "电子邮箱"
 
-#: inc/addons.php:206
+#: src/components/admin/licenses/Licenses.js:382 inc/addons.php:206
 msgid "Emails Add-On"
 msgstr "电子邮箱扩展插件"
 
-#: src/components/admin/abstracts/Settings.js:41
+#: src/components/admin/abstracts/Settings.js:40
 msgid "Enable Abstract Text"
 msgstr "启用摘要文本"
 
-#: src/components/admin/abstracts/Settings.js:306
+#: src/components/admin/abstracts/Settings.js:304
 msgid "Enable Attachments"
 msgstr "启用附件"
 
@@ -1634,7 +1671,7 @@ msgstr "启用条件逻辑"
 msgid "Enable reCAPTCHA v3"
 msgstr "启用 reCAPTCHA v3"
 
-#: src/components/admin/abstracts/Settings.js:71
+#: src/components/admin/abstracts/Settings.js:69
 msgid "Enable Rich Text Editor"
 msgstr "启用富文本编辑器"
 
@@ -1661,8 +1698,8 @@ msgstr "结束时间"
 msgid "Enter %s"
 msgstr "输入%s"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:257
-#: src/components/shared/abstracts/AbstractWizard.js:301
+#: src/components/shared/abstracts/AbstractSinglePage.js:254
+#: src/components/shared/abstracts/AbstractWizard.js:296
 msgid "Enter %s text..."
 msgstr "输入%s文本…"
 
@@ -1723,7 +1760,7 @@ msgstr "输入分会场名称"
 msgid "Enter your credentials to access your account"
 msgstr "输入您的凭据以访问您的账户"
 
-#: src/components/frontend/auth/Register.js:310
+#: src/components/frontend/auth/Register.js:311
 msgid "Enter your email address and create a password for your account."
 msgstr "请输入您的电子邮箱地址并为您的账户创建密码。"
 
@@ -1772,8 +1809,8 @@ msgid "Error: User ID is required"
 msgstr "错误：用户 ID 为必填项"
 
 #: src/components/admin/abstracts/Attachments.js:240
-#: src/components/shared/abstracts/AbstractSinglePage.js:376
-#: src/components/shared/abstracts/AbstractView.js:1002
+#: src/components/shared/abstracts/AbstractSinglePage.js:373
+#: src/components/shared/abstracts/AbstractView.js:1012
 #: src/components/shared/abstracts/AbstractWizard.js:113
 #: src/components/shared/abstracts/AbstractWizard.js:121
 #: inc/class-dashboard-setup.php:59 blocks/dashboard/index.js:61
@@ -1785,7 +1822,7 @@ msgstr "会议活动"
 msgid "Event {status} successfully"
 msgstr "会议活动{status}成功"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:373
+#: src/components/shared/abstracts/AbstractSinglePage.js:370
 msgid "Event & Track"
 msgstr "会议活动与分会场"
 
@@ -1807,7 +1844,7 @@ msgstr "会议活动详情"
 msgid "Event ID: "
 msgstr "会议活动 ID："
 
-#: src/components/shared/abstracts/AbstractView.js:974
+#: src/components/shared/abstracts/AbstractView.js:984
 msgid "Event Information"
 msgstr "会议活动信息"
 
@@ -1835,12 +1872,12 @@ msgstr "会议活动日程安排"
 msgid "Event-Specific Custom Fields"
 msgstr "会议活动专属自定义字段"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:395
+#: src/components/shared/abstracts/AbstractSinglePage.js:392
 msgid "Event: "
 msgstr "会议活动："
 
 #: src/components/shared/abstracts/AbstractSinglePage.js:112
-#: src/components/shared/abstracts/AbstractWizard.js:669
+#: src/components/shared/abstracts/AbstractWizard.js:664
 msgid "Event: %s"
 msgstr "会议活动：%s"
 
@@ -1863,7 +1900,7 @@ msgstr "会议活动归档成功"
 msgid "events deleted successfully"
 msgstr "会议活动删除成功"
 
-#: src/components/admin/abstracts/Settings.js:431
+#: src/components/admin/abstracts/Settings.js:429
 msgid "Excel (XLS/XLSX)"
 msgstr "Excel（XLS/XLSX）"
 
@@ -1879,8 +1916,8 @@ msgstr "过期时间"
 msgid "Export"
 msgstr "导出"
 
-#: src/components/shared/abstracts/AbstractView.js:680
-#: src/components/shared/abstracts/AbstractView.js:704
+#: src/components/shared/abstracts/AbstractView.js:690
+#: src/components/shared/abstracts/AbstractView.js:714
 #: src/hooks/useAbstractColumns.js:424
 msgid "Export PDF"
 msgstr "导出 PDF"
@@ -1889,7 +1926,7 @@ msgstr "导出 PDF"
 msgid "Exports"
 msgstr "导出"
 
-#: inc/addons.php:209
+#: src/components/admin/licenses/Licenses.js:385 inc/addons.php:209
 msgid "Exports Add-On"
 msgstr "导出插件"
 
@@ -2004,7 +2041,7 @@ msgstr "加载许可信息失败"
 msgid "Failed to load preview"
 msgstr "加载预览失败"
 
-#: src/components/shared/abstracts/AbstractView.js:243
+#: src/components/shared/abstracts/AbstractView.js:253
 msgid "Failed to load submission details"
 msgstr "加载投稿详情失败"
 
@@ -2020,11 +2057,11 @@ msgstr "撤销功能失败"
 msgid "Failed to save - Click to retry"
 msgstr "保存失败 - 点击重试"
 
-#: src/hooks/useAbstractFormState.js:866
+#: src/hooks/useAbstractFormState.js:863
 msgid "Failed to save draft. Please try again."
 msgstr "保存草稿失败，请重试。"
 
-#: src/components/admin/abstracts/Settings.js:582
+#: src/components/admin/abstracts/Settings.js:580
 #: src/components/admin/users/Settings.js:478
 msgid "Failed to save settings. Please try again."
 msgstr "保存设置失败，请重试。"
@@ -2084,6 +2121,10 @@ msgstr "上传 %s 失败"
 msgid "Failed to upload file"
 msgstr "上传文件失败"
 
+#: src/utils/userSettings.js:177
+msgid "Fair"
+msgstr "一般"
+
 #: routes/features.php:203
 msgid "Feature granted successfully"
 msgstr "功能授予成功"
@@ -2096,7 +2137,7 @@ msgstr "功能不可用"
 msgid "Feature revoked successfully"
 msgstr "功能撤销成功"
 
-#: src/components/shared/abstracts/AbstractView.js:265
+#: src/components/shared/abstracts/AbstractView.js:275
 msgid "Field %s"
 msgstr "字段 %s"
 
@@ -2132,9 +2173,13 @@ msgstr "字段已更新"
 msgid "field_name"
 msgstr "field_name"
 
+#: src/components/frontend/auth/Register.js:88
+msgid "Fields"
+msgstr "字段"
+
 #: src/components/admin/abstracts/Attachments.js:200
 #: src/components/frontend/attachments/Attachments.js:246
-#: src/components/shared/abstracts/AbstractView.js:495
+#: src/components/shared/abstracts/AbstractView.js:505
 #: src/components/shared/customFields/CustomFieldFileValue.js:80
 msgid "File"
 msgstr "文件"
@@ -2246,8 +2291,7 @@ msgstr "字体粗细"
 msgid ""
 "For best results, use a full-width page template. SimplyConf will auto-"
 "adjust if unavailable."
-msgstr ""
-"为获得最佳效果，请使用全宽页面模板。如果不可用，SimplyConf 将自动调整。"
+msgstr "为获得最佳效果，请使用全宽页面模板。如果不可用，SimplyConf 将自动调整。"
 
 #: src/components/admin/users/Users.js:733
 msgid "for full functionality."
@@ -2265,8 +2309,7 @@ msgstr "来自 Google reCAPTCHA 管理控制台"
 msgid ""
 "Frontend dashboard for conference participants. This block will display the "
 "full SimplyConf dashboard on the frontend."
-msgstr ""
-"面向会议活动参会者的前端仪表盘。此区块将在前端显示完整的 SimplyConf 仪表盘。"
+msgstr "面向会议活动参会者的前端仪表盘。此区块将在前端显示完整的 SimplyConf 仪表盘。"
 
 #: src/components/shared/abstracts/AbstractView.js:140
 msgid "Generating PDF..."
@@ -2308,6 +2351,10 @@ msgstr "前往投稿"
 #: src/components/admin/users/Users.js:1204
 msgid "Go to WordPress Users"
 msgstr "前往 WordPress 用户"
+
+#: src/utils/userSettings.js:180
+msgid "Good"
+msgstr "良好"
 
 #: src/components/shared/attachments/FileList.js:395
 msgid "Grid View"
@@ -2357,13 +2404,13 @@ msgstr "图标"
 msgid "ID"
 msgstr "ID"
 
-#: src/components/shared/abstracts/AbstractView.js:654
+#: src/components/shared/abstracts/AbstractView.js:664
 msgid "ID:"
 msgstr "ID："
 
 #: src/components/admin/abstracts/Attachments.js:232
 #: src/components/shared/abstracts/AbstractSinglePage.js:155
-#: src/components/shared/abstracts/AbstractWizard.js:712
+#: src/components/shared/abstracts/AbstractWizard.js:707
 msgid "ID: %s"
 msgstr "ID：%s"
 
@@ -2458,7 +2505,7 @@ msgstr "不包含在您当前的方案中。"
 msgid "item(s) selected"
 msgstr "已选择项目"
 
-#: src/components/admin/abstracts/Settings.js:436
+#: src/components/admin/abstracts/Settings.js:434
 msgid "JPEG Images"
 msgstr "JPEG 图像"
 
@@ -2477,7 +2524,7 @@ msgid "Last Checked"
 msgstr "上次检查时间"
 
 #: src/components/admin/events/Events.js:962
-#: src/components/shared/abstracts/AbstractView.js:1336
+#: src/components/shared/abstracts/AbstractView.js:1346
 msgid "Last Modified"
 msgstr "上次修改时间"
 
@@ -2506,7 +2553,7 @@ msgstr "许可证已成功激活！"
 msgid "License Expired"
 msgstr "许可证已过期"
 
-#: src/components/admin/licenses/Licenses.js:392
+#: src/components/admin/licenses/Licenses.js:401
 msgid "License Information"
 msgstr "许可证信息"
 
@@ -2525,8 +2572,7 @@ msgstr "许可证管理"
 msgid ""
 "License management is not available in SaaS mode. All premium features are "
 "automatically included with your subscription."
-msgstr ""
-"SaaS 模式下不提供许可证管理功能。所有高级功能均已自动包含在您的订阅中。"
+msgstr "SaaS 模式下不提供许可证管理功能。所有高级功能均已自动包含在您的订阅中。"
 
 #: src/components/shared/UpgradePrompt.js:43
 msgid "License Required"
@@ -2545,7 +2591,7 @@ msgstr "许可证验证失败"
 msgid "Licenses"
 msgstr "许可证"
 
-#: src/components/admin/licenses/Licenses.js:396
+#: src/components/admin/licenses/Licenses.js:405
 msgid "Licenses are validated automatically every 24 hours"
 msgstr "系统会每 24 小时自动验证许可证"
 
@@ -2589,7 +2635,7 @@ msgstr "列表视图"
 msgid "Load Preview"
 msgstr "加载预览"
 
-#: src/components/frontend/auth/Register.js:411
+#: src/components/frontend/auth/Register.js:412
 msgid "Loading additional fields..."
 msgstr "正在加载附加字段…"
 
@@ -2597,14 +2643,14 @@ msgstr "正在加载附加字段…"
 msgid "Loading Admin Panel..."
 msgstr "正在加载管理面板…"
 
-#: src/components/shared/abstracts/AbstractView.js:927
+#: src/components/shared/abstracts/AbstractView.js:937
 msgid "Loading attachments..."
 msgstr "正在加载附件…"
 
 #: src/components/admin/users/EditUser.js:94
 #: src/components/frontend/auth/Profile.js:109
-#: src/components/shared/abstracts/AbstractSinglePage.js:333
-#: src/components/shared/abstracts/AbstractWizard.js:411
+#: src/components/shared/abstracts/AbstractSinglePage.js:330
+#: src/components/shared/abstracts/AbstractWizard.js:406
 #: src/components/shared/users/UserWizard.js:122
 msgid "Loading custom fields..."
 msgstr "正在加载自定义字段…"
@@ -2629,7 +2675,7 @@ msgstr "正在加载个人资料…"
 msgid "Loading recent activity..."
 msgstr "正在加载最近活动…"
 
-#: src/components/shared/abstracts/AbstractView.js:586
+#: src/components/shared/abstracts/AbstractView.js:596
 msgid "Loading submission details..."
 msgstr "正在加载投稿详情…"
 
@@ -2645,7 +2691,7 @@ msgstr "正在加载主题设置…"
 msgid "Loading track chairs..."
 msgstr "正在加载分会场主席…"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:417
+#: src/components/shared/abstracts/AbstractSinglePage.js:414
 #: src/components/shared/abstracts/AbstractWizard.js:154
 msgid "Loading tracks..."
 msgstr "正在加载分会场……"
@@ -2660,8 +2706,8 @@ msgstr "正在加载用户详细信息……"
 #: src/components/admin/users/Users.js:898
 #: src/components/frontend/dashboard/Dashboard.js:33
 #: src/components/frontend/submissions/Submissions.js:502
-#: src/components/shared/abstracts/AbstractView.js:399
-#: src/components/shared/abstracts/AbstractView.js:1396
+#: src/components/shared/abstracts/AbstractView.js:409
+#: src/components/shared/abstracts/AbstractView.js:1406
 #: src/hooks/useAbstractColumns.js:287 blocks/dashboard/index.js:117
 #: blocks/login/index.js:113 blocks/register/index.js:113
 msgid "Loading..."
@@ -2757,9 +2803,7 @@ msgstr "管理状态用于"
 msgid ""
 "Manage your SimplyConf add-on licenses. Each add-on requires a separate "
 "license key for updates and support."
-msgstr ""
-"管理您的 SimplyConf 附加组件许可证。每个附加组件都需要单独的许可证密钥才能获"
-"得更新和支持。"
+msgstr "管理您的 SimplyConf 附加组件许可证。每个附加组件都需要单独的许可证密钥才能获得更新和支持。"
 
 #: src/components/shared/customFields/CustomFieldsAdmin.js:901
 msgid "Match ALL rules (AND)"
@@ -2777,16 +2821,17 @@ msgstr "匹配逻辑"
 msgid "Max file size:"
 msgstr "最大文件大小："
 
-#: src/components/admin/abstracts/Settings.js:156
+#: src/components/admin/abstracts/Settings.js:154
 msgid ""
-"Maximum characters or words allowed in the abstract text (per the count mode)"
+"Maximum characters or words allowed in the abstract text (per the count "
+"mode)"
 msgstr "摘要正文允许的最大字符数或字数（依据计数模式）"
 
-#: src/components/admin/abstracts/Settings.js:132
+#: src/components/admin/abstracts/Settings.js:130
 msgid "Maximum characters or words in the abstract title (max 255 characters)"
 msgstr "摘要标题的最大字符数或字数（最多 255 个字符）"
 
-#: src/components/admin/abstracts/Settings.js:389
+#: src/components/admin/abstracts/Settings.js:387
 msgid "Maximum File Size (MB)"
 msgstr "最大文件大小（MB）"
 
@@ -2794,7 +2839,7 @@ msgstr "最大文件大小（MB）"
 msgid "Maximum file size:"
 msgstr "最大文件大小："
 
-#: src/components/admin/abstracts/Settings.js:182
+#: src/components/admin/abstracts/Settings.js:180
 msgid "Maximum number of abstracts a single user can submit"
 msgstr "单个用户可提交的摘要数量上限"
 
@@ -2802,7 +2847,7 @@ msgstr "单个用户可提交的摘要数量上限"
 msgid "Maximum number of characters allowed for passwords"
 msgstr "密码允许的最大字符数"
 
-#: src/components/admin/abstracts/Settings.js:368
+#: src/components/admin/abstracts/Settings.js:366
 msgid "Maximum number of files allowed per submission"
 msgstr "每次投稿允许的最大文件数"
 
@@ -2818,11 +2863,11 @@ msgstr "密码最大长度"
 msgid "Maximum Rating"
 msgstr "最高评分"
 
-#: src/components/admin/abstracts/Settings.js:392
+#: src/components/admin/abstracts/Settings.js:390
 msgid "Maximum size for each uploaded file in megabytes"
 msgstr "每个上传文件的最大大小（MB）"
 
-#: src/components/admin/abstracts/Settings.js:103
+#: src/components/admin/abstracts/Settings.js:101
 msgid "Measure the abstract text limit in characters or words"
 msgstr "以字符或单词衡量摘要文本限制"
 
@@ -2843,7 +2888,7 @@ msgid "Minimum Password Length"
 msgstr "密码最小长度"
 
 #: src/components/shared/abstracts/AbstractSinglePage.js:179
-#: src/components/shared/abstracts/AbstractWizard.js:737
+#: src/components/shared/abstracts/AbstractWizard.js:732
 msgid "Modifications are not permitted at this time."
 msgstr "目前不允许修改。"
 
@@ -2860,7 +2905,7 @@ msgstr "下移"
 msgid "Move up"
 msgstr "上移"
 
-#: src/components/admin/abstracts/Settings.js:213
+#: src/components/admin/abstracts/Settings.js:211
 msgid "Multi-Step Wizard"
 msgstr "多步骤向导"
 
@@ -2877,7 +2922,7 @@ msgstr "我的个人资料"
 msgid "My Submissions"
 msgstr "我的投稿"
 
-#: src/components/shared/abstracts/AbstractView.js:1247
+#: src/components/shared/abstracts/AbstractView.js:1257
 #: src/hooks/useAbstractColumns.js:99 src/hooks/useAbstractColumns.js:152
 #: src/hooks/useAbstractColumns.js:331 src/hooks/useAbstractColumns.js:357
 msgid "N/A"
@@ -2923,15 +2968,15 @@ msgid "New users will be assigned the author role for the selected event."
 msgstr "新用户将被分配为所选会议活动的作者角色。"
 
 #: src/components/shared/abstracts/AbstractWizard.js:238
-#: src/components/shared/abstracts/AbstractWizard.js:394
-#: src/components/shared/abstracts/AbstractWizard.js:471
-#: src/components/shared/abstracts/AbstractWizard.js:525
+#: src/components/shared/abstracts/AbstractWizard.js:389
+#: src/components/shared/abstracts/AbstractWizard.js:466
+#: src/components/shared/abstracts/AbstractWizard.js:520
 #: src/components/shared/attachments/DocumentsStep.js:426
 msgid "Next"
 msgstr "下一步"
 
-#: src/components/frontend/auth/Register.js:381
-#: src/components/frontend/auth/Register.js:454
+#: src/components/frontend/auth/Register.js:382
+#: src/components/frontend/auth/Register.js:455
 msgid "Next Step"
 msgstr "下一步"
 
@@ -2940,8 +2985,8 @@ msgstr "下一步"
 #: src/components/admin/users/Users.js:239
 #: src/components/admin/users/ViewUser.js:55
 #: src/components/frontend/submissions/Submissions.js:668
-#: src/components/shared/abstracts/AbstractView.js:855
-#: src/components/shared/abstracts/AbstractView.js:1203
+#: src/components/shared/abstracts/AbstractView.js:865
+#: src/components/shared/abstracts/AbstractView.js:1213
 #: src/components/shared/customFields/CustomFieldsAdmin.js:266
 #: src/components/shared/customFields/CustomFieldsAdmin.js:272
 #: src/components/shared/customFields/CustomFieldsAdmin.js:278
@@ -2953,17 +2998,17 @@ msgstr "否"
 msgid "No Active Licenses"
 msgstr "无有效许可证"
 
-#: src/components/shared/abstracts/AbstractWizard.js:416
+#: src/components/shared/abstracts/AbstractWizard.js:411
 msgid "No additional details are required for this event."
 msgstr "此会议活动不需要其他详细信息。"
 
-#: src/components/frontend/auth/Register.js:440
+#: src/components/frontend/auth/Register.js:441
 msgid ""
 "No additional information required. Click \"Next\" to review your "
 "registration."
 msgstr "不需要其他信息。点击“下一步”以查看您的注册。"
 
-#: src/components/shared/abstracts/AbstractView.js:935
+#: src/components/shared/abstracts/AbstractView.js:945
 msgid "No attachments found for this submission."
 msgstr "未找到此投稿的附件。"
 
@@ -3007,7 +3052,7 @@ msgid "No deadline set"
 msgstr "未设置截止日期"
 
 #: src/components/shared/abstracts/AbstractSinglePage.js:135
-#: src/components/shared/abstracts/AbstractWizard.js:692
+#: src/components/shared/abstracts/AbstractWizard.js:687
 msgid "No Draft Saved"
 msgstr "未保存草稿"
 
@@ -3015,7 +3060,7 @@ msgstr "未保存草稿"
 msgid "No Event Selected"
 msgstr "未选择会议活动"
 
-#: src/components/shared/abstracts/AbstractView.js:800
+#: src/components/shared/abstracts/AbstractView.js:810
 #: src/components/shared/customFields/CustomFieldFileUpload.js:187
 msgid "No file uploaded"
 msgstr "未上传文件"
@@ -3028,7 +3073,7 @@ msgstr "未找到文件"
 msgid "No further changes allowed"
 msgstr "不允许进一步更改"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:380
+#: src/components/shared/abstracts/AbstractSinglePage.js:377
 #: src/components/shared/abstracts/AbstractWizard.js:125
 msgid "No global event selected"
 msgstr "未选择全局会议活动"
@@ -3046,6 +3091,10 @@ msgstr "未设置徽标"
 msgid "No recent activity"
 msgstr "暂无最近活动"
 
+#: src/components/frontend/dashboard/widgets/Stats.js:140
+msgid "No role-specific statistics available"
+msgstr "没有可用的角色专属统计数据"
+
 #: src/hooks/useAbstractColumns.js:315
 msgid "No Status"
 msgstr "无状态"
@@ -3054,7 +3103,7 @@ msgstr "无状态"
 msgid "No Statuses Found"
 msgstr "未找到状态"
 
-#: src/hooks/useAbstractFormState.js:931
+#: src/hooks/useAbstractFormState.js:928
 msgid "No submitted status found. Please configure statuses for this event."
 msgstr "未找到已提交状态。请为此会议活动配置状态。"
 
@@ -3062,7 +3111,7 @@ msgstr "未找到已提交状态。请为此会议活动配置状态。"
 msgid "No track chairs available for this event"
 msgstr "此会议活动没有可用的分会场主席"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:418
+#: src/components/shared/abstracts/AbstractSinglePage.js:415
 #: src/components/shared/abstracts/AbstractWizard.js:155
 msgid "No tracks available"
 msgstr "没有可用的分会场"
@@ -3071,7 +3120,7 @@ msgstr "没有可用的分会场"
 msgid "None"
 msgstr "无"
 
-#: src/components/shared/abstracts/AbstractView.js:1322
+#: src/components/shared/abstracts/AbstractView.js:1332
 msgid "Not available"
 msgstr "不可用"
 
@@ -3080,8 +3129,8 @@ msgid "Not found"
 msgstr "未找到"
 
 #: src/components/admin/users/ViewUser.js:49
-#: src/components/frontend/auth/Register.js:539
-#: src/components/shared/abstracts/AbstractView.js:862
+#: src/components/frontend/auth/Register.js:540
+#: src/components/shared/abstracts/AbstractView.js:872
 msgid "Not provided"
 msgstr "未提供"
 
@@ -3126,11 +3175,10 @@ msgid "Option 1\\nOption 2\\nOption 3\\n\\n(Leave empty for single checkbox)"
 msgstr "选项1\\n选项2\\n选项3\\n\\n（留空表示单个复选框）"
 
 #: src/components/shared/customFields/CustomFieldsAdmin.js:595
-msgid ""
-"Option 1\\nOption 2\\nOption 3\\n\\nor\\n\\nOption 1, Option 2, Option 3"
+msgid "Option 1\\nOption 2\\nOption 3\\n\\nor\\n\\nOption 1, Option 2, Option 3"
 msgstr "选项1\\n选项2\\n选项3\\n\\n或\\n\\n选项1, 选项2, 选项3"
 
-#: src/components/admin/abstracts/Settings.js:349
+#: src/components/admin/abstracts/Settings.js:347
 #: src/components/admin/events/CreateEvent.js:164
 #: src/components/admin/events/EditEvent.js:210
 #: src/components/admin/events/Events.js:801
@@ -3189,7 +3237,7 @@ msgid "Page:"
 msgstr "页面："
 
 #: src/components/frontend/auth/Login.js:203
-#: src/components/frontend/auth/Register.js:342
+#: src/components/frontend/auth/Register.js:343
 msgid "Password"
 msgstr "密码"
 
@@ -3217,7 +3265,7 @@ msgstr "密码重置成功！请登录。"
 msgid "Password Strength:"
 msgstr "密码强度："
 
-#: src/components/frontend/auth/Register.js:509
+#: src/components/frontend/auth/Register.js:510
 msgid "Password:"
 msgstr "密码："
 
@@ -3247,8 +3295,12 @@ msgstr "付款"
 msgid "Payments & Registration Add-On"
 msgstr "付款与注册附加组件"
 
+#: src/components/admin/licenses/Licenses.js:383
+msgid "Payments Add-On"
+msgstr "付款附加组件"
+
 #: src/components/admin/abstracts/Attachments.js:410
-#: src/components/admin/abstracts/Settings.js:417
+#: src/components/admin/abstracts/Settings.js:415
 msgid "PDF"
 msgstr "PDF"
 
@@ -3278,8 +3330,9 @@ msgstr "执行了一个操作"
 msgid "Performed an Action"
 msgstr "执行了一个操作"
 
-#: src/components/shared/abstracts/AbstractWizard.js:562
-msgid "Please complete the previous steps to see a preview of your submission."
+#: src/components/shared/abstracts/AbstractWizard.js:557
+msgid ""
+"Please complete the previous steps to see a preview of your submission."
 msgstr "请完成前面的步骤以查看投稿预览。"
 
 #: src/components/shared/ErrorBoundary.js:84
@@ -3304,15 +3357,15 @@ msgstr "请输入截止日期"
 msgid "please enter a event description"
 msgstr "请输入会议活动描述"
 
-#: src/components/frontend/auth/Register.js:346
+#: src/components/frontend/auth/Register.js:347
 msgid "Please enter a password"
 msgstr "请输入密码"
 
-#: src/hooks/useAbstractFormState.js:716
+#: src/hooks/useAbstractFormState.js:713
 msgid "Please enter a title before adding attachments."
 msgstr "请先输入标题后再添加附件。"
 
-#: src/hooks/useAbstractFormState.js:802
+#: src/hooks/useAbstractFormState.js:799
 msgid "Please enter a title before saving draft"
 msgstr "请先输入标题后再保存草稿"
 
@@ -3325,7 +3378,7 @@ msgstr "请输入分会场名称"
 msgid "Please enter a valid email"
 msgstr "请输入有效的电子邮箱地址"
 
-#: src/components/frontend/auth/Register.js:326
+#: src/components/frontend/auth/Register.js:327
 msgid "Please enter a valid email address"
 msgstr "请输入有效的电子邮箱地址"
 
@@ -3376,7 +3429,7 @@ msgid "Please enter the start date"
 msgstr "请输入开始日期"
 
 #: src/components/frontend/auth/Login.js:283
-#: src/components/frontend/auth/Register.js:322
+#: src/components/frontend/auth/Register.js:323
 msgid "Please enter your email"
 msgstr "请输入您的电子邮箱"
 
@@ -3396,14 +3449,14 @@ msgstr "请输入您的密码"
 msgid "Please enter your username or email"
 msgstr "请输入您的用户名或电子邮箱"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:505
+#: src/components/shared/abstracts/AbstractSinglePage.js:502
 #: src/components/shared/abstracts/AbstractWizard.js:233
-#: src/components/shared/abstracts/AbstractWizard.js:389
-#: src/components/shared/abstracts/AbstractWizard.js:456
+#: src/components/shared/abstracts/AbstractWizard.js:384
+#: src/components/shared/abstracts/AbstractWizard.js:451
 msgid "Please fill in all required fields"
 msgstr "请填写所有必填字段"
 
-#: src/hooks/useAbstractFormState.js:911
+#: src/hooks/useAbstractFormState.js:908
 msgid "Please fix the following errors before submitting."
 msgstr "请在提交前修复以下错误。"
 
@@ -3423,11 +3476,11 @@ msgstr "请安装并启用评审插件（Reviews Add-on），以分配评审人�
 msgid "Please provide %s"
 msgstr "请提供%s"
 
-#: src/components/frontend/auth/Register.js:420
+#: src/components/frontend/auth/Register.js:421
 msgid "Please provide some additional details to complete your registration."
 msgstr "请提供一些附加信息以完成您的注册。"
 
-#: src/components/frontend/auth/Register.js:476
+#: src/components/frontend/auth/Register.js:477
 msgid "Please review your information before submitting your registration."
 msgstr "请在提交注册前核对您的信息。"
 
@@ -3465,7 +3518,7 @@ msgstr "请稍候"
 msgid "Plural Form"
 msgstr "复数形式"
 
-#: src/components/admin/abstracts/Settings.js:441
+#: src/components/admin/abstracts/Settings.js:439
 msgid "PNG Images"
 msgstr "PNG 图片"
 
@@ -3474,7 +3527,7 @@ msgstr "PNG 图片"
 msgid "Postal Code"
 msgstr "邮政编码"
 
-#: src/components/admin/abstracts/Settings.js:426
+#: src/components/admin/abstracts/Settings.js:424
 msgid "PowerPoint (PPT/PPTX)"
 msgstr "PowerPoint（PPT/PPTX）"
 
@@ -3486,6 +3539,7 @@ msgstr "演示文件"
 msgid "Presentation slides (if applicable)"
 msgstr "演示幻灯片（如适用）"
 
+#: src/components/shared/abstracts/AbstractView.js:1282
 #: src/components/shared/abstracts/AuthorManagement.js:311
 msgid "Presenter"
 msgstr "演讲者"
@@ -3517,14 +3571,19 @@ msgstr "该文件类型不支持预览"
 msgid "Preview:"
 msgstr "预览："
 
-#: src/components/frontend/auth/Register.js:451
-#: src/components/frontend/auth/Register.js:556
+#: src/components/frontend/auth/Register.js:452
+#: src/components/frontend/auth/Register.js:557
 msgid "Previous"
 msgstr "上一个"
 
 #: src/components/admin/appearance/Appearance.js:453
 msgid "Primary Color"
 msgstr "主色"
+
+#: src/components/frontend/auth/Login.js:58
+#: src/components/frontend/auth/Register.js:87
+msgid "Profile"
+msgstr "个人资料"
 
 #: src/components/frontend/auth/Profile.js:83
 msgid "Profile updated!"
@@ -3603,12 +3662,12 @@ msgstr "已注册参加会议活动"
 msgid "Registration"
 msgstr "注册"
 
-#: src/components/frontend/auth/Register.js:592
+#: src/components/frontend/auth/Register.js:593
 msgid "Registration Disabled"
 msgstr "注册已禁用"
 
-#: src/components/frontend/auth/Register.js:265
-#: src/components/frontend/auth/Register.js:268
+#: src/components/frontend/auth/Register.js:266
+#: src/components/frontend/auth/Register.js:269
 msgid "Registration failed. Please try again."
 msgstr "注册失败。请重试。"
 
@@ -3619,7 +3678,7 @@ msgstr "注册失败。请重试。"
 msgid "Registration Settings"
 msgstr "注册设置"
 
-#: src/components/frontend/auth/Register.js:253
+#: src/components/frontend/auth/Register.js:254
 msgid "Registration successful! Please login with your new account."
 msgstr "注册成功！请使用您的新账户登录。"
 
@@ -3684,7 +3743,7 @@ msgstr "要求包含特殊字符"
 msgid "Require Uppercase Letters"
 msgstr "要求包含大写字母"
 
-#: src/components/admin/abstracts/Settings.js:352
+#: src/components/admin/abstracts/Settings.js:350
 #: src/components/admin/events/CreateEvent.js:163
 #: src/components/admin/events/EditEvent.js:209
 #: src/components/admin/events/Events.js:797
@@ -3731,7 +3790,7 @@ msgstr "恢复为默认设置"
 msgid "Reset to Factory Defaults?"
 msgstr "重置为出厂默认设置？"
 
-#: src/components/admin/abstracts/Settings.js:639
+#: src/components/admin/abstracts/Settings.js:637
 #: src/components/admin/users/Settings.js:534
 msgid "Reset to Saved"
 msgstr "重置为已保存设置"
@@ -3770,7 +3829,7 @@ msgstr "查看系统角色"
 msgid "Review View"
 msgstr "评审视图"
 
-#: src/components/frontend/auth/Register.js:473
+#: src/components/frontend/auth/Register.js:474
 msgid "Review Your Registration"
 msgstr "查看您的注册信息"
 
@@ -3797,11 +3856,11 @@ msgstr "评审"
 msgid "Reviews Add-on"
 msgstr "评审插件"
 
-#: inc/addons.php:205
+#: src/components/admin/licenses/Licenses.js:381 inc/addons.php:205
 msgid "Reviews Add-On"
 msgstr "评审插件"
 
-#: src/utils/addons.js:152
+#: src/utils/addons.js:153
 msgid "Reviews add-on required"
 msgstr "需要评审插件"
 
@@ -3815,9 +3874,13 @@ msgstr "需要评审插件"
 msgid "Reviews Completed"
 msgstr "已完成评审"
 
-#: src/utils/addons.js:151
+#: src/utils/addons.js:152
 msgid "Reviews Content"
 msgstr "评审内容"
+
+#: src/components/admin/users/ViewUser.js:152
+msgid "Role"
+msgstr "角色"
 
 #: src/components/admin/users/Users.js:256
 #: src/components/admin/users/Users.js:1084
@@ -3860,12 +3923,12 @@ msgstr "示例次要文本"
 msgid "Save"
 msgstr "保存"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:477
+#: src/components/shared/abstracts/AbstractSinglePage.js:474
 #: src/components/shared/abstracts/AbstractWizard.js:186
-#: src/components/shared/abstracts/AbstractWizard.js:374
-#: src/components/shared/abstracts/AbstractWizard.js:445
-#: src/components/shared/abstracts/AbstractWizard.js:508
-#: src/components/shared/abstracts/AbstractWizard.js:589
+#: src/components/shared/abstracts/AbstractWizard.js:369
+#: src/components/shared/abstracts/AbstractWizard.js:440
+#: src/components/shared/abstracts/AbstractWizard.js:503
+#: src/components/shared/abstracts/AbstractWizard.js:584
 msgid "Save & Exit"
 msgstr "保存并退出"
 
@@ -3873,7 +3936,7 @@ msgstr "保存并退出"
 msgid "Save Changes"
 msgstr "保存更改"
 
-#: src/components/admin/abstracts/Settings.js:648
+#: src/components/admin/abstracts/Settings.js:646
 #: src/components/admin/users/Settings.js:543
 msgid "Save Settings"
 msgstr "保存设置"
@@ -3904,6 +3967,10 @@ msgstr "已安排"
 #: classes/admin-menu.php:96
 msgid "Schedules"
 msgstr "日程安排"
+
+#: src/components/admin/licenses/Licenses.js:384
+msgid "Schedules Add-On"
+msgstr "日程安排附加组件"
 
 #: inc/addons.php:207
 msgid "Schedules Builder Add-On"
@@ -4008,7 +4075,7 @@ msgstr "选择此用户的角色："
 msgid "Select the roles to assign:"
 msgstr "选择要分配的角色："
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:407
+#: src/components/shared/abstracts/AbstractSinglePage.js:404
 #: src/components/shared/abstracts/AbstractWizard.js:144
 msgid "Select track"
 msgstr "选择分会场"
@@ -4026,7 +4093,7 @@ msgid ""
 "Select which event this dashboard should display. Defaults to Event ID 1."
 msgstr "选择此仪表盘应显示的会议活动。默认为会议活动 ID 1。"
 
-#: src/components/admin/abstracts/Settings.js:412
+#: src/components/admin/abstracts/Settings.js:410
 msgid "Select which file types users can upload"
 msgstr "选择用户可上传的文件类型"
 
@@ -4059,11 +4126,11 @@ msgstr "会议场次"
 msgid "Sessions"
 msgstr "会议场次"
 
-#: classes/frontend-dashboard.php:401
+#: classes/frontend-dashboard.php:411
 msgid "Set Up Dashboard Page"
 msgstr "设置仪表盘页面"
 
-#: src/components/admin/abstracts/Settings.js:337
+#: src/components/admin/abstracts/Settings.js:335
 msgid "Set whether file uploads are optional or required"
 msgstr "设置文件上传为可选或必填"
 
@@ -4092,12 +4159,12 @@ msgstr "设置已重置，但保存失败"
 msgid "Settings reset to factory defaults and saved"
 msgstr "设置已重置为出厂默认值并已保存"
 
-#: src/components/admin/abstracts/Settings.js:592
+#: src/components/admin/abstracts/Settings.js:590
 #: src/components/admin/users/Settings.js:488
 msgid "Settings reset to saved values."
 msgstr "设置已重置为已保存的值。"
 
-#: src/components/admin/abstracts/Settings.js:579
+#: src/components/admin/abstracts/Settings.js:577
 #: src/components/admin/users/Settings.js:475
 msgid "Settings saved successfully!"
 msgstr "设置保存成功！"
@@ -4116,7 +4183,7 @@ msgstr "短代码"
 msgid "Shortcode copied to clipboard!"
 msgstr "短代码已复制到剪贴板！"
 
-#: src/components/admin/abstracts/Settings.js:237
+#: src/components/admin/abstracts/Settings.js:235
 msgid "Show Author Information"
 msgstr "显示作者信息"
 
@@ -4159,7 +4226,7 @@ msgstr "SimplyConf 控制台"
 msgid "SimplyConf Dashboard is not available."
 msgstr "SimplyConf 控制台不可用。"
 
-#: classes/frontend-dashboard.php:394
+#: classes/frontend-dashboard.php:404
 msgid "SimplyConf Dashboard Update"
 msgstr "SimplyConf 控制台更新"
 
@@ -4183,7 +4250,7 @@ msgstr "SimplyConf 注册不可用。"
 msgid "SimplyConf version %s or higher."
 msgstr "SimplyConf 版本 %s 或更高版本。"
 
-#: src/components/admin/abstracts/Settings.js:216
+#: src/components/admin/abstracts/Settings.js:214
 msgid "Single Page"
 msgstr "单页"
 
@@ -4277,6 +4344,7 @@ msgstr "统计信息"
 #: src/components/admin/abstracts/Abstracts.js:991
 #: src/components/admin/events/Events.js:279
 #: src/components/admin/licenses/Licenses.js:197
+#: src/components/admin/users/ViewUser.js:139
 #: src/components/frontend/submissions/Submissions.js:688
 #: src/components/frontend/submissions/Submissions.js:987
 #: src/hooks/useAbstractColumns.js:260
@@ -4305,7 +4373,7 @@ msgstr "已成功更新 {selectedRowKeys.length} 篇摘要的状态"
 msgid "Status updated successfully"
 msgstr "状态更新成功"
 
-#: src/components/shared/abstracts/AbstractView.js:663
+#: src/components/shared/abstracts/AbstractView.js:673
 msgid "Status:"
 msgstr "状态："
 
@@ -4323,6 +4391,7 @@ msgid "Street Address"
 msgstr "街道地址"
 
 #: src/components/admin/appearance/Appearance.js:718
+#: src/utils/userSettings.js:183
 msgid "Strong"
 msgstr "强"
 
@@ -4330,7 +4399,8 @@ msgstr "强"
 msgid "Sub-text (optional)"
 msgstr "副文本（可选）"
 
-#: src/components/admin/events/TerminologySettings.js:107 inc/functions.php:130
+#: src/components/admin/events/TerminologySettings.js:107
+#: inc/functions.php:130
 msgid "Submission"
 msgstr "投稿"
 
@@ -4344,7 +4414,7 @@ msgstr "投稿作者"
 msgid "Submission Deadline"
 msgstr "投稿截止日期"
 
-#: src/hooks/useAbstractFormState.js:1018
+#: src/hooks/useAbstractFormState.js:1015
 msgid "Submission failed"
 msgstr "投稿失败"
 
@@ -4352,15 +4422,15 @@ msgstr "投稿失败"
 msgid "Submission form references"
 msgstr "投稿表单引用"
 
-#: src/components/admin/abstracts/Settings.js:178
+#: src/components/admin/abstracts/Settings.js:176
 msgid "Submission Limit per User"
 msgstr "每位用户的投稿数量限制"
 
-#: src/components/admin/abstracts/Settings.js:202
+#: src/components/admin/abstracts/Settings.js:200
 msgid "Submission Mode"
 msgstr "投稿模式"
 
-#: src/components/shared/abstracts/AbstractView.js:595
+#: src/components/shared/abstracts/AbstractView.js:605
 msgid "Submission Not Found"
 msgstr "未找到投稿"
 
@@ -4372,7 +4442,8 @@ msgstr "投稿评审"
 msgid "Submission review functionality requires the Reviews add-on."
 msgstr "投稿评审功能需要安装评审附加组件。"
 
-#: src/components/admin/events/TerminologySettings.js:108 inc/functions.php:130
+#: src/components/admin/events/TerminologySettings.js:108
+#: inc/functions.php:130
 msgid "Submissions"
 msgstr "投稿"
 
@@ -4380,13 +4451,13 @@ msgstr "投稿"
 msgid "Submissions are closed for this event."
 msgstr "此会议活动的投稿已关闭。"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:516
-#: src/components/shared/abstracts/AbstractWizard.js:623
+#: src/components/shared/abstracts/AbstractSinglePage.js:513
+#: src/components/shared/abstracts/AbstractWizard.js:618
 msgid "Submit Abstract"
 msgstr "提交摘要"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:515
-#: src/components/shared/abstracts/AbstractWizard.js:622
+#: src/components/shared/abstracts/AbstractSinglePage.js:512
+#: src/components/shared/abstracts/AbstractWizard.js:617
 msgid "Submit Draft"
 msgstr "提交草稿"
 
@@ -4411,7 +4482,7 @@ msgid "Submitted an Abstract"
 msgstr "提交了一篇摘要"
 
 #: src/components/admin/abstracts/Abstracts.js:984
-#: src/components/shared/abstracts/AbstractView.js:1389
+#: src/components/shared/abstracts/AbstractView.js:1399
 #: src/hooks/useAbstractColumns.js:234
 msgid "Submitted By"
 msgstr "提交人"
@@ -4480,7 +4551,7 @@ msgstr "文本输入"
 msgid "The Exports add-on is required to export abstracts to PDF."
 msgstr "导出摘要为 PDF 需要安装“导出”扩展。"
 
-#: src/components/shared/abstracts/AbstractView.js:596
+#: src/components/shared/abstracts/AbstractView.js:606
 msgid "The requested submission could not be found."
 msgstr "未找到请求的投稿。"
 
@@ -4501,8 +4572,8 @@ msgid ""
 msgstr "商店未返回此许可证对应的下载内容。请检查您的许可证是否处于有效状态。"
 
 #: src/components/frontend/submissions/Submissions.js:842
-#: src/components/shared/abstracts/AbstractSinglePage.js:483
-#: src/components/shared/abstracts/AbstractWizard.js:595
+#: src/components/shared/abstracts/AbstractSinglePage.js:480
+#: src/components/shared/abstracts/AbstractWizard.js:590
 msgid "The submission deadline for this event has passed."
 msgstr "此会议活动的投稿截止日期已过。"
 
@@ -4541,9 +4612,7 @@ msgid ""
 "These fields change based on the current event configuration. Default "
 "visibility is set by event administrators, but you can override these "
 "settings for your personal view."
-msgstr ""
-"这些字段会根据当前会议活动的配置而变化。默认可见性由会议活动管理员设置，但您"
-"可以针对个人视图覆盖这些设置。"
+msgstr "这些字段会根据当前会议活动的配置而变化。默认可见性由会议活动管理员设置，但您可以针对个人视图覆盖这些设置。"
 
 #: src/components/admin/users/Users.js:464
 #: src/components/frontend/submissions/Submissions.js:261
@@ -4575,7 +4644,7 @@ msgid "This feature"
 msgstr "此功能"
 
 #: src/components/admin/abstracts/Abstracts.js:274
-#: src/components/admin/abstracts/Abstracts.js:309
+#: src/components/admin/abstracts/Abstracts.js:309 src/utils/addons.js:171
 msgid "This feature requires the"
 msgstr "此功能需要"
 
@@ -4597,10 +4666,9 @@ msgstr "这将替换所有选定用户的现有角色。"
 msgid ""
 "This will reset ALL theme settings to factory defaults. Any custom "
 "configurations will be lost. This action cannot be undone."
-msgstr ""
-"这将把所有主题设置重置为出厂默认值。所有自定义配置都将丢失。此操作无法撤销。"
+msgstr "这将把所有主题设置重置为出厂默认值。所有自定义配置都将丢失。此操作无法撤销。"
 
-#: src/components/shared/abstracts/AbstractView.js:1287
+#: src/components/shared/abstracts/AbstractView.js:1297
 msgid "Timeline"
 msgstr "时间轴"
 
@@ -4623,9 +4691,7 @@ msgid ""
 "To create a new user, please use the WordPress user management system. "
 "SimplyConf focuses on managing conference-specific user data and custom "
 "fields."
-msgstr ""
-"要创建新用户，请使用 WordPress 用户管理系统。SimplyConf 专注于管理会议特定的"
-"用户数据和自定义字段。"
+msgstr "要创建新用户，请使用 WordPress 用户管理系统。SimplyConf 专注于管理会议特定的用户数据和自定义字段。"
 
 #: src/components/admin/abstracts/Authors.js:507
 msgid "total"
@@ -4699,7 +4765,7 @@ msgstr "分会场管理"
 msgid "Track Name"
 msgstr "分会场名称"
 
-#: src/hooks/useAbstractFormState.js:644
+#: src/hooks/useAbstractFormState.js:641
 msgid "Track selection is required"
 msgstr "必须选择分会场"
 
@@ -4743,7 +4809,7 @@ msgstr "类型："
 msgid "Typography Preview"
 msgstr "字体排版预览"
 
-#: src/components/shared/abstracts/AbstractWizard.js:561
+#: src/components/shared/abstracts/AbstractWizard.js:556
 msgid "Unable to load preview"
 msgstr "无法加载预览"
 
@@ -4760,7 +4826,7 @@ msgid "Unassign"
 msgstr "取消分配"
 
 #: src/components/frontend/submissions/Submissions.js:511
-#: src/components/shared/abstracts/AbstractView.js:408
+#: src/components/shared/abstracts/AbstractView.js:418
 #: src/hooks/useAbstractColumns.js:244 src/hooks/useAbstractColumns.js:314
 msgid "Unknown"
 msgstr "未知"
@@ -4769,7 +4835,7 @@ msgstr "未知"
 msgid "Unknown (ID: {status})"
 msgstr "未知（ID：{status}）"
 
-#: src/components/shared/abstracts/AbstractView.js:421
+#: src/components/shared/abstracts/AbstractView.js:431
 msgid "Unknown (ID: %s)"
 msgstr "未知（ID：%s）"
 
@@ -4777,19 +4843,19 @@ msgstr "未知（ID：%s）"
 msgid "Unknown add-on."
 msgstr "未知插件。"
 
-#: src/components/shared/abstracts/AbstractView.js:295
-#: src/components/shared/abstracts/AbstractView.js:298
+#: src/components/shared/abstracts/AbstractView.js:305
+#: src/components/shared/abstracts/AbstractView.js:308
 msgid "Unknown Event"
 msgstr "未知会议活动"
 
-#: src/components/shared/abstracts/AbstractView.js:281
-#: src/components/shared/abstracts/AbstractView.js:285
+#: src/components/shared/abstracts/AbstractView.js:291
+#: src/components/shared/abstracts/AbstractView.js:295
 msgid "Unknown Track"
 msgstr "未知分会场"
 
 #: src/components/admin/abstracts/Attachments.js:262
 #: src/components/admin/tracks/TrackChairAssignmentModal.js:273
-#: src/components/shared/abstracts/AbstractView.js:1395
+#: src/components/shared/abstracts/AbstractView.js:1405
 #: routes/attachments.php:190 routes/attachments.php:229
 msgid "Unknown User"
 msgstr "未知用户"
@@ -4798,12 +4864,12 @@ msgstr "未知用户"
 msgid "Untitled"
 msgstr "未命名"
 
-#: src/components/shared/abstracts/AbstractView.js:648
+#: src/components/shared/abstracts/AbstractView.js:658
 msgid "Untitled %s"
 msgstr "未命名%s"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:513
-#: src/components/shared/abstracts/AbstractWizard.js:620
+#: src/components/shared/abstracts/AbstractSinglePage.js:510
+#: src/components/shared/abstracts/AbstractWizard.js:615
 msgid "Update Abstract"
 msgstr "更新摘要"
 
@@ -4811,7 +4877,7 @@ msgstr "更新摘要"
 msgid "Update all add-ons"
 msgstr "更新所有插件"
 
-#: src/hooks/useAbstractFormState.js:1017
+#: src/hooks/useAbstractFormState.js:1014
 msgid "Update failed"
 msgstr "更新失败"
 
@@ -4890,7 +4956,7 @@ msgstr "上传失败"
 msgid "Upload files when creating or editing your %s."
 msgstr "创建或编辑您的%s时上传文件。"
 
-#: src/components/admin/abstracts/Settings.js:365
+#: src/components/admin/abstracts/Settings.js:363
 msgid "Upload Limit"
 msgstr "上传限制"
 
@@ -4916,7 +4982,7 @@ msgstr "为您的摘要上传辅助文档。接受的格式：%s。"
 
 #: src/components/admin/abstracts/Attachments.js:245
 #: src/components/frontend/attachments/Attachments.js:283
-#: src/components/shared/abstracts/AbstractView.js:513
+#: src/components/shared/abstracts/AbstractView.js:523
 msgid "Uploaded"
 msgstr "已上传"
 
@@ -4971,7 +5037,8 @@ msgstr "用于新投稿"
 msgid "Used internally - should be unique and contain no spaces"
 msgstr "内部使用 - 必须唯一且不能包含空格"
 
-#: src/components/admin/events/TerminologySettings.js:113 inc/functions.php:133
+#: src/components/admin/events/TerminologySettings.js:113
+#: inc/functions.php:133
 msgid "User"
 msgstr "用户"
 
@@ -4992,14 +5059,18 @@ msgstr "用户自定义字段"
 msgid "User Dashboard"
 msgstr "用户后台"
 
+#: src/components/admin/users/ViewUser.js:113
+msgid "User ID"
+msgstr "用户ID"
+
 #: src/components/admin/users/ViewUser.js:105
 msgid "User Information"
 msgstr "用户信息"
 
-#: src/components/frontend/auth/Register.js:594
+#: src/components/frontend/auth/Register.js:595
 msgid ""
-"User registration is currently disabled. Please contact the administrator if "
-"you need an account."
+"User registration is currently disabled. Please contact the administrator if"
+" you need an account."
 msgstr "注册功能当前已禁用。如需账户，请联系管理员。"
 
 #: src/components/admin/users/Settings.js:504
@@ -5024,14 +5095,18 @@ msgstr "用户名"
 msgid "Username or Email"
 msgstr "用户名或电子邮箱"
 
-#: src/components/admin/events/TerminologySettings.js:114 inc/functions.php:133
-#: classes/admin-menu.php:59 classes/admin-menu.php:60
+#: src/components/admin/events/TerminologySettings.js:114
+#: inc/functions.php:133 classes/admin-menu.php:59 classes/admin-menu.php:60
 msgid "Users"
 msgstr "用户"
 
 #: src/components/admin/users/Users.js:476
 msgid "users deleted successfully"
 msgstr "用户删除成功"
+
+#: src/components/frontend/auth/Login.js:56
+msgid "Validate"
+msgstr "验证"
 
 #: src/components/admin/licenses/Licenses.js:236
 msgid "Validate Now"
@@ -5052,6 +5127,10 @@ msgstr "值为必填项"
 #: src/components/shared/attachments/FilePreview.js:222
 msgid "Version:"
 msgstr "版本："
+
+#: src/utils/userSettings.js:142
+msgid "Very Weak"
+msgstr "非常弱"
 
 #: src/components/admin/abstracts/Attachments.js:409
 #: src/components/shared/attachments/FileList.js:340
@@ -5098,9 +5177,13 @@ msgstr "建议您在重置之前导出当前设置，以便日后需要时可以
 
 #: src/components/shared/ErrorBoundary.js:117
 msgid ""
-"We're sorry for the inconvenience. The page will reload automatically or you "
-"can try again."
+"We're sorry for the inconvenience. The page will reload automatically or you"
+" can try again."
 msgstr "抱歉给您带来不便。页面将自动重新加载，您也可以重试。"
+
+#: src/utils/userSettings.js:174
+msgid "Weak"
+msgstr "弱"
 
 #: src/components/frontend/auth/Login.js:143
 msgid "Welcome Back"
@@ -5121,11 +5204,11 @@ msgstr "启用后，被接受的作者必须完成由付款附加组件管理的
 msgid "Why this approach?"
 msgstr "为何采用此方法？"
 
-#: src/components/admin/abstracts/Settings.js:421
+#: src/components/admin/abstracts/Settings.js:419
 msgid "Word (DOC/DOCX)"
 msgstr "Word (DOC/DOCX)"
 
-#: src/components/shared/abstracts/AbstractView.js:1375
+#: src/components/shared/abstracts/AbstractView.js:1385
 msgid "Word Count"
 msgstr "字数统计"
 
@@ -5139,15 +5222,15 @@ msgid ""
 "notifications, and proper user account handling. SimplyConf enhances this "
 "with conference-specific custom fields and role management."
 msgstr ""
-"WordPress 提供强大的用户管理功能，包括安全特性、电子邮件通知和完善的用户账户"
-"处理。SimplyConf 在此基础上增加了会议专用的自定义字段和角色管理功能。"
+"WordPress 提供强大的用户管理功能，包括安全特性、电子邮件通知和完善的用户账户处理。SimplyConf "
+"在此基础上增加了会议专用的自定义字段和角色管理功能。"
 
-#: src/components/shared/abstracts/CountLabel.js:34
 #: src/components/shared/abstracts/CountLabel.js:39
+#: src/components/shared/abstracts/CountLabel.js:44
 msgid "words"
 msgstr "字"
 
-#: src/components/admin/abstracts/Settings.js:117
+#: src/components/admin/abstracts/Settings.js:115
 msgid "Words"
 msgstr "字数"
 
@@ -5161,8 +5244,8 @@ msgstr "WP 账户"
 #: src/components/admin/users/Users.js:238
 #: src/components/admin/users/ViewUser.js:55
 #: src/components/frontend/submissions/Submissions.js:667
-#: src/components/shared/abstracts/AbstractView.js:854
-#: src/components/shared/abstracts/AbstractView.js:1202
+#: src/components/shared/abstracts/AbstractView.js:864
+#: src/components/shared/abstracts/AbstractView.js:1212
 #: src/components/shared/customFields/CustomFieldsAdmin.js:266
 #: src/components/shared/customFields/CustomFieldsAdmin.js:272
 #: src/components/shared/customFields/CustomFieldsAdmin.js:278
@@ -5182,7 +5265,7 @@ msgstr "是，移除"
 msgid "You are running version %s."
 msgstr "您当前运行的版本为 %s。"
 
-#: src/components/admin/licenses/Licenses.js:402
+#: src/components/admin/licenses/Licenses.js:411
 msgid "You can deactivate and transfer licenses between sites"
 msgstr "您可以在各站点之间停用并转移许可证"
 
@@ -5227,6 +5310,6 @@ msgstr "您的许可证已过期。请"
 msgid "Your Organization Name"
 msgstr "您的组织名称"
 
-#: src/components/frontend/auth/Register.js:335
+#: src/components/frontend/auth/Register.js:336
 msgid "your.email@example.com"
 msgstr "your.email@example.com"

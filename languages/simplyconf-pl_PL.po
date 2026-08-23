@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimplyConf 3.0.0\n"
 "Report-Msgid-Bugs-To: https://simplyconf.com\n"
-"POT-Creation-Date: 2026-08-11T13:29:25+0000\n"
+"POT-Creation-Date: 2026-08-23T18:56:12+0000\n"
 "PO-Revision-Date: 2025-12-05 17:00-0500\n"
 "Last-Translator: \n"
 "Language-Team: Polish\n"
@@ -13,8 +13,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
-"|| n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.4.4\n"
 
 #: src/components/shared/attachments/FileList.js:325
@@ -33,7 +32,7 @@ msgstr "Pomyślnie usunięto zgłoszenia: {count}"
 msgid "* At least one file is required"
 msgstr "* Wymagany jest co najmniej jeden plik"
 
-#: src/hooks/useAbstractFormState.js:632
+#: src/hooks/useAbstractFormState.js:629
 msgid "%1$s text must not exceed %2$d words (currently %3$d)."
 msgstr "Tekst %1$s nie może przekraczać %2$d słów (obecnie: %3$d)."
 
@@ -62,7 +61,7 @@ msgstr "Pomyślnie usunięto pliki: %d"
 msgid "%s - Dashboard"
 msgstr "%s – Panel"
 
-#: src/components/shared/abstracts/AbstractView.js:1084
+#: src/components/shared/abstracts/AbstractView.js:1094
 msgid "%s (%d)"
 msgstr "%s (%d)"
 
@@ -70,7 +69,7 @@ msgstr "%s (%d)"
 msgid "%s Add-On"
 msgstr "Dodatek %s"
 
-#: src/components/shared/abstracts/AbstractView.js:1305
+#: src/components/shared/abstracts/AbstractView.js:1315
 msgid "%s Created"
 msgstr "%s utworzono"
 
@@ -82,12 +81,12 @@ msgstr "Funkcja %s"
 msgid "%s Info"
 msgstr "Informacje o %s"
 
-#: src/hooks/useAbstractFormState.js:675
+#: src/hooks/useAbstractFormState.js:672
 msgid "%s is required"
 msgstr "%s jest wymagane"
 
 #: src/components/shared/abstracts/AbstractSinglePage.js:176
-#: src/components/shared/abstracts/AbstractWizard.js:734
+#: src/components/shared/abstracts/AbstractWizard.js:729
 msgid "%s Locked"
 msgstr "%s zablokowano"
 
@@ -95,12 +94,12 @@ msgstr "%s zablokowano"
 msgid "%s Settings"
 msgstr "Ustawienia %s"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:243
-#: src/components/shared/abstracts/AbstractWizard.js:291
+#: src/components/shared/abstracts/AbstractSinglePage.js:242
+#: src/components/shared/abstracts/AbstractWizard.js:288
 msgid "%s Text"
 msgstr "Tekst %s"
 
-#: src/hooks/useAbstractFormState.js:619
+#: src/hooks/useAbstractFormState.js:618
 msgid "%s text is required"
 msgstr "Tekst %s jest wymagany"
 
@@ -142,7 +141,7 @@ msgstr "🎨 Schemat kolorów"
 msgid "👥 Author Fields"
 msgstr "👥 Pola autora"
 
-#: src/components/admin/abstracts/Settings.js:479
+#: src/components/admin/abstracts/Settings.js:477
 msgid "👥 Author Settings"
 msgstr "👥 Ustawienia autora"
 
@@ -150,7 +149,7 @@ msgstr "👥 Ustawienia autora"
 msgid "📌 Fixed Columns"
 msgstr "📌 Stałe kolumny"
 
-#: src/components/admin/abstracts/Settings.js:484
+#: src/components/admin/abstracts/Settings.js:482
 msgid "📎 Attachment Settings"
 msgstr "📎 Ustawienia załączników"
 
@@ -158,7 +157,7 @@ msgstr "📎 Ustawienia załączników"
 msgid "📝 Abstract Fields"
 msgstr "📝 Pola streszczenia"
 
-#: src/components/admin/abstracts/Settings.js:474
+#: src/components/admin/abstracts/Settings.js:472
 msgid "📝 Abstract Settings"
 msgstr "📝 Ustawienia streszczenia"
 
@@ -224,23 +223,23 @@ msgstr "Dokumenty streszczenia"
 msgid "Abstract PDF"
 msgstr "PDF streszczenia"
 
-#: src/components/admin/abstracts/Settings.js:608
+#: src/components/admin/abstracts/Settings.js:606
 msgid "Abstract Settings"
 msgstr "Ustawienia streszczenia"
 
-#: src/hooks/useAbstractFormState.js:988 src/hooks/useAbstractFormState.js:1001
+#: src/hooks/useAbstractFormState.js:985 src/hooks/useAbstractFormState.js:998
 msgid "Abstract submitted successfully!"
 msgstr "Streszczenie zostało pomyślnie zgłoszone!"
 
-#: src/components/admin/abstracts/Settings.js:153
+#: src/components/admin/abstracts/Settings.js:151
 msgid "Abstract Text Limit"
 msgstr "Limit tekstu streszczenia"
 
-#: src/components/admin/abstracts/Settings.js:129
+#: src/components/admin/abstracts/Settings.js:127
 msgid "Abstract Title Limit"
 msgstr "Limit tytułu streszczenia"
 
-#: src/hooks/useAbstractFormState.js:953
+#: src/hooks/useAbstractFormState.js:950
 msgid "Abstract updated successfully!"
 msgstr "Streszczenie zostało pomyślnie zaktualizowane!"
 
@@ -259,8 +258,8 @@ msgstr "streszczenia zostały pomyślnie usunięte"
 
 #: src/components/admin/events/Events.js:811
 msgid ""
-"Accepted authors must complete a paid conference registration managed by the "
-"Payments add-on."
+"Accepted authors must complete a paid conference registration managed by the"
+" Payments add-on."
 msgstr ""
 "Zaakceptowani autorzy muszą dokonać płatnej rejestracji na konferencję "
 "obsługiwanej przez dodatek Payments."
@@ -269,12 +268,13 @@ msgstr ""
 msgid "Access:"
 msgstr "Dostęp:"
 
-#: src/components/frontend/auth/Register.js:155
+#: src/components/frontend/auth/Register.js:85
+#: src/components/frontend/auth/Register.js:156
 msgid "Account"
 msgstr "Konto"
 
-#: src/components/frontend/auth/Register.js:308
-#: src/components/frontend/auth/Register.js:504
+#: src/components/frontend/auth/Register.js:309
+#: src/components/frontend/auth/Register.js:505
 msgid "Account Information"
 msgstr "Informacje o koncie"
 
@@ -297,7 +297,7 @@ msgstr "Elementy do wykonania"
 #: src/components/admin/tracks/Tracks.js:422
 #: src/components/frontend/attachments/Attachments.js:289
 #: src/components/frontend/submissions/Submissions.js:618
-#: src/components/shared/abstracts/AbstractView.js:519
+#: src/components/shared/abstracts/AbstractView.js:529
 #: src/components/shared/attachments/FileList.js:451
 #: src/components/shared/customFields/CustomFieldsAdmin.js:297
 msgid "Actions"
@@ -329,8 +329,8 @@ msgstr "Aktywuj licencję dla %s, aby otrzymywać aktualizacje i wsparcie."
 
 #: src/components/admin/licenses/Licenses.js:268
 msgid ""
-"Activate your license key to receive updates, support, and access to premium "
-"features."
+"Activate your license key to receive updates, support, and access to premium"
+" features."
 msgstr ""
 "Aktywuj klucz licencyjny, aby otrzymywać aktualizacje, wsparcie i dostęp do "
 "funkcji premium."
@@ -368,7 +368,8 @@ msgstr "Dodaj przewodniczących"
 
 #: src/components/admin/appearance/Appearance.js:726
 msgid "Add custom CSS to override theme styles. Use with caution."
-msgstr "Dodaj niestandardowy CSS, aby nadpisać style motywu. Używaj ostrożnie."
+msgstr ""
+"Dodaj niestandardowy CSS, aby nadpisać style motywu. Używaj ostrożnie."
 
 #: src/components/shared/customFields/CustomFieldsAdmin.js:423
 msgid "Add Field"
@@ -398,15 +399,19 @@ msgstr "Wymagany dodatek"
 msgid "Add-on updated to the latest version."
 msgstr "Dodatek zaktualizowany do najnowszej wersji."
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:330
-#: src/components/shared/abstracts/AbstractWizard.js:402
+#: src/utils/addons.js:172
+msgid "add-on."
+msgstr "dodatek."
+
+#: src/components/shared/abstracts/AbstractSinglePage.js:327
+#: src/components/shared/abstracts/AbstractWizard.js:397
 msgid "Additional Details"
 msgstr "Dodatkowe szczegóły"
 
-#: src/components/frontend/auth/Register.js:161
-#: src/components/frontend/auth/Register.js:417
-#: src/components/frontend/auth/Register.js:523
-#: src/components/shared/abstracts/AbstractView.js:757
+#: src/components/frontend/auth/Register.js:162
+#: src/components/frontend/auth/Register.js:418
+#: src/components/frontend/auth/Register.js:524
+#: src/components/shared/abstracts/AbstractView.js:767
 msgid "Additional Information"
 msgstr "Dodatkowe informacje"
 
@@ -420,8 +425,8 @@ msgid ""
 "settings focus on registration security and password policies."
 msgstr ""
 "Dodatkowe ustawienia użytkownika będą dostępne tutaj w przyszłych "
-"aktualizacjach. Obecne ustawienia dotyczą bezpieczeństwa rejestracji i zasad "
-"haseł."
+"aktualizacjach. Obecne ustawienia dotyczą bezpieczeństwa rejestracji i zasad"
+" haseł."
 
 #: src/components/admin/dashboard/Dashboard.js:281
 #: src/components/admin/dashboard/Dashboard.js:331
@@ -446,6 +451,10 @@ msgstr "Ustawienia zaawansowane"
 #: src/components/admin/abstracts/Authors.js:527
 msgid "All %s"
 msgstr "Wszystkie %s"
+
+#: src/components/frontend/dashboard/widgets/ActionItems.js:81
+msgid "All caught up! No pending actions."
+msgstr "Wszystko na bieżąco! Brak oczekujących działań."
 
 #: src/components/shared/attachments/FileList.js:335
 msgid "All Files"
@@ -487,19 +496,19 @@ msgstr "Wszystkie typy"
 msgid "Allow new users to register for accounts on your event"
 msgstr "Zezwól nowym użytkownikom na rejestrację kont w Twoim wydarzeniu"
 
-#: src/components/admin/abstracts/Settings.js:75
+#: src/components/admin/abstracts/Settings.js:73
 msgid "Allow rich text formatting in abstract descriptions"
 msgstr "Zezwól na formatowanie tekstu sformatowanego w opisach streszczeń"
 
-#: src/components/admin/abstracts/Settings.js:45
+#: src/components/admin/abstracts/Settings.js:43
 msgid "Allow users to enter the abstract text/content"
 msgstr "Zezwól użytkownikom na wprowadzanie tekstu/treści streszczenia"
 
-#: src/components/admin/abstracts/Settings.js:309
+#: src/components/admin/abstracts/Settings.js:307
 msgid "Allow users to upload files with their submissions"
 msgstr "Zezwól użytkownikom na przesyłanie plików wraz ze zgłoszeniami"
 
-#: src/components/admin/abstracts/Settings.js:411
+#: src/components/admin/abstracts/Settings.js:409
 #: src/components/shared/customFields/CustomFieldsAdmin.js:620
 msgid "Allowed File Types"
 msgstr "Dozwolone typy plików"
@@ -508,7 +517,7 @@ msgstr "Dozwolone typy plików"
 msgid "Allowed types:"
 msgstr "Dozwolone typy:"
 
-#: src/components/frontend/auth/Register.js:438
+#: src/components/frontend/auth/Register.js:439
 msgid "Almost Done!"
 msgstr "Prawie gotowe!"
 
@@ -579,12 +588,13 @@ msgstr ""
 #: src/components/admin/users/Users.js:464
 msgid ""
 "Are you sure you want to delete {selectedRowKeys.length} selected {users}?"
-msgstr "Czy na pewno chcesz usunąć {selectedRowKeys.length} wybranych {users}?"
+msgstr ""
+"Czy na pewno chcesz usunąć {selectedRowKeys.length} wybranych {users}?"
 
 #: src/components/admin/abstracts/Abstracts.js:503
 msgid ""
-"Are you sure you want to delete {selectedRowKeys.length} selected abstracts? "
-"This action cannot be undone."
+"Are you sure you want to delete {selectedRowKeys.length} selected abstracts?"
+" This action cannot be undone."
 msgstr ""
 "Czy na pewno chcesz usunąć {selectedRowKeys.length} wybranych streszczeń? "
 "Tej czynności nie można cofnąć."
@@ -622,8 +632,8 @@ msgid ""
 "Are you sure you want to delete the existing dashboard page? This action "
 "cannot be undone."
 msgstr ""
-"Czy na pewno chcesz usunąć istniejącą stronę panelu? Tej czynności nie można "
-"cofnąć."
+"Czy na pewno chcesz usunąć istniejącą stronę panelu? Tej czynności nie można"
+" cofnąć."
 
 #: src/components/admin/events/Events.js:990
 msgid "Are you sure you want to delete this event?"
@@ -705,7 +715,7 @@ msgstr "Przydziel przewodniczących ścieżek"
 msgid "Assigned"
 msgstr "Przydzielono"
 
-#: src/components/shared/abstracts/AbstractView.js:290
+#: src/components/shared/abstracts/AbstractView.js:300
 msgid "Assigned Session"
 msgstr "Przydzielona sesja"
 
@@ -713,11 +723,11 @@ msgstr "Przydzielona sesja"
 msgid "At least"
 msgstr "Co najmniej"
 
-#: src/hooks/useAbstractFormState.js:650
+#: src/hooks/useAbstractFormState.js:647
 msgid "At least one %s is required"
 msgstr "Wymagany jest co najmniej jeden %s"
 
-#: src/hooks/useAbstractFormState.js:657
+#: src/hooks/useAbstractFormState.js:654
 msgid "At least one attachment is required"
 msgstr "Wymagany jest co najmniej jeden załącznik"
 
@@ -725,7 +735,7 @@ msgstr "Wymagany jest co najmniej jeden załącznik"
 msgid "At most"
 msgstr "Co najwyżej"
 
-#: src/components/admin/abstracts/Settings.js:334
+#: src/components/admin/abstracts/Settings.js:332
 msgid "Attachment Preference"
 msgstr "Preferencje dotyczące załączników"
 
@@ -735,8 +745,9 @@ msgstr "załączniki"
 
 #: src/Admin.js:186 src/components/admin/abstracts/Wrapper.js:48
 #: src/components/admin/abstracts/Wrapper.js:93
-#: src/components/shared/abstracts/AbstractSinglePage.js:353
-#: src/components/shared/abstracts/AbstractView.js:911
+#: src/components/shared/abstracts/AbstractSinglePage.js:350
+#: src/components/shared/abstracts/AbstractView.js:921
+#: src/components/shared/abstracts/AbstractWizard.js:528
 msgid "Attachments"
 msgstr "Załączniki"
 
@@ -744,17 +755,27 @@ msgstr "Załączniki"
 msgid "Attachments refreshed"
 msgstr "Załączniki odświeżone"
 
-#: src/components/admin/events/TerminologySettings.js:101 inc/functions.php:132
+#: src/components/admin/events/TerminologySettings.js:101
+#: inc/functions.php:132
 msgid "Attendee"
 msgstr "Uczestnik"
 
-#: src/components/admin/events/TerminologySettings.js:102 inc/functions.php:132
+#: src/components/admin/events/TerminologySettings.js:102
+#: inc/functions.php:132
 msgid "Attendees"
 msgstr "Uczestnicy"
 
 #: src/components/shared/attachments/FileList.js:341
 msgid "Audio"
 msgstr "Audio"
+
+#: src/components/frontend/auth/Register.js:86
+msgid "Auth"
+msgstr "Uwierzytelnianie"
+
+#: src/components/frontend/auth/Login.js:57
+msgid "Authenticate"
+msgstr "Uwierzytelnij"
 
 #: src/components/admin/events/TerminologySettings.js:65
 #: src/components/admin/users/Users.js:283
@@ -789,11 +810,11 @@ msgstr "Autorzy"
 msgid "Authors (%d)"
 msgstr "Autorzy (%d)"
 
-#: src/components/admin/abstracts/Settings.js:270
+#: src/components/admin/abstracts/Settings.js:268
 msgid "Auto-link Authors to Users"
 msgstr "Automatyczne łączenie autorów z użytkownikami"
 
-#: src/components/admin/abstracts/Settings.js:274
+#: src/components/admin/abstracts/Settings.js:272
 msgid "Automatically link authors to existing WordPress users based on email"
 msgstr ""
 "Automatycznie łącz autorów z istniejącymi użytkownikami WordPress na "
@@ -803,20 +824,20 @@ msgstr ""
 msgid "Available Track Chairs"
 msgstr "Dostępni przewodniczący ścieżek"
 
-#: src/components/shared/abstracts/AbstractWizard.js:365
-#: src/components/shared/abstracts/AbstractWizard.js:436
-#: src/components/shared/abstracts/AbstractWizard.js:497
+#: src/components/shared/abstracts/AbstractWizard.js:360
+#: src/components/shared/abstracts/AbstractWizard.js:431
+#: src/components/shared/abstracts/AbstractWizard.js:492
 #: src/components/shared/attachments/DocumentsStep.js:144
 #: src/components/shared/attachments/DocumentsStep.js:414
 msgid "Back"
 msgstr "Wstecz"
 
-#: src/components/frontend/auth/Register.js:373
-#: src/components/frontend/auth/Register.js:600
+#: src/components/frontend/auth/Register.js:374
+#: src/components/frontend/auth/Register.js:601
 msgid "Back to Login"
 msgstr "Powrót do logowania"
 
-#: src/components/shared/abstracts/AbstractView.js:614
+#: src/components/shared/abstracts/AbstractView.js:624
 msgid "Back to Submissions"
 msgstr "Powrót do zgłoszeń"
 
@@ -828,7 +849,7 @@ msgstr "Podstawowy rozmiar czcionki"
 msgid "Basic Info"
 msgstr "Podstawowe informacje"
 
-#: src/components/frontend/auth/Register.js:156
+#: src/components/frontend/auth/Register.js:157
 msgid "Basic Information"
 msgstr "Informacje podstawowe"
 
@@ -919,14 +940,14 @@ msgstr "Nie można przesłać pliku: brak kontekstu jednostki lub wydarzenia"
 msgid "Change Status"
 msgstr "Zmień status"
 
-#: src/components/shared/abstracts/CountLabel.js:35
 #: src/components/shared/abstracts/CountLabel.js:40
+#: src/components/shared/abstracts/CountLabel.js:45
 #: src/components/shared/auth/PasswordStrengthIndicator.js:83
 #: src/components/shared/auth/PasswordStrengthIndicator.js:98
 msgid "characters"
 msgstr "znaki"
 
-#: src/components/admin/abstracts/Settings.js:115
+#: src/components/admin/abstracts/Settings.js:113
 msgid "Characters"
 msgstr "Znaki"
 
@@ -946,7 +967,7 @@ msgstr "Pole wyboru"
 msgid "Checked for add-on updates."
 msgstr "Sprawdzono dostępność aktualizacji dodatków."
 
-#: src/components/admin/abstracts/Settings.js:205
+#: src/components/admin/abstracts/Settings.js:203
 msgid "Choose how users submit abstracts"
 msgstr "Wybierz sposób zgłaszania streszczeń przez użytkowników"
 
@@ -992,11 +1013,16 @@ msgstr "Kliknij, aby skopiować krótki kod"
 msgid "Click to select files or drag and drop"
 msgstr "Kliknij, aby wybrać pliki, lub przeciągnij i upuść"
 
+#: src/components/admin/abstracts/Abstracts.js:835
+#: src/components/admin/abstracts/Abstracts.js:863
+msgid "Click to sort"
+msgstr "Kliknij, aby sortować"
+
 #: src/components/admin/abstracts/Authors.js:707
 #: src/components/admin/events/Events.js:620
 #: src/components/admin/tracks/TrackChairAssignmentModal.js:214
 #: src/components/admin/users/Users.js:980
-#: src/components/shared/abstracts/AbstractView.js:615
+#: src/components/shared/abstracts/AbstractView.js:625
 #: src/components/shared/attachments/FilePreview.js:195
 msgid "Close"
 msgstr "Zamknij"
@@ -1018,6 +1044,11 @@ msgstr ""
 "Rozdzielone przecinkami typy MIME lub rozszerzenia. Pozostaw puste, aby "
 "zezwolić na wszystkie popularne typy dokumentów."
 
+#: src/components/frontend/auth/Login.js:59
+#: src/components/frontend/auth/Register.js:89
+msgid "Complete"
+msgstr "Zakończono"
+
 #: src/components/shared/customFields/CustomFieldsAdmin.js:239
 msgid "Conditional"
 msgstr "Warunkowe"
@@ -1037,17 +1068,18 @@ msgstr "Płatność za rejestrację na konferencję"
 #: src/components/admin/events/Events.js:815
 msgid "Conference registration payment is not required for this event."
 msgstr ""
-"Płatność za rejestrację na konferencję nie jest wymagana dla tego wydarzenia."
+"Płatność za rejestrację na konferencję nie jest wymagana dla tego "
+"wydarzenia."
 
 #: src/components/admin/events/Events.js:830
 #: src/components/shared/customFields/CustomFieldsAdmin.js:507
 msgid "Configuration"
 msgstr "Konfiguracja"
 
-#: src/components/admin/abstracts/Settings.js:611
+#: src/components/admin/abstracts/Settings.js:609
 msgid ""
-"Configure abstract submissions, author requirements, and attachment settings "
-"for this event"
+"Configure abstract submissions, author requirements, and attachment settings"
+" for this event"
 msgstr ""
 "Skonfiguruj zgłoszenia streszczeń, wymagania dotyczące autorów oraz "
 "ustawienia załączników dla tego wydarzenia"
@@ -1058,12 +1090,13 @@ msgstr "Skonfiguruj pola niestandardowe dla streszczeń i autorów"
 
 #: src/components/admin/users/Settings.js:507
 msgid ""
-"Configure user registration, login, and password requirements for this event."
+"Configure user registration, login, and password requirements for this "
+"event."
 msgstr ""
 "Skonfiguruj rejestrację użytkowników, logowanie oraz wymagania dotyczące "
 "haseł dla tego wydarzenia."
 
-#: src/components/frontend/auth/Register.js:166
+#: src/components/frontend/auth/Register.js:167
 msgid "Confirm & Submit"
 msgstr "Potwierdź i wyślij"
 
@@ -1075,7 +1108,7 @@ msgstr "Potwierdź i wyślij"
 msgid "Confirmation"
 msgstr "Potwierdzenie"
 
-#: src/components/admin/licenses/Licenses.js:408
+#: src/components/admin/licenses/Licenses.js:417
 msgid "Contact support for license-related issues"
 msgstr "Skontaktuj się z pomocą techniczną w sprawach związanych z licencją"
 
@@ -1096,15 +1129,19 @@ msgstr "Kontynuuj"
 msgid "Core Identity Columns (Always Visible)"
 msgstr "Podstawowe kolumny identyfikacyjne (zawsze widoczne)"
 
+#: src/components/shared/abstracts/AbstractView.js:1275
+msgid "Corresponding"
+msgstr "Korespondencyjny"
+
 #: src/components/shared/abstracts/AuthorManagement.js:324
 msgid "Corresponding Author"
 msgstr "Autor korespondencyjny"
 
-#: src/hooks/useAbstractFormState.js:756 src/hooks/useAbstractFormState.js:766
+#: src/hooks/useAbstractFormState.js:753 src/hooks/useAbstractFormState.js:763
 msgid "Could not prepare the submission for upload."
 msgstr "Nie udało się przygotować zgłoszenia do przesłania."
 
-#: src/components/admin/abstracts/Settings.js:100
+#: src/components/admin/abstracts/Settings.js:98
 msgid "Count Mode"
 msgstr "Tryb liczenia"
 
@@ -1137,15 +1174,15 @@ msgid ""
 "dashboard. This page will use the SimplyConf Dashboard block for optimal "
 "display."
 msgstr ""
-"Utwórz dedykowaną stronę, na której uczestnicy Twojej konferencji będą mogli "
-"uzyskać dostęp do swojego panelu. Ta strona będzie wykorzystywać blok Panelu "
-"SimplyConf w celu optymalnego wyświetlania."
+"Utwórz dedykowaną stronę, na której uczestnicy Twojej konferencji będą mogli"
+" uzyskać dostęp do swojego panelu. Ta strona będzie wykorzystywać blok "
+"Panelu SimplyConf w celu optymalnego wyświetlania."
 
-#: src/components/frontend/auth/Register.js:354
+#: src/components/frontend/auth/Register.js:355
 msgid "Create a strong password (min. %d characters)"
 msgstr "Utwórz silne hasło (min. %d znaków)"
 
-#: src/components/frontend/auth/Register.js:564
+#: src/components/frontend/auth/Register.js:565
 msgid "Create Account"
 msgstr "Utwórz konto"
 
@@ -1158,7 +1195,7 @@ msgid "Create Dashboard Page"
 msgstr "Utwórz stronę panelu"
 
 #: src/components/shared/abstracts/AbstractSinglePage.js:106
-#: src/components/shared/abstracts/AbstractWizard.js:663
+#: src/components/shared/abstracts/AbstractWizard.js:658
 msgid "Create New %s"
 msgstr "Utwórz nowe %s"
 
@@ -1166,7 +1203,7 @@ msgstr "Utwórz nowe %s"
 msgid "Create one"
 msgstr "Utwórz je"
 
-#: src/components/frontend/auth/Register.js:619
+#: src/components/frontend/auth/Register.js:620
 msgid "Create Your Account"
 msgstr "Utwórz swoje konto"
 
@@ -1178,11 +1215,15 @@ msgstr "Utwórz swoje konto"
 msgid "Created"
 msgstr "Utworzono"
 
+#: src/components/admin/users/ViewUser.js:161
+msgid "Created At"
+msgstr "Data utworzenia"
+
 #: src/components/admin/events/StatusManagement.js:304
 msgid "Current Event"
 msgstr "Bieżące wydarzenie"
 
-#: src/components/shared/abstracts/AbstractView.js:1359
+#: src/components/shared/abstracts/AbstractView.js:1369
 msgid "Current Status:"
 msgstr "Bieżący status:"
 
@@ -1212,8 +1253,8 @@ msgstr "Dostosuj kolory, typografię i układ strony swojej konferencji"
 
 #: src/components/admin/events/TerminologySettings.js:188
 msgid ""
-"Customize how entities are labeled throughout the system. Leave fields blank "
-"to use default translations."
+"Customize how entities are labeled throughout the system. Leave fields blank"
+" to use default translations."
 msgstr ""
 "Dostosuj sposób oznaczania jednostek w całym systemie. Pozostaw pola puste, "
 "aby użyć domyślnych tłumaczeń."
@@ -1412,7 +1453,7 @@ msgstr "Malejąco"
 #: src/components/admin/events/StatusManagement.js:461
 #: src/components/admin/tracks/Tracks.js:350
 #: src/components/admin/tracks/Tracks.js:631
-#: src/components/shared/abstracts/AbstractView.js:728
+#: src/components/shared/abstracts/AbstractView.js:738
 msgid "Description"
 msgstr "Opis"
 
@@ -1420,7 +1461,7 @@ msgstr "Opis"
 msgid "Detailed review notes and comments"
 msgstr "Szczegółowe notatki i uwagi recenzenta"
 
-#: src/components/frontend/auth/Register.js:160
+#: src/components/frontend/auth/Register.js:161
 msgid "Details"
 msgstr "Szczegóły"
 
@@ -1428,14 +1469,18 @@ msgstr "Szczegóły"
 msgid "Discount Codes"
 msgstr "Kody zniżkowe"
 
-#: inc/class-simplyconf-notices.php:265 classes/frontend-dashboard.php:404
+#: inc/class-simplyconf-notices.php:265 classes/frontend-dashboard.php:414
 msgid "Dismiss"
 msgstr "Odrzuć"
 
-#: src/components/admin/abstracts/Settings.js:241
+#: src/components/admin/abstracts/Settings.js:239
 msgid "Display author names and affiliations in abstract listings"
 msgstr ""
 "Wyświetlaj imiona i nazwiska autorów oraz afiliacje na listach streszczeń"
+
+#: src/components/admin/users/ViewUser.js:131
+msgid "Display Name"
+msgstr "Nazwa wyświetlana"
 
 #: src/components/shared/customFields/CustomFieldsAdmin.js:701
 msgid "Display Order"
@@ -1488,7 +1533,7 @@ msgstr "Nie masz konta?"
 
 #: src/components/admin/abstracts/Attachments.js:284
 #: src/components/frontend/attachments/Attachments.js:303
-#: src/components/shared/abstracts/AbstractView.js:527
+#: src/components/shared/abstracts/AbstractView.js:537
 #: src/components/shared/attachments/FileList.js:226
 #: src/components/shared/attachments/FileList.js:287
 #: src/components/shared/attachments/FilePreview.js:188
@@ -1497,7 +1542,7 @@ msgstr "Pobierz"
 
 #: src/components/admin/abstracts/Attachments.js:106
 #: src/components/frontend/attachments/Attachments.js:176
-#: src/components/shared/abstracts/AbstractView.js:478
+#: src/components/shared/abstracts/AbstractView.js:488
 #: src/components/shared/attachments/FileList.js:55
 #: src/components/shared/attachments/FilePreview.js:77
 msgid "Download failed. Please try again."
@@ -1518,24 +1563,25 @@ msgid "Draft"
 msgstr "Wersja robocza"
 
 #: src/components/shared/abstracts/AbstractSinglePage.js:127
-#: src/components/shared/abstracts/AbstractWizard.js:684
+#: src/components/shared/abstracts/AbstractWizard.js:679
 msgid "Draft Saved (ID: %d) - Only visible to you until submitted"
 msgstr ""
 "Zapisano wersję roboczą (ID: %d) — widoczna tylko dla Ciebie do momentu "
 "zgłoszenia"
 
-#: src/hooks/useAbstractFormState.js:837 src/hooks/useAbstractFormState.js:863
+#: src/hooks/useAbstractFormState.js:834 src/hooks/useAbstractFormState.js:860
 msgid "Draft saved successfully!"
 msgstr "Wersja robocza została zapisana!"
 
-#: src/hooks/useAbstractFormState.js:722 src/hooks/useAbstractFormState.js:809
+#: src/hooks/useAbstractFormState.js:719 src/hooks/useAbstractFormState.js:806
 msgid ""
-"Draft status not found. Please ensure statuses are configured for this event."
+"Draft status not found. Please ensure statuses are configured for this "
+"event."
 msgstr ""
 "Nie znaleziono statusu „Wersja robocza”. Upewnij się, że statusy są "
 "skonfigurowane dla tego wydarzenia."
 
-#: src/hooks/useAbstractFormState.js:968
+#: src/hooks/useAbstractFormState.js:965
 msgid "Draft submitted successfully!"
 msgstr "Wersja robocza została pomyślnie zgłoszona!"
 
@@ -1575,8 +1621,8 @@ msgstr "Edytuj"
 
 #: src/components/admin/abstracts/Authors.js:776
 #: src/components/shared/abstracts/AbstractSinglePage.js:104
-#: src/components/shared/abstracts/AbstractView.js:692
-#: src/components/shared/abstracts/AbstractWizard.js:661
+#: src/components/shared/abstracts/AbstractView.js:702
+#: src/components/shared/abstracts/AbstractWizard.js:656
 msgid "Edit %s"
 msgstr "Edytuj %s"
 
@@ -1619,12 +1665,12 @@ msgid "Edit Track"
 msgstr "Edytuj ścieżkę tematyczną"
 
 #: src/components/shared/abstracts/AbstractSinglePage.js:144
-#: src/components/shared/abstracts/AbstractWizard.js:701
+#: src/components/shared/abstracts/AbstractWizard.js:696
 msgid "Editing Draft (Not yet submitted)"
 msgstr "Edytowanie wersji roboczej (jeszcze niezgłoszone)"
 
 #: src/components/shared/abstracts/AbstractSinglePage.js:149
-#: src/components/shared/abstracts/AbstractWizard.js:706
+#: src/components/shared/abstracts/AbstractWizard.js:701
 msgid "Editing Submitted %s"
 msgstr "Edytowanie zgłoszonego %s"
 
@@ -1632,6 +1678,7 @@ msgstr "Edytowanie zgłoszonego %s"
 #: src/components/admin/abstracts/Authors.js:625
 #: src/components/admin/abstracts/Authors.js:720
 #: src/components/admin/users/Users.js:195
+#: src/components/admin/users/ViewUser.js:121
 #: src/components/shared/authors/AuthorForm.js:103
 #: src/components/shared/customFields/CustomFieldsAdmin.js:54
 msgid "Email"
@@ -1641,11 +1688,11 @@ msgstr "E-mail"
 msgid "Email address"
 msgstr "Adres e-mail"
 
-#: src/components/frontend/auth/Register.js:318
+#: src/components/frontend/auth/Register.js:319
 msgid "Email Address"
 msgstr "Adres e-mail"
 
-#: src/components/frontend/auth/Register.js:506
+#: src/components/frontend/auth/Register.js:507
 msgid "Email:"
 msgstr "E-mail:"
 
@@ -1655,15 +1702,15 @@ msgstr "E-mail:"
 msgid "Emails"
 msgstr "Wiadomości e-mail"
 
-#: inc/addons.php:206
+#: src/components/admin/licenses/Licenses.js:382 inc/addons.php:206
 msgid "Emails Add-On"
 msgstr "Dodatek do wiadomości e-mail"
 
-#: src/components/admin/abstracts/Settings.js:41
+#: src/components/admin/abstracts/Settings.js:40
 msgid "Enable Abstract Text"
 msgstr "Włącz tekst streszczenia"
 
-#: src/components/admin/abstracts/Settings.js:306
+#: src/components/admin/abstracts/Settings.js:304
 msgid "Enable Attachments"
 msgstr "Włącz załączniki"
 
@@ -1675,7 +1722,7 @@ msgstr "Włącz logikę warunkową"
 msgid "Enable reCAPTCHA v3"
 msgstr "Włącz reCAPTCHA v3"
 
-#: src/components/admin/abstracts/Settings.js:71
+#: src/components/admin/abstracts/Settings.js:69
 msgid "Enable Rich Text Editor"
 msgstr "Włącz edytor tekstu sformatowanego"
 
@@ -1702,8 +1749,8 @@ msgstr "Godzina zakończenia"
 msgid "Enter %s"
 msgstr "Wprowadź %s"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:257
-#: src/components/shared/abstracts/AbstractWizard.js:301
+#: src/components/shared/abstracts/AbstractSinglePage.js:254
+#: src/components/shared/abstracts/AbstractWizard.js:296
 msgid "Enter %s text..."
 msgstr "Wprowadź tekst %s..."
 
@@ -1764,7 +1811,7 @@ msgstr "Wprowadź nazwę ścieżki tematycznej"
 msgid "Enter your credentials to access your account"
 msgstr "Wprowadź dane logowania, aby uzyskać dostęp do konta"
 
-#: src/components/frontend/auth/Register.js:310
+#: src/components/frontend/auth/Register.js:311
 msgid "Enter your email address and create a password for your account."
 msgstr "Wprowadź adres e-mail i utwórz hasło do swojego konta."
 
@@ -1814,8 +1861,8 @@ msgid "Error: User ID is required"
 msgstr "Błąd: wymagane jest ID użytkownika"
 
 #: src/components/admin/abstracts/Attachments.js:240
-#: src/components/shared/abstracts/AbstractSinglePage.js:376
-#: src/components/shared/abstracts/AbstractView.js:1002
+#: src/components/shared/abstracts/AbstractSinglePage.js:373
+#: src/components/shared/abstracts/AbstractView.js:1012
 #: src/components/shared/abstracts/AbstractWizard.js:113
 #: src/components/shared/abstracts/AbstractWizard.js:121
 #: inc/class-dashboard-setup.php:59 blocks/dashboard/index.js:61
@@ -1827,7 +1874,7 @@ msgstr "Wydarzenie"
 msgid "Event {status} successfully"
 msgstr "Status wydarzenia zmieniony na „{status}”"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:373
+#: src/components/shared/abstracts/AbstractSinglePage.js:370
 msgid "Event & Track"
 msgstr "Wydarzenie i ścieżka tematyczna"
 
@@ -1849,7 +1896,7 @@ msgstr "Szczegóły wydarzenia"
 msgid "Event ID: "
 msgstr "ID wydarzenia: "
 
-#: src/components/shared/abstracts/AbstractView.js:974
+#: src/components/shared/abstracts/AbstractView.js:984
 msgid "Event Information"
 msgstr "Informacje o wydarzeniu"
 
@@ -1877,12 +1924,12 @@ msgstr "Harmonogram wydarzenia"
 msgid "Event-Specific Custom Fields"
 msgstr "Pola niestandardowe specyficzne dla wydarzenia"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:395
+#: src/components/shared/abstracts/AbstractSinglePage.js:392
 msgid "Event: "
 msgstr "Wydarzenie: "
 
 #: src/components/shared/abstracts/AbstractSinglePage.js:112
-#: src/components/shared/abstracts/AbstractWizard.js:669
+#: src/components/shared/abstracts/AbstractWizard.js:664
 msgid "Event: %s"
 msgstr "Wydarzenie: %s"
 
@@ -1905,7 +1952,7 @@ msgstr "wydarzenia zostały pomyślnie zarchiwizowane"
 msgid "events deleted successfully"
 msgstr "wydarzenia zostały pomyślnie usunięte"
 
-#: src/components/admin/abstracts/Settings.js:431
+#: src/components/admin/abstracts/Settings.js:429
 msgid "Excel (XLS/XLSX)"
 msgstr "Excel (XLS/XLSX)"
 
@@ -1921,8 +1968,8 @@ msgstr "Wygasa"
 msgid "Export"
 msgstr "Eksportuj"
 
-#: src/components/shared/abstracts/AbstractView.js:680
-#: src/components/shared/abstracts/AbstractView.js:704
+#: src/components/shared/abstracts/AbstractView.js:690
+#: src/components/shared/abstracts/AbstractView.js:714
 #: src/hooks/useAbstractColumns.js:424
 msgid "Export PDF"
 msgstr "Eksportuj PDF"
@@ -1931,7 +1978,7 @@ msgstr "Eksportuj PDF"
 msgid "Exports"
 msgstr "Eksporty"
 
-#: inc/addons.php:209
+#: src/components/admin/licenses/Licenses.js:385 inc/addons.php:209
 msgid "Exports Add-On"
 msgstr "Dodatek Eksporty"
 
@@ -2048,7 +2095,7 @@ msgstr "Nie udało się wczytać informacji o licencji"
 msgid "Failed to load preview"
 msgstr "Nie udało się wczytać podglądu"
 
-#: src/components/shared/abstracts/AbstractView.js:243
+#: src/components/shared/abstracts/AbstractView.js:253
 msgid "Failed to load submission details"
 msgstr "Nie udało się wczytać szczegółów zgłoszenia"
 
@@ -2064,11 +2111,11 @@ msgstr "Nie udało się odebrać funkcji"
 msgid "Failed to save - Click to retry"
 msgstr "Zapisywanie nie powiodło się – kliknij, aby spróbować ponownie"
 
-#: src/hooks/useAbstractFormState.js:866
+#: src/hooks/useAbstractFormState.js:863
 msgid "Failed to save draft. Please try again."
 msgstr "Nie udało się zapisać wersji roboczej. Spróbuj ponownie."
 
-#: src/components/admin/abstracts/Settings.js:582
+#: src/components/admin/abstracts/Settings.js:580
 #: src/components/admin/users/Settings.js:478
 msgid "Failed to save settings. Please try again."
 msgstr "Nie udało się zapisać ustawień. Spróbuj ponownie."
@@ -2128,6 +2175,10 @@ msgstr "Nie udało się przesłać pliku %s"
 msgid "Failed to upload file"
 msgstr "Nie udało się przesłać pliku"
 
+#: src/utils/userSettings.js:177
+msgid "Fair"
+msgstr "Przeciętne"
+
 #: routes/features.php:203
 msgid "Feature granted successfully"
 msgstr "Funkcja została pomyślnie przyznana"
@@ -2140,7 +2191,7 @@ msgstr "Funkcja niedostępna"
 msgid "Feature revoked successfully"
 msgstr "Funkcja została pomyślnie odebrana"
 
-#: src/components/shared/abstracts/AbstractView.js:265
+#: src/components/shared/abstracts/AbstractView.js:275
 msgid "Field %s"
 msgstr "Pole %s"
 
@@ -2176,9 +2227,13 @@ msgstr "Pole zaktualizowane"
 msgid "field_name"
 msgstr "field_name"
 
+#: src/components/frontend/auth/Register.js:88
+msgid "Fields"
+msgstr "Pola"
+
 #: src/components/admin/abstracts/Attachments.js:200
 #: src/components/frontend/attachments/Attachments.js:246
-#: src/components/shared/abstracts/AbstractView.js:495
+#: src/components/shared/abstracts/AbstractView.js:505
 #: src/components/shared/customFields/CustomFieldFileValue.js:80
 msgid "File"
 msgstr "Plik"
@@ -2356,6 +2411,10 @@ msgstr "Przejdź do zgłoszeń"
 msgid "Go to WordPress Users"
 msgstr "Przejdź do użytkowników WordPress"
 
+#: src/utils/userSettings.js:180
+msgid "Good"
+msgstr "Dobre"
+
 #: src/components/shared/attachments/FileList.js:395
 msgid "Grid View"
 msgstr "Widok siatki"
@@ -2404,13 +2463,13 @@ msgstr "Ikona"
 msgid "ID"
 msgstr "ID"
 
-#: src/components/shared/abstracts/AbstractView.js:654
+#: src/components/shared/abstracts/AbstractView.js:664
 msgid "ID:"
 msgstr "ID:"
 
 #: src/components/admin/abstracts/Attachments.js:232
 #: src/components/shared/abstracts/AbstractSinglePage.js:155
-#: src/components/shared/abstracts/AbstractWizard.js:712
+#: src/components/shared/abstracts/AbstractWizard.js:707
 msgid "ID: %s"
 msgstr "ID: %s"
 
@@ -2433,7 +2492,8 @@ msgstr "Uwzględnij to pole w formularzach rejestracji użytkowników"
 
 #: blocks/login/index.js:120
 msgid "Includes login, forgot password, and password reset forms."
-msgstr "Zawiera formularze logowania, przypomnienia hasła i resetowania hasła."
+msgstr ""
+"Zawiera formularze logowania, przypomnienia hasła i resetowania hasła."
 
 #: src/components/shared/customFields/CustomFieldsAdmin.js:70
 msgid "Info Text / Paragraph"
@@ -2509,7 +2569,7 @@ msgstr "nie jest zawarte w Twoim obecnym planie."
 msgid "item(s) selected"
 msgstr "wybranych element(ów)"
 
-#: src/components/admin/abstracts/Settings.js:436
+#: src/components/admin/abstracts/Settings.js:434
 msgid "JPEG Images"
 msgstr "Obrazy JPEG"
 
@@ -2528,7 +2588,7 @@ msgid "Last Checked"
 msgstr "Ostatnio sprawdzono"
 
 #: src/components/admin/events/Events.js:962
-#: src/components/shared/abstracts/AbstractView.js:1336
+#: src/components/shared/abstracts/AbstractView.js:1346
 msgid "Last Modified"
 msgstr "Ostatnia modyfikacja"
 
@@ -2557,7 +2617,7 @@ msgstr "Licencja została aktywowana pomyślnie!"
 msgid "License Expired"
 msgstr "Licencja wygasła"
 
-#: src/components/admin/licenses/Licenses.js:392
+#: src/components/admin/licenses/Licenses.js:401
 msgid "License Information"
 msgstr "Informacje o licencji"
 
@@ -2597,7 +2657,7 @@ msgstr "Weryfikacja licencji nie powiodła się"
 msgid "Licenses"
 msgstr "Licencje"
 
-#: src/components/admin/licenses/Licenses.js:396
+#: src/components/admin/licenses/Licenses.js:405
 msgid "Licenses are validated automatically every 24 hours"
 msgstr "Licencje są automatycznie weryfikowane co 24 godziny"
 
@@ -2641,7 +2701,7 @@ msgstr "Widok listy"
 msgid "Load Preview"
 msgstr "Wczytaj podgląd"
 
-#: src/components/frontend/auth/Register.js:411
+#: src/components/frontend/auth/Register.js:412
 msgid "Loading additional fields..."
 msgstr "Wczytywanie dodatkowych pól..."
 
@@ -2649,14 +2709,14 @@ msgstr "Wczytywanie dodatkowych pól..."
 msgid "Loading Admin Panel..."
 msgstr "Wczytywanie panelu administracyjnego..."
 
-#: src/components/shared/abstracts/AbstractView.js:927
+#: src/components/shared/abstracts/AbstractView.js:937
 msgid "Loading attachments..."
 msgstr "Wczytywanie załączników..."
 
 #: src/components/admin/users/EditUser.js:94
 #: src/components/frontend/auth/Profile.js:109
-#: src/components/shared/abstracts/AbstractSinglePage.js:333
-#: src/components/shared/abstracts/AbstractWizard.js:411
+#: src/components/shared/abstracts/AbstractSinglePage.js:330
+#: src/components/shared/abstracts/AbstractWizard.js:406
 #: src/components/shared/users/UserWizard.js:122
 msgid "Loading custom fields..."
 msgstr "Wczytywanie pól niestandardowych..."
@@ -2681,7 +2741,7 @@ msgstr "Wczytywanie profilu..."
 msgid "Loading recent activity..."
 msgstr "Wczytywanie ostatniej aktywności..."
 
-#: src/components/shared/abstracts/AbstractView.js:586
+#: src/components/shared/abstracts/AbstractView.js:596
 msgid "Loading submission details..."
 msgstr "Wczytywanie szczegółów zgłoszenia..."
 
@@ -2697,7 +2757,7 @@ msgstr "Wczytywanie ustawień motywu..."
 msgid "Loading track chairs..."
 msgstr "Wczytywanie przewodniczących ścieżek..."
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:417
+#: src/components/shared/abstracts/AbstractSinglePage.js:414
 #: src/components/shared/abstracts/AbstractWizard.js:154
 msgid "Loading tracks..."
 msgstr "Wczytywanie ścieżek tematycznych..."
@@ -2712,8 +2772,8 @@ msgstr "Wczytywanie danych użytkownika..."
 #: src/components/admin/users/Users.js:898
 #: src/components/frontend/dashboard/Dashboard.js:33
 #: src/components/frontend/submissions/Submissions.js:502
-#: src/components/shared/abstracts/AbstractView.js:399
-#: src/components/shared/abstracts/AbstractView.js:1396
+#: src/components/shared/abstracts/AbstractView.js:409
+#: src/components/shared/abstracts/AbstractView.js:1406
 #: src/hooks/useAbstractColumns.js:287 blocks/dashboard/index.js:117
 #: blocks/login/index.js:113 blocks/register/index.js:113
 msgid "Loading..."
@@ -2829,20 +2889,21 @@ msgstr "Logika dopasowania"
 msgid "Max file size:"
 msgstr "Maksymalny rozmiar pliku:"
 
-#: src/components/admin/abstracts/Settings.js:156
+#: src/components/admin/abstracts/Settings.js:154
 msgid ""
-"Maximum characters or words allowed in the abstract text (per the count mode)"
+"Maximum characters or words allowed in the abstract text (per the count "
+"mode)"
 msgstr ""
-"Maksymalna liczba znaków lub słów dozwolona w treści streszczenia (zgodnie z "
-"trybem liczenia)"
+"Maksymalna liczba znaków lub słów dozwolona w treści streszczenia (zgodnie z"
+" trybem liczenia)"
 
-#: src/components/admin/abstracts/Settings.js:132
+#: src/components/admin/abstracts/Settings.js:130
 msgid "Maximum characters or words in the abstract title (max 255 characters)"
 msgstr ""
 "Maksymalna liczba znaków lub słów w tytule streszczenia (maksymalnie 255 "
 "znaków)"
 
-#: src/components/admin/abstracts/Settings.js:389
+#: src/components/admin/abstracts/Settings.js:387
 msgid "Maximum File Size (MB)"
 msgstr "Maksymalny rozmiar pliku (MB)"
 
@@ -2850,7 +2911,7 @@ msgstr "Maksymalny rozmiar pliku (MB)"
 msgid "Maximum file size:"
 msgstr "Maksymalny rozmiar pliku:"
 
-#: src/components/admin/abstracts/Settings.js:182
+#: src/components/admin/abstracts/Settings.js:180
 msgid "Maximum number of abstracts a single user can submit"
 msgstr "Maksymalna liczba streszczeń, jakie może zgłosić jeden użytkownik"
 
@@ -2858,7 +2919,7 @@ msgstr "Maksymalna liczba streszczeń, jakie może zgłosić jeden użytkownik"
 msgid "Maximum number of characters allowed for passwords"
 msgstr "Maksymalna liczba znaków dozwolona dla haseł"
 
-#: src/components/admin/abstracts/Settings.js:368
+#: src/components/admin/abstracts/Settings.js:366
 msgid "Maximum number of files allowed per submission"
 msgstr "Maksymalna liczba plików dozwolona dla jednego zgłoszenia"
 
@@ -2874,11 +2935,11 @@ msgstr "Maksymalna długość hasła"
 msgid "Maximum Rating"
 msgstr "Maksymalna ocena"
 
-#: src/components/admin/abstracts/Settings.js:392
+#: src/components/admin/abstracts/Settings.js:390
 msgid "Maximum size for each uploaded file in megabytes"
 msgstr "Maksymalny rozmiar każdego przesyłanego pliku w megabajtach"
 
-#: src/components/admin/abstracts/Settings.js:103
+#: src/components/admin/abstracts/Settings.js:101
 msgid "Measure the abstract text limit in characters or words"
 msgstr "Mierz limit tekstu streszczenia w znakach lub słowach"
 
@@ -2899,7 +2960,7 @@ msgid "Minimum Password Length"
 msgstr "Minimalna długość hasła"
 
 #: src/components/shared/abstracts/AbstractSinglePage.js:179
-#: src/components/shared/abstracts/AbstractWizard.js:737
+#: src/components/shared/abstracts/AbstractWizard.js:732
 msgid "Modifications are not permitted at this time."
 msgstr "Wprowadzanie zmian jest obecnie niedozwolone."
 
@@ -2916,7 +2977,7 @@ msgstr "Przesuń w dół"
 msgid "Move up"
 msgstr "Przesuń w górę"
 
-#: src/components/admin/abstracts/Settings.js:213
+#: src/components/admin/abstracts/Settings.js:211
 msgid "Multi-Step Wizard"
 msgstr "Kreator wieloetapowy"
 
@@ -2933,7 +2994,7 @@ msgstr "Mój profil"
 msgid "My Submissions"
 msgstr "Moje zgłoszenia"
 
-#: src/components/shared/abstracts/AbstractView.js:1247
+#: src/components/shared/abstracts/AbstractView.js:1257
 #: src/hooks/useAbstractColumns.js:99 src/hooks/useAbstractColumns.js:152
 #: src/hooks/useAbstractColumns.js:331 src/hooks/useAbstractColumns.js:357
 msgid "N/A"
@@ -2979,15 +3040,15 @@ msgid "New users will be assigned the author role for the selected event."
 msgstr "Nowi użytkownicy otrzymają rolę autora dla wybranego wydarzenia."
 
 #: src/components/shared/abstracts/AbstractWizard.js:238
-#: src/components/shared/abstracts/AbstractWizard.js:394
-#: src/components/shared/abstracts/AbstractWizard.js:471
-#: src/components/shared/abstracts/AbstractWizard.js:525
+#: src/components/shared/abstracts/AbstractWizard.js:389
+#: src/components/shared/abstracts/AbstractWizard.js:466
+#: src/components/shared/abstracts/AbstractWizard.js:520
 #: src/components/shared/attachments/DocumentsStep.js:426
 msgid "Next"
 msgstr "Dalej"
 
-#: src/components/frontend/auth/Register.js:381
-#: src/components/frontend/auth/Register.js:454
+#: src/components/frontend/auth/Register.js:382
+#: src/components/frontend/auth/Register.js:455
 msgid "Next Step"
 msgstr "Następny krok"
 
@@ -2996,8 +3057,8 @@ msgstr "Następny krok"
 #: src/components/admin/users/Users.js:239
 #: src/components/admin/users/ViewUser.js:55
 #: src/components/frontend/submissions/Submissions.js:668
-#: src/components/shared/abstracts/AbstractView.js:855
-#: src/components/shared/abstracts/AbstractView.js:1203
+#: src/components/shared/abstracts/AbstractView.js:865
+#: src/components/shared/abstracts/AbstractView.js:1213
 #: src/components/shared/customFields/CustomFieldsAdmin.js:266
 #: src/components/shared/customFields/CustomFieldsAdmin.js:272
 #: src/components/shared/customFields/CustomFieldsAdmin.js:278
@@ -3009,11 +3070,11 @@ msgstr "Nie"
 msgid "No Active Licenses"
 msgstr "Brak aktywnych licencji"
 
-#: src/components/shared/abstracts/AbstractWizard.js:416
+#: src/components/shared/abstracts/AbstractWizard.js:411
 msgid "No additional details are required for this event."
 msgstr "To wydarzenie nie wymaga podania dodatkowych szczegółów."
 
-#: src/components/frontend/auth/Register.js:440
+#: src/components/frontend/auth/Register.js:441
 msgid ""
 "No additional information required. Click \"Next\" to review your "
 "registration."
@@ -3021,7 +3082,7 @@ msgstr ""
 "Nie są wymagane dodatkowe informacje. Kliknij „Dalej”, aby przejrzeć swoją "
 "rejestrację."
 
-#: src/components/shared/abstracts/AbstractView.js:935
+#: src/components/shared/abstracts/AbstractView.js:945
 msgid "No attachments found for this submission."
 msgstr "Nie znaleziono załączników dla tego zgłoszenia."
 
@@ -3036,7 +3097,8 @@ msgstr "Nie dodano jeszcze żadnych autorów"
 #: src/components/admin/tracks/TrackChairAssignmentModal.js:304
 msgid "No available track chairs found matching your search"
 msgstr ""
-"Nie znaleziono dostępnych przewodniczących ścieżek pasujących do wyszukiwania"
+"Nie znaleziono dostępnych przewodniczących ścieżek pasujących do "
+"wyszukiwania"
 
 #: src/components/admin/users/EditUser.js:124
 #: src/components/shared/users/UserWizard.js:146
@@ -3066,7 +3128,7 @@ msgid "No deadline set"
 msgstr "Nie ustawiono terminu"
 
 #: src/components/shared/abstracts/AbstractSinglePage.js:135
-#: src/components/shared/abstracts/AbstractWizard.js:692
+#: src/components/shared/abstracts/AbstractWizard.js:687
 msgid "No Draft Saved"
 msgstr "Brak zapisanej wersji roboczej"
 
@@ -3074,7 +3136,7 @@ msgstr "Brak zapisanej wersji roboczej"
 msgid "No Event Selected"
 msgstr "Nie wybrano wydarzenia"
 
-#: src/components/shared/abstracts/AbstractView.js:800
+#: src/components/shared/abstracts/AbstractView.js:810
 #: src/components/shared/customFields/CustomFieldFileUpload.js:187
 msgid "No file uploaded"
 msgstr "Nie przesłano pliku"
@@ -3087,7 +3149,7 @@ msgstr "Nie znaleziono plików"
 msgid "No further changes allowed"
 msgstr "Dalsze zmiany są niedozwolone"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:380
+#: src/components/shared/abstracts/AbstractSinglePage.js:377
 #: src/components/shared/abstracts/AbstractWizard.js:125
 msgid "No global event selected"
 msgstr "Nie wybrano globalnego wydarzenia"
@@ -3105,6 +3167,10 @@ msgstr "Nie ustawiono logo"
 msgid "No recent activity"
 msgstr "Brak ostatniej aktywności"
 
+#: src/components/frontend/dashboard/widgets/Stats.js:140
+msgid "No role-specific statistics available"
+msgstr "Brak statystyk dla tej roli"
+
 #: src/hooks/useAbstractColumns.js:315
 msgid "No Status"
 msgstr "Brak statusu"
@@ -3113,7 +3179,7 @@ msgstr "Brak statusu"
 msgid "No Statuses Found"
 msgstr "Nie znaleziono statusów"
 
-#: src/hooks/useAbstractFormState.js:931
+#: src/hooks/useAbstractFormState.js:928
 msgid "No submitted status found. Please configure statuses for this event."
 msgstr ""
 "Nie znaleziono statusu „przesłane”. Skonfiguruj statusy dla tego wydarzenia."
@@ -3122,7 +3188,7 @@ msgstr ""
 msgid "No track chairs available for this event"
 msgstr "Brak dostępnych przewodniczących ścieżek dla tego wydarzenia"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:418
+#: src/components/shared/abstracts/AbstractSinglePage.js:415
 #: src/components/shared/abstracts/AbstractWizard.js:155
 msgid "No tracks available"
 msgstr "Brak dostępnych ścieżek tematycznych"
@@ -3131,7 +3197,7 @@ msgstr "Brak dostępnych ścieżek tematycznych"
 msgid "None"
 msgstr "Brak"
 
-#: src/components/shared/abstracts/AbstractView.js:1322
+#: src/components/shared/abstracts/AbstractView.js:1332
 msgid "Not available"
 msgstr "Niedostępne"
 
@@ -3140,8 +3206,8 @@ msgid "Not found"
 msgstr "Nie znaleziono"
 
 #: src/components/admin/users/ViewUser.js:49
-#: src/components/frontend/auth/Register.js:539
-#: src/components/shared/abstracts/AbstractView.js:862
+#: src/components/frontend/auth/Register.js:540
+#: src/components/shared/abstracts/AbstractView.js:872
 msgid "Not provided"
 msgstr "Nie podano"
 
@@ -3188,11 +3254,10 @@ msgstr ""
 "pole wyboru)"
 
 #: src/components/shared/customFields/CustomFieldsAdmin.js:595
-msgid ""
-"Option 1\\nOption 2\\nOption 3\\n\\nor\\n\\nOption 1, Option 2, Option 3"
+msgid "Option 1\\nOption 2\\nOption 3\\n\\nor\\n\\nOption 1, Option 2, Option 3"
 msgstr "Opcja 1\\nOpcja 2\\nOpcja 3\\n\\nlub\\n\\nOpcja 1, Opcja 2, Opcja 3"
 
-#: src/components/admin/abstracts/Settings.js:349
+#: src/components/admin/abstracts/Settings.js:347
 #: src/components/admin/events/CreateEvent.js:164
 #: src/components/admin/events/EditEvent.js:210
 #: src/components/admin/events/Events.js:801
@@ -3252,7 +3317,7 @@ msgid "Page:"
 msgstr "Strona:"
 
 #: src/components/frontend/auth/Login.js:203
-#: src/components/frontend/auth/Register.js:342
+#: src/components/frontend/auth/Register.js:343
 msgid "Password"
 msgstr "Hasło"
 
@@ -3280,7 +3345,7 @@ msgstr "Hasło zostało pomyślnie zresetowane! Zaloguj się."
 msgid "Password Strength:"
 msgstr "Siła hasła:"
 
-#: src/components/frontend/auth/Register.js:509
+#: src/components/frontend/auth/Register.js:510
 msgid "Password:"
 msgstr "Hasło:"
 
@@ -3310,8 +3375,12 @@ msgstr "Płatności"
 msgid "Payments & Registration Add-On"
 msgstr "Dodatek Płatności i rejestracja"
 
+#: src/components/admin/licenses/Licenses.js:383
+msgid "Payments Add-On"
+msgstr "Dodatek Płatności"
+
 #: src/components/admin/abstracts/Attachments.js:410
-#: src/components/admin/abstracts/Settings.js:417
+#: src/components/admin/abstracts/Settings.js:415
 msgid "PDF"
 msgstr "PDF"
 
@@ -3341,8 +3410,9 @@ msgstr "wykonał(a) działanie"
 msgid "Performed an Action"
 msgstr "Wykonano działanie"
 
-#: src/components/shared/abstracts/AbstractWizard.js:562
-msgid "Please complete the previous steps to see a preview of your submission."
+#: src/components/shared/abstracts/AbstractWizard.js:557
+msgid ""
+"Please complete the previous steps to see a preview of your submission."
 msgstr "Ukończ poprzednie kroki, aby zobaczyć podgląd swojego zgłoszenia."
 
 #: src/components/shared/ErrorBoundary.js:84
@@ -3369,15 +3439,15 @@ msgstr "Wprowadź termin"
 msgid "please enter a event description"
 msgstr "Wprowadź opis wydarzenia"
 
-#: src/components/frontend/auth/Register.js:346
+#: src/components/frontend/auth/Register.js:347
 msgid "Please enter a password"
 msgstr "Wprowadź hasło"
 
-#: src/hooks/useAbstractFormState.js:716
+#: src/hooks/useAbstractFormState.js:713
 msgid "Please enter a title before adding attachments."
 msgstr "Wprowadź tytuł przed dodaniem załączników."
 
-#: src/hooks/useAbstractFormState.js:802
+#: src/hooks/useAbstractFormState.js:799
 msgid "Please enter a title before saving draft"
 msgstr "Wprowadź tytuł przed zapisaniem wersji roboczej"
 
@@ -3390,7 +3460,7 @@ msgstr "Wprowadź nazwę ścieżki tematycznej"
 msgid "Please enter a valid email"
 msgstr "Wprowadź prawidłowy adres e-mail"
 
-#: src/components/frontend/auth/Register.js:326
+#: src/components/frontend/auth/Register.js:327
 msgid "Please enter a valid email address"
 msgstr "Proszę podać prawidłowy adres e-mail"
 
@@ -3441,7 +3511,7 @@ msgid "Please enter the start date"
 msgstr "Proszę podać datę rozpoczęcia"
 
 #: src/components/frontend/auth/Login.js:283
-#: src/components/frontend/auth/Register.js:322
+#: src/components/frontend/auth/Register.js:323
 msgid "Please enter your email"
 msgstr "Proszę podać swój adres e-mail"
 
@@ -3461,14 +3531,14 @@ msgstr "Proszę podać hasło"
 msgid "Please enter your username or email"
 msgstr "Proszę podać nazwę użytkownika lub adres e-mail"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:505
+#: src/components/shared/abstracts/AbstractSinglePage.js:502
 #: src/components/shared/abstracts/AbstractWizard.js:233
-#: src/components/shared/abstracts/AbstractWizard.js:389
-#: src/components/shared/abstracts/AbstractWizard.js:456
+#: src/components/shared/abstracts/AbstractWizard.js:384
+#: src/components/shared/abstracts/AbstractWizard.js:451
 msgid "Please fill in all required fields"
 msgstr "Proszę wypełnić wszystkie wymagane pola"
 
-#: src/hooks/useAbstractFormState.js:911
+#: src/hooks/useAbstractFormState.js:908
 msgid "Please fix the following errors before submitting."
 msgstr "Przed przesłaniem popraw następujące błędy."
 
@@ -3491,11 +3561,11 @@ msgstr ""
 msgid "Please provide %s"
 msgstr "Podaj %s"
 
-#: src/components/frontend/auth/Register.js:420
+#: src/components/frontend/auth/Register.js:421
 msgid "Please provide some additional details to complete your registration."
 msgstr "Podaj dodatkowe informacje, aby zakończyć rejestrację."
 
-#: src/components/frontend/auth/Register.js:476
+#: src/components/frontend/auth/Register.js:477
 msgid "Please review your information before submitting your registration."
 msgstr "Sprawdź swoje dane przed przesłaniem rejestracji."
 
@@ -3533,7 +3603,7 @@ msgstr "Proszę czekać"
 msgid "Plural Form"
 msgstr "Liczba mnoga"
 
-#: src/components/admin/abstracts/Settings.js:441
+#: src/components/admin/abstracts/Settings.js:439
 msgid "PNG Images"
 msgstr "Obrazy PNG"
 
@@ -3542,7 +3612,7 @@ msgstr "Obrazy PNG"
 msgid "Postal Code"
 msgstr "Kod pocztowy"
 
-#: src/components/admin/abstracts/Settings.js:426
+#: src/components/admin/abstracts/Settings.js:424
 msgid "PowerPoint (PPT/PPTX)"
 msgstr "PowerPoint (PPT/PPTX)"
 
@@ -3554,6 +3624,7 @@ msgstr "Pliki prezentacji"
 msgid "Presentation slides (if applicable)"
 msgstr "Slajdy prezentacji (jeśli dotyczy)"
 
+#: src/components/shared/abstracts/AbstractView.js:1282
 #: src/components/shared/abstracts/AuthorManagement.js:311
 msgid "Presenter"
 msgstr "Prelegent"
@@ -3585,8 +3656,8 @@ msgstr "Podgląd niedostępny dla tego typu pliku"
 msgid "Preview:"
 msgstr "Podgląd:"
 
-#: src/components/frontend/auth/Register.js:451
-#: src/components/frontend/auth/Register.js:556
+#: src/components/frontend/auth/Register.js:452
+#: src/components/frontend/auth/Register.js:557
 msgid "Previous"
 msgstr "Poprzedni"
 
@@ -3594,13 +3665,19 @@ msgstr "Poprzedni"
 msgid "Primary Color"
 msgstr "Kolor podstawowy"
 
+#: src/components/frontend/auth/Login.js:58
+#: src/components/frontend/auth/Register.js:87
+msgid "Profile"
+msgstr "Profil"
+
 #: src/components/frontend/auth/Profile.js:83
 msgid "Profile updated!"
 msgstr "Profil zaktualizowany!"
 
 #: src/components/admin/users/Settings.js:40
 msgid "Protect login and registration forms with Google reCAPTCHA v3"
-msgstr "Chroń formularze logowania i rejestracji za pomocą Google reCAPTCHA v3"
+msgstr ""
+"Chroń formularze logowania i rejestracji za pomocą Google reCAPTCHA v3"
 
 #: src/components/admin/licenses/Licenses.js:315
 msgid "Purchase a license for this add-on at"
@@ -3673,12 +3750,12 @@ msgstr "Zarejestrowany na wydarzenie"
 msgid "Registration"
 msgstr "Rejestracja"
 
-#: src/components/frontend/auth/Register.js:592
+#: src/components/frontend/auth/Register.js:593
 msgid "Registration Disabled"
 msgstr "Rejestracja wyłączona"
 
-#: src/components/frontend/auth/Register.js:265
-#: src/components/frontend/auth/Register.js:268
+#: src/components/frontend/auth/Register.js:266
+#: src/components/frontend/auth/Register.js:269
 msgid "Registration failed. Please try again."
 msgstr "Rejestracja nie powiodła się. Spróbuj ponownie."
 
@@ -3689,7 +3766,7 @@ msgstr "Rejestracja nie powiodła się. Spróbuj ponownie."
 msgid "Registration Settings"
 msgstr "Ustawienia rejestracji"
 
-#: src/components/frontend/auth/Register.js:253
+#: src/components/frontend/auth/Register.js:254
 msgid "Registration successful! Please login with your new account."
 msgstr ""
 "Rejestracja zakończona pomyślnie! Zaloguj się przy użyciu nowego konta."
@@ -3755,7 +3832,7 @@ msgstr "Wymagaj znaków specjalnych"
 msgid "Require Uppercase Letters"
 msgstr "Wymagaj wielkich liter"
 
-#: src/components/admin/abstracts/Settings.js:352
+#: src/components/admin/abstracts/Settings.js:350
 #: src/components/admin/events/CreateEvent.js:163
 #: src/components/admin/events/EditEvent.js:209
 #: src/components/admin/events/Events.js:797
@@ -3802,7 +3879,7 @@ msgstr "Przywróć ustawienia domyślne"
 msgid "Reset to Factory Defaults?"
 msgstr "Przywrócić ustawienia fabryczne?"
 
-#: src/components/admin/abstracts/Settings.js:639
+#: src/components/admin/abstracts/Settings.js:637
 #: src/components/admin/users/Settings.js:534
 msgid "Reset to Saved"
 msgstr "Przywróć zapisane"
@@ -3841,7 +3918,7 @@ msgstr "Przejrzyj role systemowe"
 msgid "Review View"
 msgstr "Widok recenzji"
 
-#: src/components/frontend/auth/Register.js:473
+#: src/components/frontend/auth/Register.js:474
 msgid "Review Your Registration"
 msgstr "Sprawdź swoją rejestrację"
 
@@ -3868,11 +3945,11 @@ msgstr "Recenzje"
 msgid "Reviews Add-on"
 msgstr "Dodatek Reviews"
 
-#: inc/addons.php:205
+#: src/components/admin/licenses/Licenses.js:381 inc/addons.php:205
 msgid "Reviews Add-On"
 msgstr "Dodatek Reviews"
 
-#: src/utils/addons.js:152
+#: src/utils/addons.js:153
 msgid "Reviews add-on required"
 msgstr "Wymagany dodatek Reviews"
 
@@ -3886,9 +3963,13 @@ msgstr "Wymagany dodatek Reviews"
 msgid "Reviews Completed"
 msgstr "Ukończone recenzje"
 
-#: src/utils/addons.js:151
+#: src/utils/addons.js:152
 msgid "Reviews Content"
 msgstr "Treść recenzji"
+
+#: src/components/admin/users/ViewUser.js:152
+msgid "Role"
+msgstr "Rola"
 
 #: src/components/admin/users/Users.js:256
 #: src/components/admin/users/Users.js:1084
@@ -3931,12 +4012,12 @@ msgstr "Przykładowy tekst drugorzędny"
 msgid "Save"
 msgstr "Zapisz"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:477
+#: src/components/shared/abstracts/AbstractSinglePage.js:474
 #: src/components/shared/abstracts/AbstractWizard.js:186
-#: src/components/shared/abstracts/AbstractWizard.js:374
-#: src/components/shared/abstracts/AbstractWizard.js:445
-#: src/components/shared/abstracts/AbstractWizard.js:508
-#: src/components/shared/abstracts/AbstractWizard.js:589
+#: src/components/shared/abstracts/AbstractWizard.js:369
+#: src/components/shared/abstracts/AbstractWizard.js:440
+#: src/components/shared/abstracts/AbstractWizard.js:503
+#: src/components/shared/abstracts/AbstractWizard.js:584
 msgid "Save & Exit"
 msgstr "Zapisz i wyjdź"
 
@@ -3944,7 +4025,7 @@ msgstr "Zapisz i wyjdź"
 msgid "Save Changes"
 msgstr "Zapisz zmiany"
 
-#: src/components/admin/abstracts/Settings.js:648
+#: src/components/admin/abstracts/Settings.js:646
 #: src/components/admin/users/Settings.js:543
 msgid "Save Settings"
 msgstr "Zapisz ustawienia"
@@ -3975,6 +4056,10 @@ msgstr "zaplanowane"
 #: classes/admin-menu.php:96
 msgid "Schedules"
 msgstr "Harmonogramy"
+
+#: src/components/admin/licenses/Licenses.js:384
+msgid "Schedules Add-On"
+msgstr "Dodatek Harmonogramy"
 
 #: inc/addons.php:207
 msgid "Schedules Builder Add-On"
@@ -4079,7 +4164,7 @@ msgstr "Wybierz role dla tego użytkownika:"
 msgid "Select the roles to assign:"
 msgstr "Wybierz role do przydzielenia:"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:407
+#: src/components/shared/abstracts/AbstractSinglePage.js:404
 #: src/components/shared/abstracts/AbstractWizard.js:144
 msgid "Select track"
 msgstr "Wybierz ścieżkę tematyczną"
@@ -4099,7 +4184,7 @@ msgstr ""
 "Wybierz wydarzenie, które ma być wyświetlane na tym panelu. Domyślnie ID "
 "wydarzenia 1."
 
-#: src/components/admin/abstracts/Settings.js:412
+#: src/components/admin/abstracts/Settings.js:410
 msgid "Select which file types users can upload"
 msgstr "Wybierz, jakie typy plików mogą przesyłać użytkownicy"
 
@@ -4132,11 +4217,11 @@ msgstr "Sesja"
 msgid "Sessions"
 msgstr "Sesje"
 
-#: classes/frontend-dashboard.php:401
+#: classes/frontend-dashboard.php:411
 msgid "Set Up Dashboard Page"
 msgstr "Skonfiguruj stronę panelu"
 
-#: src/components/admin/abstracts/Settings.js:337
+#: src/components/admin/abstracts/Settings.js:335
 msgid "Set whether file uploads are optional or required"
 msgstr "Ustaw, czy przesyłanie plików jest opcjonalne, czy wymagane"
 
@@ -4165,12 +4250,12 @@ msgstr "Zresetowano ustawienia, ale nie udało się ich zapisać"
 msgid "Settings reset to factory defaults and saved"
 msgstr "Ustawienia zostały przywrócone do wartości fabrycznych i zapisane"
 
-#: src/components/admin/abstracts/Settings.js:592
+#: src/components/admin/abstracts/Settings.js:590
 #: src/components/admin/users/Settings.js:488
 msgid "Settings reset to saved values."
 msgstr "Ustawienia przywrócone do zapisanych wartości."
 
-#: src/components/admin/abstracts/Settings.js:579
+#: src/components/admin/abstracts/Settings.js:577
 #: src/components/admin/users/Settings.js:475
 msgid "Settings saved successfully!"
 msgstr "Ustawienia zostały pomyślnie zapisane!"
@@ -4189,7 +4274,7 @@ msgstr "Kod skrótu"
 msgid "Shortcode copied to clipboard!"
 msgstr "Kod skrótu skopiowany do schowka!"
 
-#: src/components/admin/abstracts/Settings.js:237
+#: src/components/admin/abstracts/Settings.js:235
 msgid "Show Author Information"
 msgstr "Pokaż informacje o autorze"
 
@@ -4232,7 +4317,7 @@ msgstr "Panel SimplyConf"
 msgid "SimplyConf Dashboard is not available."
 msgstr "Panel SimplyConf jest niedostępny."
 
-#: classes/frontend-dashboard.php:394
+#: classes/frontend-dashboard.php:404
 msgid "SimplyConf Dashboard Update"
 msgstr "Aktualizacja panelu SimplyConf"
 
@@ -4256,7 +4341,7 @@ msgstr "Rejestracja SimplyConf jest niedostępna."
 msgid "SimplyConf version %s or higher."
 msgstr "SimplyConf w wersji %s lub nowszej."
 
-#: src/components/admin/abstracts/Settings.js:216
+#: src/components/admin/abstracts/Settings.js:214
 msgid "Single Page"
 msgstr "Pojedyncza strona"
 
@@ -4353,6 +4438,7 @@ msgstr "Statystyki"
 #: src/components/admin/abstracts/Abstracts.js:991
 #: src/components/admin/events/Events.js:279
 #: src/components/admin/licenses/Licenses.js:197
+#: src/components/admin/users/ViewUser.js:139
 #: src/components/frontend/submissions/Submissions.js:688
 #: src/components/frontend/submissions/Submissions.js:987
 #: src/hooks/useAbstractColumns.js:260
@@ -4383,7 +4469,7 @@ msgstr ""
 msgid "Status updated successfully"
 msgstr "Status został pomyślnie zaktualizowany"
 
-#: src/components/shared/abstracts/AbstractView.js:663
+#: src/components/shared/abstracts/AbstractView.js:673
 msgid "Status:"
 msgstr "Status:"
 
@@ -4401,6 +4487,7 @@ msgid "Street Address"
 msgstr "Adres (ulica i numer)"
 
 #: src/components/admin/appearance/Appearance.js:718
+#: src/utils/userSettings.js:183
 msgid "Strong"
 msgstr "Silne"
 
@@ -4408,7 +4495,8 @@ msgstr "Silne"
 msgid "Sub-text (optional)"
 msgstr "Podtekst (opcjonalnie)"
 
-#: src/components/admin/events/TerminologySettings.js:107 inc/functions.php:130
+#: src/components/admin/events/TerminologySettings.js:107
+#: inc/functions.php:130
 msgid "Submission"
 msgstr "Zgłoszenie"
 
@@ -4422,7 +4510,7 @@ msgstr "Autorzy zgłoszenia"
 msgid "Submission Deadline"
 msgstr "Termin zgłoszeń"
 
-#: src/hooks/useAbstractFormState.js:1018
+#: src/hooks/useAbstractFormState.js:1015
 msgid "Submission failed"
 msgstr "Zgłoszenie nie powiodło się"
 
@@ -4430,15 +4518,15 @@ msgstr "Zgłoszenie nie powiodło się"
 msgid "Submission form references"
 msgstr "Odniesienia formularza zgłoszeniowego"
 
-#: src/components/admin/abstracts/Settings.js:178
+#: src/components/admin/abstracts/Settings.js:176
 msgid "Submission Limit per User"
 msgstr "Limit zgłoszeń na użytkownika"
 
-#: src/components/admin/abstracts/Settings.js:202
+#: src/components/admin/abstracts/Settings.js:200
 msgid "Submission Mode"
 msgstr "Tryb zgłoszeń"
 
-#: src/components/shared/abstracts/AbstractView.js:595
+#: src/components/shared/abstracts/AbstractView.js:605
 msgid "Submission Not Found"
 msgstr "Nie znaleziono zgłoszenia"
 
@@ -4450,7 +4538,8 @@ msgstr "Recenzja zgłoszenia"
 msgid "Submission review functionality requires the Reviews add-on."
 msgstr "Funkcja recenzji zgłoszeń wymaga dodatku Reviews."
 
-#: src/components/admin/events/TerminologySettings.js:108 inc/functions.php:130
+#: src/components/admin/events/TerminologySettings.js:108
+#: inc/functions.php:130
 msgid "Submissions"
 msgstr "Zgłoszenia"
 
@@ -4458,13 +4547,13 @@ msgstr "Zgłoszenia"
 msgid "Submissions are closed for this event."
 msgstr "Zgłoszenia na to wydarzenie zostały zamknięte."
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:516
-#: src/components/shared/abstracts/AbstractWizard.js:623
+#: src/components/shared/abstracts/AbstractSinglePage.js:513
+#: src/components/shared/abstracts/AbstractWizard.js:618
 msgid "Submit Abstract"
 msgstr "Prześlij streszczenie"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:515
-#: src/components/shared/abstracts/AbstractWizard.js:622
+#: src/components/shared/abstracts/AbstractSinglePage.js:512
+#: src/components/shared/abstracts/AbstractWizard.js:617
 msgid "Submit Draft"
 msgstr "Prześlij wersję roboczą"
 
@@ -4489,7 +4578,7 @@ msgid "Submitted an Abstract"
 msgstr "Przesłał streszczenie"
 
 #: src/components/admin/abstracts/Abstracts.js:984
-#: src/components/shared/abstracts/AbstractView.js:1389
+#: src/components/shared/abstracts/AbstractView.js:1399
 #: src/hooks/useAbstractColumns.js:234
 msgid "Submitted By"
 msgstr "Przesłane przez"
@@ -4558,7 +4647,7 @@ msgstr "Pole tekstowe"
 msgid "The Exports add-on is required to export abstracts to PDF."
 msgstr "Aby eksportować streszczenia do PDF, wymagany jest dodatek Exports."
 
-#: src/components/shared/abstracts/AbstractView.js:596
+#: src/components/shared/abstracts/AbstractView.js:606
 msgid "The requested submission could not be found."
 msgstr "Nie można odnaleźć żądanego zgłoszenia."
 
@@ -4583,8 +4672,8 @@ msgstr ""
 "licencja jest aktywna."
 
 #: src/components/frontend/submissions/Submissions.js:842
-#: src/components/shared/abstracts/AbstractSinglePage.js:483
-#: src/components/shared/abstracts/AbstractWizard.js:595
+#: src/components/shared/abstracts/AbstractSinglePage.js:480
+#: src/components/shared/abstracts/AbstractWizard.js:590
 msgid "The submission deadline for this event has passed."
 msgstr "Termin zgłoszeń dla tego wydarzenia upłynął."
 
@@ -4597,8 +4686,8 @@ msgid ""
 "The track previously assigned to this %s no longer exists. Please select a "
 "valid track."
 msgstr ""
-"Ścieżka tematyczna wcześniej przypisana do tego %s już nie istnieje. Wybierz "
-"prawidłową ścieżkę tematyczną."
+"Ścieżka tematyczna wcześniej przypisana do tego %s już nie istnieje. Wybierz"
+" prawidłową ścieżkę tematyczną."
 
 #: src/components/admin/appearance/Appearance.js:288
 msgid "Theme Customization"
@@ -4618,7 +4707,8 @@ msgstr "Te kolumny pomagają zidentyfikować streszczenia"
 
 #: src/components/admin/users/Users.js:1032
 msgid "These columns help you identify users across events"
-msgstr "Te kolumny pomagają zidentyfikować użytkowników w różnych wydarzeniach"
+msgstr ""
+"Te kolumny pomagają zidentyfikować użytkowników w różnych wydarzeniach"
 
 #: src/components/admin/users/Users.js:1111
 msgid ""
@@ -4627,8 +4717,8 @@ msgid ""
 "settings for your personal view."
 msgstr ""
 "Te pola zmieniają się w zależności od konfiguracji bieżącego wydarzenia. "
-"Domyślną widoczność ustawiają administratorzy wydarzenia, ale możesz zmienić "
-"te ustawienia w swoim widoku osobistym."
+"Domyślną widoczność ustawiają administratorzy wydarzenia, ale możesz zmienić"
+" te ustawienia w swoim widoku osobistym."
 
 #: src/components/admin/users/Users.js:464
 #: src/components/frontend/submissions/Submissions.js:261
@@ -4664,7 +4754,7 @@ msgid "This feature"
 msgstr "Ta funkcja"
 
 #: src/components/admin/abstracts/Abstracts.js:274
-#: src/components/admin/abstracts/Abstracts.js:309
+#: src/components/admin/abstracts/Abstracts.js:309 src/utils/addons.js:171
 msgid "This feature requires the"
 msgstr "Ta funkcja wymaga"
 
@@ -4695,7 +4785,7 @@ msgstr ""
 "fabrycznych. Wszelkie niestandardowe konfiguracje zostaną utracone. Tej "
 "czynności nie można cofnąć."
 
-#: src/components/shared/abstracts/AbstractView.js:1287
+#: src/components/shared/abstracts/AbstractView.js:1297
 msgid "Timeline"
 msgstr "Oś czasu"
 
@@ -4796,7 +4886,7 @@ msgstr "Zarządzanie ścieżkami tematycznymi"
 msgid "Track Name"
 msgstr "Nazwa ścieżki tematycznej"
 
-#: src/hooks/useAbstractFormState.js:644
+#: src/hooks/useAbstractFormState.js:641
 msgid "Track selection is required"
 msgstr "Wybór ścieżki tematycznej jest wymagany"
 
@@ -4840,7 +4930,7 @@ msgstr "Typ:"
 msgid "Typography Preview"
 msgstr "Podgląd typografii"
 
-#: src/components/shared/abstracts/AbstractWizard.js:561
+#: src/components/shared/abstracts/AbstractWizard.js:556
 msgid "Unable to load preview"
 msgstr "Nie można załadować podglądu"
 
@@ -4857,7 +4947,7 @@ msgid "Unassign"
 msgstr "Cofnij przydział"
 
 #: src/components/frontend/submissions/Submissions.js:511
-#: src/components/shared/abstracts/AbstractView.js:408
+#: src/components/shared/abstracts/AbstractView.js:418
 #: src/hooks/useAbstractColumns.js:244 src/hooks/useAbstractColumns.js:314
 msgid "Unknown"
 msgstr "Nieznany"
@@ -4866,7 +4956,7 @@ msgstr "Nieznany"
 msgid "Unknown (ID: {status})"
 msgstr "Nieznany (ID: {status})"
 
-#: src/components/shared/abstracts/AbstractView.js:421
+#: src/components/shared/abstracts/AbstractView.js:431
 msgid "Unknown (ID: %s)"
 msgstr "Nieznany (ID: %s)"
 
@@ -4874,19 +4964,19 @@ msgstr "Nieznany (ID: %s)"
 msgid "Unknown add-on."
 msgstr "Nieznany dodatek."
 
-#: src/components/shared/abstracts/AbstractView.js:295
-#: src/components/shared/abstracts/AbstractView.js:298
+#: src/components/shared/abstracts/AbstractView.js:305
+#: src/components/shared/abstracts/AbstractView.js:308
 msgid "Unknown Event"
 msgstr "Nieznane wydarzenie"
 
-#: src/components/shared/abstracts/AbstractView.js:281
-#: src/components/shared/abstracts/AbstractView.js:285
+#: src/components/shared/abstracts/AbstractView.js:291
+#: src/components/shared/abstracts/AbstractView.js:295
 msgid "Unknown Track"
 msgstr "Nieznana ścieżka tematyczna"
 
 #: src/components/admin/abstracts/Attachments.js:262
 #: src/components/admin/tracks/TrackChairAssignmentModal.js:273
-#: src/components/shared/abstracts/AbstractView.js:1395
+#: src/components/shared/abstracts/AbstractView.js:1405
 #: routes/attachments.php:190 routes/attachments.php:229
 msgid "Unknown User"
 msgstr "Nieznany użytkownik"
@@ -4895,12 +4985,12 @@ msgstr "Nieznany użytkownik"
 msgid "Untitled"
 msgstr "Bez tytułu"
 
-#: src/components/shared/abstracts/AbstractView.js:648
+#: src/components/shared/abstracts/AbstractView.js:658
 msgid "Untitled %s"
 msgstr "%s bez tytułu"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:513
-#: src/components/shared/abstracts/AbstractWizard.js:620
+#: src/components/shared/abstracts/AbstractSinglePage.js:510
+#: src/components/shared/abstracts/AbstractWizard.js:615
 msgid "Update Abstract"
 msgstr "Zaktualizuj streszczenie"
 
@@ -4908,7 +4998,7 @@ msgstr "Zaktualizuj streszczenie"
 msgid "Update all add-ons"
 msgstr "Zaktualizuj wszystkie dodatki"
 
-#: src/hooks/useAbstractFormState.js:1017
+#: src/hooks/useAbstractFormState.js:1014
 msgid "Update failed"
 msgstr "Aktualizacja nie powiodła się"
 
@@ -4966,8 +5056,8 @@ msgid ""
 "Upgrade your plan to unlock advanced features like Reviews, Emails, "
 "Schedules, Payments, and more."
 msgstr ""
-"Ulepsz swój plan, aby odblokować zaawansowane funkcje, takie jak recenzje, e-"
-"maile, harmonogramy, płatności i inne."
+"Ulepsz swój plan, aby odblokować zaawansowane funkcje, takie jak recenzje, "
+"e-maile, harmonogramy, płatności i inne."
 
 #: src/components/shared/customFields/CustomFieldsAdmin.js:637
 msgid "Upload a PDF or Word document (max 50MB)"
@@ -4989,7 +5079,7 @@ msgstr "Przesyłanie nie powiodło się"
 msgid "Upload files when creating or editing your %s."
 msgstr "Prześlij pliki podczas tworzenia lub edytowania %s."
 
-#: src/components/admin/abstracts/Settings.js:365
+#: src/components/admin/abstracts/Settings.js:363
 msgid "Upload Limit"
 msgstr "Limit przesyłania"
 
@@ -5017,7 +5107,7 @@ msgstr ""
 
 #: src/components/admin/abstracts/Attachments.js:245
 #: src/components/frontend/attachments/Attachments.js:283
-#: src/components/shared/abstracts/AbstractView.js:513
+#: src/components/shared/abstracts/AbstractView.js:523
 msgid "Uploaded"
 msgstr "Przesłano"
 
@@ -5076,7 +5166,8 @@ msgstr "Używane dla nowych zgłoszeń"
 msgid "Used internally - should be unique and contain no spaces"
 msgstr "Używane wewnętrznie – powinno być unikalne i nie zawierać spacji"
 
-#: src/components/admin/events/TerminologySettings.js:113 inc/functions.php:133
+#: src/components/admin/events/TerminologySettings.js:113
+#: inc/functions.php:133
 msgid "User"
 msgstr "Użytkownik"
 
@@ -5097,14 +5188,18 @@ msgstr "Niestandardowe pola użytkownika"
 msgid "User Dashboard"
 msgstr "Panel użytkownika"
 
+#: src/components/admin/users/ViewUser.js:113
+msgid "User ID"
+msgstr "ID użytkownika"
+
 #: src/components/admin/users/ViewUser.js:105
 msgid "User Information"
 msgstr "Informacje o użytkowniku"
 
-#: src/components/frontend/auth/Register.js:594
+#: src/components/frontend/auth/Register.js:595
 msgid ""
-"User registration is currently disabled. Please contact the administrator if "
-"you need an account."
+"User registration is currently disabled. Please contact the administrator if"
+" you need an account."
 msgstr ""
 "Rejestracja użytkowników jest obecnie wyłączona. Skontaktuj się z "
 "administratorem, jeśli potrzebujesz konta."
@@ -5131,14 +5226,18 @@ msgstr "Nazwa użytkownika"
 msgid "Username or Email"
 msgstr "Nazwa użytkownika lub e-mail"
 
-#: src/components/admin/events/TerminologySettings.js:114 inc/functions.php:133
-#: classes/admin-menu.php:59 classes/admin-menu.php:60
+#: src/components/admin/events/TerminologySettings.js:114
+#: inc/functions.php:133 classes/admin-menu.php:59 classes/admin-menu.php:60
 msgid "Users"
 msgstr "Użytkownicy"
 
 #: src/components/admin/users/Users.js:476
 msgid "users deleted successfully"
 msgstr "użytkownicy zostali pomyślnie usunięci"
+
+#: src/components/frontend/auth/Login.js:56
+msgid "Validate"
+msgstr "Zweryfikuj"
 
 #: src/components/admin/licenses/Licenses.js:236
 msgid "Validate Now"
@@ -5159,6 +5258,10 @@ msgstr "Wartość jest wymagana"
 #: src/components/shared/attachments/FilePreview.js:222
 msgid "Version:"
 msgstr "Wersja:"
+
+#: src/utils/userSettings.js:142
+msgid "Very Weak"
+msgstr "Bardzo słabe"
 
 #: src/components/admin/abstracts/Attachments.js:409
 #: src/components/shared/attachments/FileList.js:340
@@ -5202,16 +5305,20 @@ msgid ""
 "We recommend exporting your current settings before resetting, so you can "
 "restore them later if needed."
 msgstr ""
-"Zalecamy wyeksportowanie bieżących ustawień przed zresetowaniem, aby w razie "
-"potrzeby móc je później przywrócić."
+"Zalecamy wyeksportowanie bieżących ustawień przed zresetowaniem, aby w razie"
+" potrzeby móc je później przywrócić."
 
 #: src/components/shared/ErrorBoundary.js:117
 msgid ""
-"We're sorry for the inconvenience. The page will reload automatically or you "
-"can try again."
+"We're sorry for the inconvenience. The page will reload automatically or you"
+" can try again."
 msgstr ""
 "Przepraszamy za niedogodności. Strona zostanie automatycznie odświeżona lub "
 "możesz spróbować ponownie."
+
+#: src/utils/userSettings.js:174
+msgid "Weak"
+msgstr "Słabe"
 
 #: src/components/frontend/auth/Login.js:143
 msgid "Welcome Back"
@@ -5234,11 +5341,11 @@ msgstr ""
 msgid "Why this approach?"
 msgstr "Dlaczego takie podejście?"
 
-#: src/components/admin/abstracts/Settings.js:421
+#: src/components/admin/abstracts/Settings.js:419
 msgid "Word (DOC/DOCX)"
 msgstr "Word (DOC/DOCX)"
 
-#: src/components/shared/abstracts/AbstractView.js:1375
+#: src/components/shared/abstracts/AbstractView.js:1385
 msgid "Word Count"
 msgstr "Liczba słów"
 
@@ -5257,12 +5364,12 @@ msgstr ""
 "SimplyConf rozszerza to o niestandardowe pola specyficzne dla konferencji "
 "oraz zarządzanie rolami."
 
-#: src/components/shared/abstracts/CountLabel.js:34
 #: src/components/shared/abstracts/CountLabel.js:39
+#: src/components/shared/abstracts/CountLabel.js:44
 msgid "words"
 msgstr "słów"
 
-#: src/components/admin/abstracts/Settings.js:117
+#: src/components/admin/abstracts/Settings.js:115
 msgid "Words"
 msgstr "Słowa"
 
@@ -5276,8 +5383,8 @@ msgstr "Konto WP"
 #: src/components/admin/users/Users.js:238
 #: src/components/admin/users/ViewUser.js:55
 #: src/components/frontend/submissions/Submissions.js:667
-#: src/components/shared/abstracts/AbstractView.js:854
-#: src/components/shared/abstracts/AbstractView.js:1202
+#: src/components/shared/abstracts/AbstractView.js:864
+#: src/components/shared/abstracts/AbstractView.js:1212
 #: src/components/shared/customFields/CustomFieldsAdmin.js:266
 #: src/components/shared/customFields/CustomFieldsAdmin.js:272
 #: src/components/shared/customFields/CustomFieldsAdmin.js:278
@@ -5297,7 +5404,7 @@ msgstr "Tak, usuń"
 msgid "You are running version %s."
 msgstr "Używasz wersji %s."
 
-#: src/components/admin/licenses/Licenses.js:402
+#: src/components/admin/licenses/Licenses.js:411
 msgid "You can deactivate and transfer licenses between sites"
 msgstr "Możesz dezaktywować i przenosić licencje między witrynami"
 
@@ -5345,6 +5452,6 @@ msgstr "Twoja licencja wygasła. Proszę"
 msgid "Your Organization Name"
 msgstr "Nazwa Twojej organizacji"
 
-#: src/components/frontend/auth/Register.js:335
+#: src/components/frontend/auth/Register.js:336
 msgid "your.email@example.com"
 msgstr "twoj.email@przyklad.com"

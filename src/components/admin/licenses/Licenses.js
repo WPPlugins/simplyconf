@@ -375,8 +375,17 @@ const Licenses = () => {
 				{['reviews', 'emails', 'payments', 'schedules', 'exports']
 					.filter((slug) => licenses[slug]) // Only show addons that exist
 					.map((addonSlug) => {
-						// Convert slug to title (e.g., 'reviews' -> 'Reviews Add-On')
+						// Localized add-on card titles (product names, but shown in the
+						// admin UI so they follow the site language like everything else).
+						const addonTitles = {
+							reviews: __('Reviews Add-On', 'simplyconf'),
+							emails: __('Emails Add-On', 'simplyconf'),
+							payments: __('Payments Add-On', 'simplyconf'),
+							schedules: __('Schedules Add-On', 'simplyconf'),
+							exports: __('Exports Add-On', 'simplyconf'),
+						};
 						const addonTitle =
+							addonTitles[addonSlug] ||
 							licenses[addonSlug]?.addon ||
 							`${addonSlug.charAt(0).toUpperCase() + addonSlug.slice(1)} Add-On`;
 

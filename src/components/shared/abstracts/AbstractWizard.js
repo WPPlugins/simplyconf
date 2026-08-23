@@ -525,7 +525,7 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 			),
 		},
 		{
-			title: 'Attachments',
+			title: __('Attachments', 'simplyconf'),
 			content: (
 				<DocumentsStep
 					abstractId={Number.parseInt(abstractId, 10)}

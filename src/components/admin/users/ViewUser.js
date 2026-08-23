@@ -110,7 +110,7 @@ const ViewUser = ({ onClose }) => {
 				<Row gutter={[16, 16]}>
 					<Col span={12}>
 						<Typography.Text type='secondary' style={{ display: 'block' }}>
-							<IdcardOutlined /> User ID
+							<IdcardOutlined /> {__('User ID', 'simplyconf')}
 						</Typography.Text>
 						<Typography.Text strong style={{ fontSize: 16 }}>
 							{user.user_id}
@@ -118,7 +118,7 @@ const ViewUser = ({ onClose }) => {
 					</Col>
 					<Col span={12}>
 						<Typography.Text type='secondary' style={{ display: 'block' }}>
-							<MailOutlined /> Email
+							<MailOutlined /> {__('Email', 'simplyconf')}
 						</Typography.Text>
 						<Typography.Text strong copyable style={{ fontSize: 16 }}>
 							{user.email}
@@ -128,7 +128,7 @@ const ViewUser = ({ onClose }) => {
 				<Row gutter={[16, 16]} style={{ marginTop: 16 }}>
 					<Col span={12}>
 						<Typography.Text type='secondary' style={{ display: 'block' }}>
-							<UserOutlined /> Display Name
+							<UserOutlined /> {__('Display Name', 'simplyconf')}
 						</Typography.Text>
 						<Typography.Text strong style={{ fontSize: 16 }}>
 							{user.display_name}
@@ -136,7 +136,7 @@ const ViewUser = ({ onClose }) => {
 					</Col>
 					<Col span={12}>
 						<Typography.Text type='secondary' style={{ display: 'block' }}>
-							<SafetyOutlined /> Status
+							<SafetyOutlined /> {__('Status', 'simplyconf')}
 						</Typography.Text>
 						<Tag
 							color={user.status === 'active' ? 'green' : 'default'}
@@ -149,7 +149,7 @@ const ViewUser = ({ onClose }) => {
 				<Row gutter={[16, 16]} style={{ marginTop: 16 }}>
 					<Col span={12}>
 						<Typography.Text type='secondary' style={{ display: 'block' }}>
-							<SafetyOutlined /> Role
+							<SafetyOutlined /> {__('Role', 'simplyconf')}
 						</Typography.Text>
 						<Tag color='blue' style={{ fontSize: 14 }}>
 							{roleDisplay}
@@ -158,7 +158,7 @@ const ViewUser = ({ onClose }) => {
 					{user.created_at && (
 						<Col span={12}>
 							<Typography.Text type='secondary' style={{ display: 'block' }}>
-								<ClockCircleOutlined /> Created At
+								<ClockCircleOutlined /> {__('Created At', 'simplyconf')}
 							</Typography.Text>
 							<Typography.Text style={{ fontSize: 14 }}>
 								{new Date(user.created_at).toLocaleString()}

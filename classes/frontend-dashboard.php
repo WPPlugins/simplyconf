@@ -117,11 +117,21 @@ class SimplyConf_Frontend_Dashboard {
 			foreach ($json_files as $file) {
 				// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reading local translation files, not remote URLs.
 				$data = json_decode( file_get_contents( $file ), true );
-				if ($data && isset($data['locale_data']['simplyconf'])) {
-					$translations = $data['locale_data']['simplyconf'];
-					unset($translations['']);
-					$all_translations = array_merge($all_translations, $translations);
+				if ( ! $data || ! isset($data['locale_data'])) {
+					continue;
 				}
+				// `wp i18n make-json` writes the strings under the default
+				// 'messages' domain bucket, not 'simplyconf', so read whichever
+				// bucket the file actually contains (matches the add-on loaders).
+				if (isset($data['locale_data']['simplyconf'])) {
+					$translations = $data['locale_data']['simplyconf'];
+				} elseif (isset($data['locale_data']['messages'])) {
+					$translations = $data['locale_data']['messages'];
+				} else {
+					continue;
+				}
+				unset($translations['']);
+				$all_translations = array_merge($all_translations, $translations);
 			}
 
 			wp_localize_script(

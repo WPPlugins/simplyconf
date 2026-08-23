@@ -82,11 +82,11 @@ const Register = ({ onRegistrationComplete, onBackToLogin }) => {
 
 	// Define registration steps for progress indicator
 	const registrationSteps = [
-		{ label: 'Account' },
-		{ label: 'Auth' },
-		{ label: 'Profile' },
-		{ label: 'Fields' },
-		{ label: 'Complete' },
+		{ label: __('Account', 'simplyconf') },
+		{ label: __('Auth', 'simplyconf') },
+		{ label: __('Profile', 'simplyconf') },
+		{ label: __('Fields', 'simplyconf') },
+		{ label: __('Complete', 'simplyconf') },
 	];
 
 	// Redux state

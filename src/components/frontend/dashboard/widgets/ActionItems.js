@@ -78,7 +78,7 @@ const ActionItems = memo(({ user, eventId, onActionClick }) => {
 						style={{ fontSize: 24, color: '#52c41a', marginBottom: 8 }}
 					/>
 					<Typography.Text type='secondary'>
-						All caught up! No pending actions.
+						{__('All caught up! No pending actions.', 'simplyconf')}
 					</Typography.Text>
 				</div>
 			) : (

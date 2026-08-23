@@ -204,17 +204,27 @@ const SubmissionView = ({
 					}
 				}
 
-				// Fetch custom fields for proper display labels
-				const fieldsResponse = await dispatch(
-					fetchCustomFields({ event_id: eventId, usage: 'abstract' })
-				).unwrap();
-				setCustomFields(fieldsResponse);
+				// Fetch custom fields for proper display labels. These are
+				// non-essential (getFieldLabel falls back to the field id/name if a
+				// definition is missing), so a transient failure here must NOT abort
+				// the whole view — otherwise the outer catch redirects the user off a
+				// submission that actually loaded fine (observed as a flaky
+				// "attachment not visible in read-only VIEW" late in the E2E suite,
+				// when one label fetch hiccups under load and bounces to /submissions).
+				try {
+					const fieldsResponse = await dispatch(
+						fetchCustomFields({ event_id: eventId, usage: 'abstract' })
+					).unwrap();
+					setCustomFields(fieldsResponse);
 
-				// Fetch author custom fields for author information display
-				const authorFieldsResponse = await dispatch(
-					fetchCustomFields({ event_id: eventId, usage: 'author' })
-				).unwrap();
-				setAuthorCustomFields(authorFieldsResponse);
+					// Fetch author custom fields for author information display
+					const authorFieldsResponse = await dispatch(
+						fetchCustomFields({ event_id: eventId, usage: 'author' })
+					).unwrap();
+					setAuthorCustomFields(authorFieldsResponse);
+				} catch (error) {
+					console.error('Error loading custom field definitions:', error);
+				}
 
 				// Fetch tracks and events for comprehensive view
 				// Use the abstract's own event_id so we don't overwrite Redux
@@ -1262,14 +1272,14 @@ const SubmissionView = ({
 														author.is_corresponding === '1' ||
 														author.is_corresponding === true) && (
 														<Tag color='gold' style={{ fontSize: '11px' }}>
-															Corresponding
+															{__('Corresponding', 'simplyconf')}
 														</Tag>
 													)}
 													{(author.is_presenter === 1 ||
 														author.is_presenter === '1' ||
 														author.is_presenter === true) && (
 														<Tag color='blue' style={{ fontSize: '11px' }}>
-															Presenter
+															{__('Presenter', 'simplyconf')}
 														</Tag>
 													)}
 												</Space>

@@ -1,4 +1,5 @@
 import { getPublicUserSettings, getSettings } from '@state/settingSlice';
+import { __ } from '@wordpress/i18n';
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -137,7 +138,8 @@ export const validatePassword = (password, requirements) => {
  * Calculate password strength
  */
 export const calculatePasswordStrength = (password, requirements) => {
-	if (!password) return { score: 0, label: 'Very Weak', color: '#ff4d4f' };
+	if (!password)
+		return { score: 0, label: __('Very Weak', 'simplyconf'), color: '#ff4d4f' };
 
 	let score = 0;
 	const feedback = [];
@@ -169,16 +171,16 @@ export const calculatePasswordStrength = (password, requirements) => {
 	let label;
 	let color;
 	if (score <= 2) {
-		label = 'Weak';
+		label = __('Weak', 'simplyconf');
 		color = '#ff4d4f';
 	} else if (score <= 4) {
-		label = 'Fair';
+		label = __('Fair', 'simplyconf');
 		color = '#faad14';
 	} else if (score <= 6) {
-		label = 'Good';
+		label = __('Good', 'simplyconf');
 		color = '#52c41a';
 	} else {
-		label = 'Strong';
+		label = __('Strong', 'simplyconf');
 		color = '#1890ff';
 	}
 

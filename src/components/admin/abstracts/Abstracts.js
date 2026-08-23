@@ -832,7 +832,7 @@ const Abstracts = () => {
 							})}
 							scroll={{ x: 'max-content' }}
 							showSorterTooltip={{
-								title: 'Click to sort',
+								title: __('Click to sort', 'simplyconf'),
 							}}
 							pagination={getTablePagination({
 								total: filteredData.length,
@@ -860,7 +860,7 @@ const Abstracts = () => {
 						})}
 						scroll={{ x: 'max-content' }}
 						showSorterTooltip={{
-							title: 'Click to sort',
+							title: __('Click to sort', 'simplyconf'),
 						}}
 						pagination={getTablePagination({
 							total: filteredData.length,

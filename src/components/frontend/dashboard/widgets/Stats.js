@@ -137,7 +137,7 @@ const Stats = memo(({ user, eventId }) => {
 						style={{ fontSize: 24, color: '#d9d9d9', marginBottom: 8 }}
 					/>
 					<div style={{ color: '#8c8c8c' }}>
-						No role-specific statistics available
+						{__('No role-specific statistics available', 'simplyconf')}
 					</div>
 				</div>
 			)}

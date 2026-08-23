@@ -3,7 +3,7 @@ Contributors: kevonadonis
 Tags: conference, academic, abstracts, peer-review, submissions
 Requires at least: 5.0
 Tested up to: 7.0
-Stable tag: 1.0.9
+Stable tag: 1.0.10
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -107,6 +107,10 @@ Yes. Visit [simplyconf.com](https://simplyconf.com) for the managed hosted versi
 4. Export options for CSV, PDF abstract books, and conference programs
 
 == Changelog ==
+
+= 1.0.10 - 2026-08-23 =
+* Fix - The submission portal (login, registration, and dashboard) displayed in English even when the site language was set to another language. It now follows the site language.
+* Fix - Parts of the admin (dashboard statistic titles, the licenses page) were not translated. These now display in the site language.
 
 = 1.0.9 - 2026-08-13 =
 * Fix - The account registration form could fail to load with a "Something went wrong" error on the sign-up page. Registration now loads reliably.

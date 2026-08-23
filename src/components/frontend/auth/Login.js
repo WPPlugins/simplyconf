@@ -53,10 +53,10 @@ const Login = ({ onLogin }) => {
 
 	// Define login steps for progress indicator
 	const loginSteps = [
-		{ label: 'Validate' },
-		{ label: 'Authenticate' },
-		{ label: 'Profile' },
-		{ label: 'Complete' },
+		{ label: __('Validate', 'simplyconf') },
+		{ label: __('Authenticate', 'simplyconf') },
+		{ label: __('Profile', 'simplyconf') },
+		{ label: __('Complete', 'simplyconf') },
 	];
 
 	// Clear messages when switching form types
