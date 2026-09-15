@@ -3,7 +3,7 @@
  * Plugin Name: SimplyConf
  * Plugin URI: https://simplyconf.com
  * Description: A lightweight and flexible conference submission and event management plugin for WordPress. Create events, accept submissions, manage users, and export submission data — all from your dashboard.
- * Version: 1.0.10
+ * Version: 1.0.11
  * Author: SimplyConf
  * Author URI: https://simplyconf.com
  * Text Domain: simplyconf
@@ -11,7 +11,7 @@
  * License: GPL-2.0+
  * License URI: http://www.gnu.org/licenses/gpl-2.0.txt
  * Requires at least: 5.0
- * Tested up to: 7.0
+ * Tested up to: 7.1
  * Requires PHP: 7.0
  */
 
@@ -48,8 +48,8 @@ add_filter('plugin_row_meta', function ($links, $file) {
  */
 define('SIMPLYCONF_PATH', trailingslashit(plugin_dir_path(__FILE__)));
 define('SIMPLYCONF_URL', trailingslashit(plugins_url('/', __FILE__)));
-define('SIMPLYCONF_VERSION', '1.0.10');
-define('SIMPLYCONF_BUILD', '1.0.10-20260823.dac12eb');
+define('SIMPLYCONF_VERSION', '1.0.11');
+define('SIMPLYCONF_BUILD', '1.0.11-20260915.669de85');
 
 
 /**
@@ -126,6 +126,7 @@ function simplyconf_maybe_create_tables() {
 
 // load functions and actions
 require_once SIMPLYCONF_PATH . 'inc/helpers.php'; // Shared route utilities
+require_once SIMPLYCONF_PATH . 'inc/class-simplyconf-rate-limiter.php';
 require_once SIMPLYCONF_PATH . 'inc/functions.php';
 require_once SIMPLYCONF_PATH . 'inc/actions.php';
 require_once SIMPLYCONF_PATH . 'inc/addons.php';
@@ -199,7 +200,7 @@ function simplyconf_register_dashboard_block() {
 			'wp-components',
 			'wp-i18n',
 		),
-		SIMPLYCONF_VERSION,
+		simplyconf_asset_version(SIMPLYCONF_PATH . 'blocks/dashboard/index.js', SIMPLYCONF_VERSION),
 		true
 	);
 
@@ -258,7 +259,7 @@ function simplyconf_register_login_block() {
 			'wp-components',
 			'wp-i18n',
 		),
-		SIMPLYCONF_VERSION,
+		simplyconf_asset_version(SIMPLYCONF_PATH . 'blocks/dashboard/style.css', SIMPLYCONF_VERSION),
 		true
 	);
 
@@ -298,7 +299,7 @@ function simplyconf_register_register_block() {
 			'wp-components',
 			'wp-i18n',
 		),
-		SIMPLYCONF_VERSION,
+		simplyconf_asset_version(SIMPLYCONF_PATH . 'blocks/login/index.js', SIMPLYCONF_VERSION),
 		true
 	);
 
@@ -339,7 +340,7 @@ function simplyconf_admin_footer_version($text) {
 	
 	$version_text = sprintf(
 		'<span id="simplyconf-version-info" style="cursor:pointer;">SimplyConf v%s (%s)</span>',
-		SIMPLYCONF_VERSION,
+		simplyconf_asset_version(SIMPLYCONF_PATH . 'blocks/register/index.js', SIMPLYCONF_VERSION),
 		$short_hash
 	);
 	
@@ -427,7 +428,17 @@ function simplyconf_load_scripts() {
 		// Enqueue WordPress Media Library for logo uploads
 		wp_enqueue_media();
 
-		wp_enqueue_script('simplyconf-scripts', SIMPLYCONF_URL . 'dist/simplyconf.js', array( 'react', 'react-dom', 'wp-element' ), wp_rand(), true);
+		// wp_rand() here meant a fresh version string on every page load, so the
+		// admin bundle could never be cached by a browser at all. The debug-only
+		// mtime gives the same "always fresh" behaviour while developing without
+		// costing every production admin a re-download on every page view.
+		wp_enqueue_script(
+			'simplyconf-scripts',
+			SIMPLYCONF_URL . 'dist/simplyconf.js',
+			array( 'react', 'react-dom', 'wp-element' ),
+			simplyconf_asset_version(SIMPLYCONF_PATH . 'dist/simplyconf.js', SIMPLYCONF_VERSION),
+			true
+		);
 
 		// Version modal toggle — enqueued here to avoid inline <script> in admin_footer output.
 		wp_add_inline_script( 'simplyconf-scripts', '(function(){var m=document.getElementById("simplyconf-version-modal"),l=document.getElementById("simplyconf-version-info"),c=document.getElementById("simplyconf-version-close");if(l){l.onclick=function(e){e.preventDefault();if(m)m.style.display="block";};}if(c){c.onclick=function(){if(m)m.style.display="none";};}window.addEventListener("click",function(e){if(e.target===m)m.style.display="none";});})();' );
@@ -484,6 +495,7 @@ function simplyconf_load_scripts() {
 				'apiUrl'     => home_url('/wp-json/simplyconf/v1'),
 				'siteUrl'    => site_url(),
 				'nonce'      => wp_create_nonce('wp_rest'),
+				'isLoggedIn' => is_user_logged_in(),
 				'eventId'    => isset($default_event) ? $default_event->event_id : 0,
 	
 				'isSaas'     => simplyconf_is_saas() ? 'true' : 'false',

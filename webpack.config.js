@@ -28,8 +28,18 @@ module.exports = {
 	output: {
 		filename: 'simplyconf.js',
 		path: path.resolve(__dirname, 'dist'),
-		chunkFilename: '[name].chunk.js',
-		publicPath: '/wp-content/plugins/simplyconf/dist/',
+		// Content-hashed chunk names: a changed chunk is a new URL, so a browser
+		// that cached the old one after an update cannot pair it with the new
+		// main bundle ("blank screen until hard refresh").
+		chunkFilename: '[name].[contenthash:8].chunk.js',
+		// Derived from the main script's own URL at runtime, so lazy chunks
+		// resolve on subdirectory installs, relocated plugin folders, and the
+		// SaaS alike. The previous hardcoded /wp-content/plugins/... 404'd
+		// every lazy route anywhere else.
+		publicPath: 'auto',
+		// Remove stale hashed chunks from previous builds so dist/ (and the
+		// release zip) holds only what this build references.
+		clean: true,
 	},
 	module: {
 		rules: [

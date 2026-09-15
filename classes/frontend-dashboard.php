@@ -105,7 +105,16 @@ class SimplyConf_Frontend_Dashboard {
 	 */
 	private function enqueue_frontend_assets() {
 		wp_enqueue_script('wp-element');
-		wp_enqueue_script('simplyconf', SIMPLYCONF_URL . 'dist/simplyconf.js', array( 'wp-element' ), wp_rand(), true);
+		// Versioned by release (or by file mtime under WP_DEBUG) so the bundle
+		// is cached between page views. wp_rand() here forced every author and
+		// reviewer to re-download ~3 MB on every page load.
+		wp_enqueue_script(
+			'simplyconf',
+			SIMPLYCONF_URL . 'dist/simplyconf.js',
+			array( 'wp-element' ),
+			simplyconf_asset_version( SIMPLYCONF_PATH . 'dist/simplyconf.js', SIMPLYCONF_VERSION ),
+			true
+		);
 		wp_enqueue_style('simplyconf-frontend', SIMPLYCONF_URL . 'assets/css/frontend.css', array(), SIMPLYCONF_VERSION);
 
 		// Load translations
@@ -208,20 +217,11 @@ class SimplyConf_Frontend_Dashboard {
 		}
 
 
-		// Get reCAPTCHA site key if captcha is enabled for this event
-		$recaptcha_site_key = '';
-		global $wpdb;
-		$settings_tbl = SimplyConf_DB::get_table('settings');
-		$captcha_enabled = $wpdb->get_var($wpdb->prepare(
-			"SELECT value FROM $settings_tbl WHERE event_id = %d AND name = 'enable_captcha'",
-			$event_id
-		));
-		if ($captcha_enabled === '1') {
-			$recaptcha_site_key = $wpdb->get_var($wpdb->prepare(
-				"SELECT value FROM $settings_tbl WHERE event_id = %d AND name = 'recaptcha_site_key'",
-				$event_id
-			)) ?: '';
-		}
+		// reCAPTCHA is site-wide for sign-in: on if any event enables it, so a
+		// page for an event with captcha off cannot be used to bypass another
+		// event's protection. See simplyconf_captcha_config().
+		$captcha            = simplyconf_captcha_config( $event_id );
+		$recaptcha_site_key = $captcha ? $captcha['site_key'] : '';
 
 		wp_localize_script(
 			'simplyconf',
@@ -229,6 +229,7 @@ class SimplyConf_Frontend_Dashboard {
 			array(
 				'apiUrl'           => home_url('/wp-json/simplyconf/v1'),
 				'nonce'            => wp_create_nonce('wp_rest'),
+				'isLoggedIn'       => is_user_logged_in(),
 				'eventId'          => $event_id,
 				'isAdmin'          => current_user_can('manage_options') ? 'true' : 'false',
 				'adminUrl'         => current_user_can('manage_options') ? admin_url('admin.php?page=simplyconf') : '',
@@ -274,20 +275,11 @@ class SimplyConf_Frontend_Dashboard {
 
 		$this->enqueue_frontend_assets();
 
-		// Get reCAPTCHA site key if captcha is enabled
-		$recaptcha_site_key = '';
-		global $wpdb;
-		$settings_tbl = SimplyConf_DB::get_table('settings');
-		$captcha_enabled = $wpdb->get_var($wpdb->prepare(
-			"SELECT value FROM $settings_tbl WHERE event_id = %d AND name = 'enable_captcha'",
-			$event_id
-		));
-		if ($captcha_enabled === '1') {
-			$recaptcha_site_key = $wpdb->get_var($wpdb->prepare(
-				"SELECT value FROM $settings_tbl WHERE event_id = %d AND name = 'recaptcha_site_key'",
-				$event_id
-			)) ?: '';
-		}
+		// reCAPTCHA is site-wide for sign-in: on if any event enables it, so a
+		// page for an event with captcha off cannot be used to bypass another
+		// event's protection. See simplyconf_captcha_config().
+		$captcha            = simplyconf_captcha_config( $event_id );
+		$recaptcha_site_key = $captcha ? $captcha['site_key'] : '';
 
 		wp_localize_script(
 			'simplyconf',
@@ -295,6 +287,7 @@ class SimplyConf_Frontend_Dashboard {
 			array(
 				'apiUrl'           => home_url('/wp-json/simplyconf/v1'),
 				'nonce'            => wp_create_nonce('wp_rest'),
+				'isLoggedIn'       => is_user_logged_in(),
 				'eventId'          => $event_id,
 				'loginOnly'        => true,
 				'dashboardUrl'     => $this->get_dashboard_page_url(),
@@ -318,20 +311,11 @@ class SimplyConf_Frontend_Dashboard {
 
 		$this->enqueue_frontend_assets();
 
-		// Get reCAPTCHA site key if captcha is enabled
-		$recaptcha_site_key = '';
-		global $wpdb;
-		$settings_tbl = SimplyConf_DB::get_table('settings');
-		$captcha_enabled = $wpdb->get_var($wpdb->prepare(
-			"SELECT value FROM $settings_tbl WHERE event_id = %d AND name = 'enable_captcha'",
-			$event_id
-		));
-		if ($captcha_enabled === '1') {
-			$recaptcha_site_key = $wpdb->get_var($wpdb->prepare(
-				"SELECT value FROM $settings_tbl WHERE event_id = %d AND name = 'recaptcha_site_key'",
-				$event_id
-			)) ?: '';
-		}
+		// reCAPTCHA is site-wide for sign-in: on if any event enables it, so a
+		// page for an event with captcha off cannot be used to bypass another
+		// event's protection. See simplyconf_captcha_config().
+		$captcha            = simplyconf_captcha_config( $event_id );
+		$recaptcha_site_key = $captcha ? $captcha['site_key'] : '';
 
 		wp_localize_script(
 			'simplyconf',
@@ -339,6 +323,7 @@ class SimplyConf_Frontend_Dashboard {
 			array(
 				'apiUrl'           => home_url('/wp-json/simplyconf/v1'),
 				'nonce'            => wp_create_nonce('wp_rest'),
+				'isLoggedIn'       => is_user_logged_in(),
 				'eventId'          => $event_id,
 				'registerOnly'     => true,
 				'loginUrl'         => $this->get_login_page_url(),

@@ -209,12 +209,16 @@ class SimplyConf_Frontend_Routes {
 			ARRAY_A
 		);
 
-		// Convert custom fields to array of objects with field_id and value
+		// Convert custom fields to array of objects with field_id and value.
+		// Decode here too: this route runs its own query rather than going
+		// through get_entity_custom_fields(), so without this a checkbox group
+		// reaches the profile form as a raw JSON string, renders wrong, and is
+		// written back corrupted on the next save.
 		$custom_fields_array = array();
 		foreach ($custom_data as $field) {
 			$custom_fields_array[] = array(
 				'field_id' => intval($field['field_id']),
-				'value'    => $field['value'],
+				'value'    => SimplyConf_Helpers::decode_custom_field_value($field['value']),
 			);
 		}
 
@@ -264,11 +268,15 @@ class SimplyConf_Frontend_Routes {
 				if (is_array($field_data) && isset($field_data['field_id']) && isset($field_data['value'])) {
 					// Registration format: [{field_id: 1, value: "test"}, ...]
 					$field_id = intval($field_data['field_id']);
-					$value    = sanitize_text_field($field_data['value']);
+					$value    = SimplyConf_Helpers::prepare_custom_field_value($field_data['value']);
 				} else {
 					// Legacy associative array format: {1: "test", 2: "value", ...}
+					// Note the ambiguity: in this format a checkbox group's array IS
+					// the value, so it must not be mistaken for the wrapper shape
+					// handled above — the isset($field_data['value']) test above is
+					// what keeps the two apart.
 					$field_id = intval($key);
-					$value    = sanitize_text_field($field_data);
+					$value    = SimplyConf_Helpers::prepare_custom_field_value($field_data);
 				}
 
 				if ( ! empty($field_id)) {

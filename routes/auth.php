@@ -66,18 +66,41 @@ class SimplyConf_Auth_Routes {
 			return rest_ensure_response(array( 'success' => false, 'message' => 'Username and password are required.' ));
 		}
 
+		// Throttle: this username from this IP, and this IP overall.
+		$blocked = SimplyConf_Rate_Limiter::check( 'login', $username )
+			?: SimplyConf_Rate_Limiter::check( 'login_ip' );
+		if ( $blocked ) {
+			return SimplyConf_Rate_Limiter::response( $blocked );
+		}
+
 		// Verify reCAPTCHA if enabled
 		$captcha_error = $this->verify_recaptcha($req, 'login');
 		if ($captcha_error) {
+			// reCAPTCHA v3 is score-based: a real person on a VPN can score low
+			// for a whole session. The captcha already blocks the request, so a
+			// low score counts only toward the loose per-IP backstop, never
+			// toward locking that person's username.
+			SimplyConf_Rate_Limiter::hit( 'login_ip' );
 			return $captcha_error;
 		}
 
-		// REST API logins don't render captcha widgets, so temporarily remove
-		// third-party auth filters (Jetpack, Wordfence, Loginizer, etc.) that
-		// expect captcha tokens from form submissions. Both the top-level
-		// 'authenticate' filter and 'wp_authenticate_user' (which fires inside
-		// the core username/password callback) are cleared — many captcha
-		// plugins hook the latter.
+		// REST API logins don't render other plugins' captcha widgets, so their
+		// captcha checks on the authenticate hooks would always fail (BUG-F021,
+		// Jetpack "Invalid security code"). Suspend ONLY those — matched by
+		// name — for the duration of this login. Everything else on the hooks
+		// (brute-force lockouts, two-factor, user approval, role restrictions)
+		// stays in force: this endpoint must be as hard to get through as
+		// wp-login.php. SimplyConf's own reCAPTCHA is verified above.
+		// Jetpack Brute Force Protection decides per IP. Its callback stays on
+		// the hook, but its "answer this math problem" fallback either exits
+		// with an HTML page or, for a JSON login, never runs. Ask it directly
+		// and answer in JSON so the block is honoured AND explained.
+		$jetpack_block = $this->jetpack_login_block();
+		if ( $jetpack_block ) {
+			SimplyConf_Rate_Limiter::hit( 'login_ip' );
+			return rest_ensure_response( array( 'success' => false, 'message' => $jetpack_block ) );
+		}
+
 		$removed_filters = $this->suspend_third_party_auth_filters();
 
 		$user = wp_authenticate($username, $password);
@@ -86,17 +109,33 @@ class SimplyConf_Auth_Routes {
 		$this->restore_auth_filters($removed_filters);
 
 		if (is_wp_error($user)) {
+			SimplyConf_Rate_Limiter::hit( 'login', $username );
+			SimplyConf_Rate_Limiter::hit( 'login_ip' );
+			$message = $user->get_error_message();
+			// A captcha check we did not recognise by name is blocking the
+			// form. Say so, and point at the two fixes, instead of leaving the
+			// organizer to guess.
+			if ( preg_match( '/security code|captcha/i', wp_strip_all_tags( $message ) ) ) {
+				$message .= ' ' . __( 'A security plugin\'s CAPTCHA is blocking this login form. Enable SimplyConf\'s built-in reCAPTCHA instead, or see "Invalid security code" in the troubleshooting guide.', 'simplyconf' );
+			}
 			return rest_ensure_response(
 				array(
 					'success' => false,
-					'message' => $user->get_error_message(),
+					'message' => $message,
 				)
 			);
 		}
 
+		SimplyConf_Rate_Limiter::clear( 'login', $username );
+
 		// Set WordPress auth cookie so the browser session is authenticated
 		wp_set_current_user($user->ID);
 		wp_set_auth_cookie($user->ID, true);
+
+		// wp_signon() would fire this; setting the cookie directly does not.
+		// Plugins that record last login, cap concurrent sessions, or run
+		// post-login steps listen here — make this login look like any other.
+		do_action( 'wp_login', $user->user_login, $user );
 
 		// Generate JWT token
 		$token = SimplyConf_JWT_Auth::generate_token($user->ID);
@@ -125,9 +164,20 @@ class SimplyConf_Auth_Routes {
 			return rest_ensure_response(array( 'success' => false, 'message' => 'Login, email, and password are required.' ));
 		}
 
+		// Throttle FAILED registrations: this login from this IP, and this IP
+		// overall. Successes never count, so a room full of people signing up
+		// from one campus network is unaffected.
+		$blocked = SimplyConf_Rate_Limiter::check( 'register', $login )
+			?: SimplyConf_Rate_Limiter::check( 'register_ip' );
+		if ( $blocked ) {
+			return SimplyConf_Rate_Limiter::response( $blocked );
+		}
+
 		// Verify reCAPTCHA if enabled
 		$captcha_error = $this->verify_recaptcha($req, 'register');
 		if ($captcha_error) {
+			// Low v3 score: per-IP backstop only (see login()).
+			SimplyConf_Rate_Limiter::hit( 'register_ip' );
 			return $captcha_error;
 		}
 
@@ -141,8 +191,11 @@ class SimplyConf_Auth_Routes {
 		$user_id = wp_create_user($user_data['user_login'], $user_data['user_pass'], $user_data['user_email']);
 
 		if (is_wp_error($user_id)) {
+			SimplyConf_Rate_Limiter::hit( 'register', $login );
+			SimplyConf_Rate_Limiter::hit( 'register_ip' );
 			return rest_ensure_response(array( 'success' => false, 'message' => $user_id->get_error_message() ));
 		}
+		SimplyConf_Rate_Limiter::clear( 'register', $login );
 
 		// Handle custom fields if provided
 		if ( ! empty($params['custom_fields']) && is_array($params['custom_fields'])) {
@@ -157,7 +210,9 @@ class SimplyConf_Auth_Routes {
 							'entity_id'   => $user_id,
 							'entity_type' => 'user',
 							'field_id'    => intval($field['field_id']),
-							'value'       => sanitize_text_field($field['value']),
+							// Checkbox groups arrive as arrays; sanitize_text_field()
+							// alone would store '' and lose the selection entirely.
+							'value'       => SimplyConf_Helpers::prepare_custom_field_value($field['value']),
 						)
 					);
 				}
@@ -186,7 +241,15 @@ class SimplyConf_Auth_Routes {
 
 	public function forgot( $req ) {
 		$params = $req->get_json_params();
-		$user   = get_user_by('email', $params['email']);
+		$email  = sanitize_email( $params['email'] ?? '' );
+
+		$blocked = SimplyConf_Rate_Limiter::check( 'forgot', $email );
+		if ( $blocked ) {
+			return SimplyConf_Rate_Limiter::response( $blocked );
+		}
+		SimplyConf_Rate_Limiter::hit( 'forgot', $email );
+
+		$user = get_user_by('email', $email);
 		if ( ! $user) {
 			return rest_ensure_response(array( 'success' => false, 'message' => 'User not found.' ));
 		}
@@ -246,33 +309,16 @@ class SimplyConf_Auth_Routes {
 		$params   = $req->get_json_params();
 		$event_id = absint($params['event_id'] ?? 0);
 
-		if ( ! $event_id) {
-			return null; // Cannot determine event — skip captcha
+		// Whether captcha applies is decided server-side and site-wide: on if
+		// ANY event enables it. The client's event_id only picks which keys to
+		// verify with. Previously omitting event_id skipped the check entirely.
+		$captcha = simplyconf_captcha_config( $event_id );
+		if ( ! $captcha ) {
+			return null; // Captcha not enabled on any event
 		}
+		$secret_key = $captcha['secret_key'];
 
-		global $wpdb;
-		$settings_tbl = SimplyConf_DB::get_table('settings');
-
-		$captcha_enabled = $wpdb->get_var($wpdb->prepare(
-			"SELECT value FROM $settings_tbl WHERE event_id = %d AND name = 'enable_captcha'",
-			$event_id
-		));
-
-		if ($captcha_enabled !== '1') {
-			return null; // Captcha not enabled
-		}
-
-		$secret_key = $wpdb->get_var($wpdb->prepare(
-			"SELECT value FROM $settings_tbl WHERE event_id = %d AND name = 'recaptcha_secret_key'",
-			$event_id
-		));
-
-		if (empty($secret_key)) {
-			return null; // No secret key configured — skip verification
-		}
-
-		$params = $req->get_json_params();
-		$token  = $params['recaptcha_token'] ?? '';
+		$token = $params['recaptcha_token'] ?? '';
 
 		if (empty($token)) {
 			return rest_ensure_response(array(
@@ -325,65 +371,103 @@ class SimplyConf_Auth_Routes {
 	}
 
 	/**
-	 * Temporarily remove third-party callbacks from the 'authenticate' filter.
-	 * Keeps only WordPress core callbacks so programmatic REST API logins
-	 * are not blocked by captcha plugins (Jetpack, Wordfence, etc.).
+	 * If Jetpack Brute Force Protection has blocked this IP, a message for
+	 * the user; otherwise ''. Jetpack normally answers a blocked login with a
+	 * math challenge rendered on wp-login.php; solving it there sets a cookie
+	 * that also clears this form.
 	 *
-	 * @return array Removed callbacks keyed by priority, for later restoration.
+	 * @return string
 	 */
-	private function suspend_third_party_auth_filters() {
-		// Filter hook => list of WordPress core callbacks to KEEP. Any callback
-		// not in the keep-list is a third party (captcha/brute-force) and is
-		// removed for the duration of the REST login. 'wp_authenticate_user'
-		// has no core callbacks, so everything on it is third-party.
-		$hooks = array(
-			'authenticate'         => array(
-				'wp_authenticate_username_password',
-				'wp_authenticate_email_password',
-				'wp_authenticate_spam_check',
-				'wp_authenticate_application_password',
-				'wp_authenticate_cookie',
-			),
-			'wp_authenticate_user' => array(),
-		);
-
-		$removed = array();
-		foreach ($hooks as $hook => $core_callbacks) {
-			$removed[ $hook ] = $this->suspend_filter_callbacks($hook, $core_callbacks);
+	private function jetpack_login_block() {
+		$class = '\\Automattic\\Jetpack\\Waf\\Brute_Force_Protection\\Brute_Force_Protection';
+		if ( ! class_exists( $class ) || ! method_exists( $class, 'instance' ) ) {
+			return '';
 		}
-		return $removed;
+		try {
+			$protect = $class::instance();
+			if ( ! method_exists( $protect, 'check_login_ability' ) || $protect->check_login_ability( true ) ) {
+				return '';
+			}
+		} catch ( \Throwable $e ) {
+			return '';
+		}
+		return sprintf(
+			/* translators: %s: URL of wp-login.php */
+			__( 'Jetpack has temporarily blocked sign-ins from your network after too many failed attempts. Wait a few minutes, or sign in once at %s to answer its security check.', 'simplyconf' ),
+			wp_login_url()
+		);
 	}
 
 	/**
-	 * Remove non-core callbacks from a single filter hook.
+	 * Name fragments identifying captcha-style checks on the authenticate
+	 * hooks. Matched case-insensitively against the callback's function name,
+	 * or "Class::method" for method callbacks. Closures cannot be named and
+	 * are never suspended.
 	 *
-	 * @param string $hook           Filter hook name.
-	 * @param array  $core_callbacks Function names to keep.
-	 * @return array Removed callbacks keyed by priority.
+	 * Deliberately NOT listed: Wordfence Login Security's `_authenticate`,
+	 * which performs two-factor authentication in the same callback as its
+	 * captcha — suspending it would bypass 2FA. A site using its captcha on
+	 * the SimplyConf form should switch to SimplyConf's built-in reCAPTCHA.
+	 * Jetpack's brute-force check (`check_preauth`) is likewise kept; its
+	 * math challenge is handled by jetpack_login_block() below.
+	 *
+	 * Filter `simplyconf_suspended_auth_callbacks` to add or remove entries.
+	 *
+	 * @return string[]
 	 */
-	private function suspend_filter_callbacks( $hook, $core_callbacks ) {
-		global $wp_filter;
-		$removed = array();
+	private function suspended_auth_callback_patterns() {
+		$patterns = array(
+			'captcha', // Loginizer, Advanced noCaptcha, Login No Captcha, most others
+			'recaptcha',
+			'hcaptcha',
+			'turnstile',
+		);
+		return array_filter( array_map( 'strval', (array) apply_filters( 'simplyconf_suspended_auth_callbacks', $patterns ) ) );
+	}
 
-		if ( ! isset($wp_filter[ $hook ])) {
-			return $removed;
+	/**
+	 * Human-readable name for a hook callback, or '' when it cannot be named.
+	 */
+	private function callback_name( $callback ) {
+		$func = $callback['function'] ?? null;
+		if ( is_string( $func ) ) {
+			return $func;
 		}
+		if ( is_array( $func ) && isset( $func[0], $func[1] ) && is_string( $func[1] ) ) {
+			$class = is_object( $func[0] ) ? get_class( $func[0] ) : (string) $func[0];
+			return $class . '::' . $func[1];
+		}
+		return '';
+	}
 
-		foreach ($wp_filter[ $hook ]->callbacks as $priority => $callbacks) {
-			foreach ($callbacks as $key => $callback) {
-				$func = $callback['function'];
+	/**
+	 * Temporarily remove captcha-type callbacks from the authenticate hooks.
+	 *
+	 * @return array Removed callbacks keyed by hook, then priority, for restore_auth_filters().
+	 */
+	private function suspend_third_party_auth_filters() {
+		global $wp_filter;
+		$patterns = $this->suspended_auth_callback_patterns();
+		$removed  = array();
 
-				// Identify the function name for comparison
-				$func_name = '';
-				if (is_string($func)) {
-					$func_name = $func;
-				} elseif (is_array($func) && isset($func[1]) && is_string($func[1])) {
-					$func_name = $func[1];
-				}
-
-				if ( ! in_array($func_name, $core_callbacks, true)) {
-					$removed[ $priority ][ $key ] = $callback;
-					unset($wp_filter[ $hook ]->callbacks[ $priority ][ $key ]);
+		foreach ( array( 'authenticate', 'wp_authenticate_user' ) as $hook ) {
+			$removed[ $hook ] = array();
+			if ( ! isset( $wp_filter[ $hook ] ) ) {
+				continue;
+			}
+			foreach ( $wp_filter[ $hook ]->callbacks as $priority => $callbacks ) {
+				foreach ( $callbacks as $key => $callback ) {
+					$name = strtolower( $this->callback_name( $callback ) );
+					if ( '' === $name ) {
+						continue;
+					}
+					foreach ( $patterns as $pattern ) {
+						if ( '' !== $pattern && false !== strpos( $name, strtolower( $pattern ) ) ) {
+							$removed[ $hook ][ $priority ][ $key ] = $callback;
+							unset( $wp_filter[ $hook ]->callbacks[ $priority ][ $key ] );
+							break;
+						}
+					}
 				}
 			}
 		}

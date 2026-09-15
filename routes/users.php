@@ -235,8 +235,7 @@ class SimplyConf_Users_Routes {
 		// Insert custom field values
 		if ( ! empty($custom_fields)) {
 			foreach ($custom_fields as $field) {
-				// Handle array values (like checkbox groups) by JSON encoding
-				$value = is_array($field['value']) ? json_encode($field['value']) : $field['value'];
+				$value = SimplyConf_Helpers::prepare_custom_field_value($field['value']);
 
 				$wpdb->insert(
 					$this->custom_values_tbl,
@@ -298,8 +297,7 @@ class SimplyConf_Users_Routes {
 		// Update custom fields
 		if ( ! empty($custom_fields)) {
 			foreach ($custom_fields as $field) {
-				// Handle array values (like checkbox groups) by JSON encoding
-				$value = is_array($field['value']) ? json_encode($field['value']) : $field['value'];
+				$value = SimplyConf_Helpers::prepare_custom_field_value($field['value']);
 
 				$exists = $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$this->custom_values_tbl} WHERE entity_id = %d AND entity_type = 'user' AND field_id = %d", $id, $field['field_id']));
 				if ($exists) {

@@ -2,8 +2,8 @@
 Contributors: kevonadonis
 Tags: conference, academic, abstracts, peer-review, submissions
 Requires at least: 5.0
-Tested up to: 7.0
-Stable tag: 1.0.10
+Tested up to: 7.1
+Stable tag: 1.0.11
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -107,6 +107,16 @@ Yes. Visit [simplyconf.com](https://simplyconf.com) for the managed hosted versi
 4. Export options for CSV, PDF abstract books, and conference programs
 
 == Changelog ==
+
+= 1.0.11 - 2026-09-13 =
+* Security - Stronger sign-in protection. CAPTCHA now applies consistently across all events, repeated failed sign-in attempts are slowed down automatically, and login-security plugins (brute-force protection, two-factor authentication, user approval) now apply to the SimplyConf sign-in form. We recommend updating.
+* Fix - Add-on license activation failed on sites with WP_DEBUG enabled. Licenses now activate regardless of debug settings.
+* New - Update and license notices in the admin. SimplyConf now tells you when an add-on is out of date or unlicensed, with a one-click fix.
+* Improvement - The submission portal loads faster on repeat visits. The app is now cached by the browser between page views and refreshes cleanly after an update.
+* Fix - On sites with page caching, the registration page could show "Registration Disabled" after a day. It now loads correctly.
+* Fix - Checkbox custom-field selections were lost when a submission was edited.
+* Fix - Some add-on screens showed English text on translated sites.
+* Developers - Sign-in throttling can be switched off on a development site with define( 'SIMPLYCONF_DISABLE_RATE_LIMIT', true ) in wp-config.php.
 
 = 1.0.10 - 2026-08-23 =
 * Fix - The submission portal (login, registration, and dashboard) displayed in English even when the site language was set to another language. It now follows the site language.

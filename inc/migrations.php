@@ -56,6 +56,67 @@ class SimplyConf_Migrations {
             self::migrate_custom_field_display_types();
             self::set_migration_version('1.5.0');
         }
+
+        if (version_compare($current_version, '1.7.0', '<')) {
+            self::sanitize_legacy_abstract_html();
+            self::set_migration_version('1.7.0');
+        }
+    }
+
+    /**
+     * Strip executable markup from abstract titles/descriptions stored before
+     * the writers sanitized.
+     *
+     * POST /abstracts only requires is_user_logged_in(), and title/description
+     * went straight from the request into the table, while AbstractView renders
+     * the description through dangerouslySetInnerHTML. Fixing the writers stops
+     * new payloads but leaves anything already stored live, so existing rows
+     * need cleaning too.
+     *
+     * Only matching rows are touched. wp_kses_post() rewrites entities in clean
+     * content, so running it over every abstract would churn legitimate author
+     * formatting for no benefit — a scan of the SaaS multisite found zero
+     * matching rows, and this should stay a no-op there.
+     *
+     * Version 1.7.0 is deliberately ahead of 1.6.0, which is reserved for the
+     * settings backfill on the multisite branch.
+     */
+    private static function sanitize_legacy_abstract_html() {
+        global $wpdb;
+
+        if ( ! class_exists('SimplyConf_DB') || ! class_exists('SimplyConf_Helpers') ) {
+            return;
+        }
+
+        $abstracts = SimplyConf_DB::get_table('abstracts');
+        $pattern   = '<script|<iframe|<object|<embed|javascript:|on[a-z]+[[:space:]]*=';
+
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name from SimplyConf_DB::get_table().
+        $sql = "SELECT abstract_id, title, description FROM {$abstracts} WHERE description REGEXP %s OR title REGEXP %s";
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $sql interpolates only a SimplyConf_DB::get_table() name; both values are placeholders.
+        $rows = $wpdb->get_results( $wpdb->prepare( $sql, $pattern, $pattern ) );
+
+        foreach ($rows as $row) {
+            $wpdb->update(
+                $abstracts,
+                array(
+                    'title'       => sanitize_text_field($row->title),
+                    'description' => SimplyConf_Helpers::sanitize_rich_text($row->description),
+                ),
+                array( 'abstract_id' => $row->abstract_id ),
+                array( '%s', '%s' ),
+                array( '%d' )
+            );
+        }
+
+        if ( ! empty($rows) ) {
+            $message = sprintf(
+                'SimplyConf: sanitized %d abstract(s) containing executable markup (blog %d)',
+                count($rows),
+                get_current_blog_id()
+            );
+            error_log( $message );
+        }
     }
 
     /**

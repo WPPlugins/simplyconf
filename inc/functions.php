@@ -526,8 +526,9 @@ function simplyconf_create_abstract( $data ) {
 			'event_id'    => $data['event_id'],
 			'track_id'    => $data['track_id'] ?? null,
 			'session_id'  => $data['session_id'] ?? null,
-			'title'       => $data['title'],
-			'description' => $data['description'],
+			'title'       => sanitize_text_field($data['title']),
+			// Rich text: kses, not sanitize_text_field — see sanitize_rich_text().
+			'description' => SimplyConf_Helpers::sanitize_rich_text($data['description'] ?? ''),
 			'status'      => $status_value,
 			'submit_by'   => get_current_user_id(),
 			'created'     => current_time('mysql'),
@@ -544,8 +545,10 @@ function simplyconf_create_abstract( $data ) {
 	// 2. Insert custom field values
 	if ( ! empty($data['custom_fields'])) {
 		foreach ($data['custom_fields'] as $field) {
-			// Handle array values (like checkbox groups) by JSON encoding
-			$value = is_array($field['value']) ? json_encode($field['value']) : $field['value'];
+			// Sanitize + encode via the shared helper so every writer agrees with
+			// get_entity_custom_fields() on the encoding, and none of them store
+			// raw request input.
+			$value = SimplyConf_Helpers::prepare_custom_field_value($field['value']);
 
 			$wpdb->insert(
 				$custom_values_tbl,
@@ -621,7 +624,7 @@ function simplyconf_create_abstract( $data ) {
 				$custom_fields = simplyconf_normalize_custom_fields($author['custom_fields']);
 				foreach ($custom_fields as $field_id => $value) {
 					// Encode arrays as JSON (e.g. checkbox groups)
-					$field_value = is_array($value) ? json_encode($value) : $value;
+					$field_value = SimplyConf_Helpers::prepare_custom_field_value($value);
 
 					// Check if custom field value already exists
 					$exists = $wpdb->get_var(
@@ -786,6 +789,15 @@ function simplyconf_update_abstract( $abstract_id, $data ) {
 		$update_data['status'] = intval($update_data['status']);
 	}
 
+	// Same treatment as create: plain text title, kses'd rich-text body. Both
+	// arrive straight from the request and an author is only is_user_logged_in().
+	if (isset($update_data['title'])) {
+		$update_data['title'] = sanitize_text_field($update_data['title']);
+	}
+	if (isset($update_data['description'])) {
+		$update_data['description'] = SimplyConf_Helpers::sanitize_rich_text($update_data['description']);
+	}
+
 	$wpdb->update($abstracts_tbl, $update_data, array( 'abstract_id' => $abstract_id ));
 
 	if ($wpdb->last_error) {
@@ -795,8 +807,10 @@ function simplyconf_update_abstract( $abstract_id, $data ) {
 	// Update custom fields
 	if ( ! empty($data['custom_fields'])) {
 		foreach ($data['custom_fields'] as $field) {
-			// Handle array values (like checkbox groups) by JSON encoding
-			$value = is_array($field['value']) ? json_encode($field['value']) : $field['value'];
+			// Sanitize + encode via the shared helper so every writer agrees with
+			// get_entity_custom_fields() on the encoding, and none of them store
+			// raw request input.
+			$value = SimplyConf_Helpers::prepare_custom_field_value($field['value']);
 
 			$exists = $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$custom_values_tbl} WHERE entity_id = %d AND entity_type = 'abstract' AND field_id = %d", $abstract_id, $field['field_id']));
 			if ($exists) {
@@ -876,7 +890,7 @@ function simplyconf_update_abstract( $abstract_id, $data ) {
 				$custom_fields = simplyconf_normalize_custom_fields($author['custom_fields']);
 				foreach ($custom_fields as $field_id => $value) {
 					// Encode arrays as JSON (e.g. checkbox groups)
-					$field_value = is_array($value) ? json_encode($value) : $value;
+					$field_value = SimplyConf_Helpers::prepare_custom_field_value($value);
 
 					// Check if custom field value already exists
 					$exists = $wpdb->get_var(
@@ -1238,4 +1252,94 @@ function simplyconf_is_saas() {
 	// All three must be true for SaaS mode
 	// This prevents users from simply setting the constant to bypass license checks
 	return $constant_check && $multisite_check && $ultimo_check;
+}
+
+/**
+ * Site-wide reCAPTCHA configuration for the login and register endpoints.
+ *
+ * Captcha is stored per event, but a WordPress login is a login to the whole
+ * site and registration grants roles on every active event — so the check is
+ * on for the site if ANY event has it enabled with keys saved. Otherwise the
+ * login page of an event with captcha off is an open door to every other
+ * event's users. The requested event's keys are preferred when it qualifies;
+ * reCAPTCHA keys are per domain, so any qualifying event's keys work.
+ *
+ * @param int $preferred_event_id Event the request came from, if known.
+ * @return array|null [ 'event_id', 'site_key', 'secret_key' ] or null when off.
+ */
+function simplyconf_captcha_config( $preferred_event_id = 0 ) {
+	global $wpdb;
+	$settings_tbl = SimplyConf_DB::get_table( 'settings' );
+	if ( ! $settings_tbl ) {
+		return null;
+	}
+	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name from SimplyConf_DB::get_table().
+	$rows = $wpdb->get_results(
+		"SELECT event_id, name, value FROM {$settings_tbl}
+		 WHERE name IN ('enable_captcha', 'recaptcha_site_key', 'recaptcha_secret_key')"
+	);
+	$by_event = array();
+	foreach ( (array) $rows as $row ) {
+		$by_event[ (int) $row->event_id ][ $row->name ] = (string) $row->value;
+	}
+	$qualifying = array();
+	foreach ( $by_event as $event_id => $cfg ) {
+		if ( ( $cfg['enable_captcha'] ?? '0' ) === '1'
+			&& ! empty( $cfg['recaptcha_site_key'] )
+			&& ! empty( $cfg['recaptcha_secret_key'] ) ) {
+			$qualifying[ $event_id ] = array(
+				'event_id'   => $event_id,
+				'site_key'   => $cfg['recaptcha_site_key'],
+				'secret_key' => $cfg['recaptcha_secret_key'],
+			);
+		}
+	}
+	if ( empty( $qualifying ) ) {
+		return null;
+	}
+	$preferred_event_id = (int) $preferred_event_id;
+	if ( $preferred_event_id && isset( $qualifying[ $preferred_event_id ] ) ) {
+		return $qualifying[ $preferred_event_id ];
+	}
+	$default = (int) $wpdb->get_var( "SELECT event_id FROM {$wpdb->prefix}simplyconf_events WHERE `default` = 1 LIMIT 1" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	if ( $default && isset( $qualifying[ $default ] ) ) {
+		return $qualifying[ $default ];
+	}
+	return reset( $qualifying );
+}
+
+/**
+ * Version string for an enqueued asset.
+ *
+ * Enqueues are versioned by the plugin's version constant, which only changes
+ * on release. That is right for production — it lets browsers cache the
+ * bundle — but during development the file changes constantly while the
+ * constant does not, so the browser keeps serving a stale bundle and a
+ * rebuilt change appears not to have happened at all.
+ *
+ * Under WP_DEBUG or SCRIPT_DEBUG, use the built file's modification time
+ * instead, so every rebuild busts the cache exactly once. Production keeps the
+ * release version and its caching.
+ *
+ * Add-ons call this through a function_exists() guard: they update
+ * independently of core via EDD, so one may run against a core release that
+ * predates this function.
+ *
+ * @param string $file     Absolute path to the built asset.
+ * @param string $fallback Version to use in production, or if the file is unreadable.
+ * @return string
+ */
+function simplyconf_asset_version( $file, $fallback ) {
+	$debug = ( defined('WP_DEBUG') && WP_DEBUG )
+		|| ( defined('SCRIPT_DEBUG') && SCRIPT_DEBUG );
+
+	if ( ! $debug ) {
+		return $fallback;
+	}
+
+	// A missing file is not worth a warning here — fall back and let the
+	// enqueue 404 visibly rather than breaking the page.
+	$mtime = @filemtime($file); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Missing asset falls back below.
+
+	return $mtime ? (string) $mtime : $fallback;
 }

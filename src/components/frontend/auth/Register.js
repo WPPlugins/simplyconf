@@ -263,10 +263,23 @@ const Register = ({ onRegistrationComplete, onBackToLogin }) => {
 					navigate('/login');
 				}
 			} else {
-				showError(__('Registration failed. Please try again.', 'simplyconf'));
+				// A rejected thunk carries the server's message as the payload
+				// (e.g. "Too many attempts…"); a fulfilled-but-unsuccessful one
+				// carries it on payload.message. Show it rather than a generic line.
+				const serverMessage =
+					typeof result.payload === 'string'
+						? result.payload
+						: result.payload?.message;
+				showError(
+					serverMessage ||
+						__('Registration failed. Please try again.', 'simplyconf')
+				);
 			}
 		} catch (error) {
-			showError(__('Registration failed. Please try again.', 'simplyconf'));
+			showError(
+				error?.message ||
+					__('Registration failed. Please try again.', 'simplyconf')
+			);
 		}
 	};
 
