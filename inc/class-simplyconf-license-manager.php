@@ -169,8 +169,87 @@ class SimplyConf_License_Manager {
 	}
 
 	/**
+	 * Static catalog of every SimplyConf add-on, independent of what is
+	 * installed. This is the single source of truth the Licenses page uses to
+	 * render a card for each add-on even before its plugin is installed, so a
+	 * customer never lands on a blank page with "nowhere to enter keys".
+	 *
+	 * Keep item_id values in sync with the EDD store products on simplyconf.com.
+	 *
+	 * @return array<string,array>
+	 */
+	public static function get_addon_catalog() {
+		$store = defined( 'SIMPLYCONF_STORE_URL' ) ? SIMPLYCONF_STORE_URL : 'https://simplyconf.com';
+
+		$catalog = array(
+			'reviews'   => array(
+				'slug'        => 'reviews',
+				'name'        => __( 'Reviews', 'simplyconf' ),
+				'item_id'     => 30,
+				'basename'    => 'simplyconf-reviews/simplyconf-reviews.php',
+				'description' => __( 'Peer review workflow with reviewer assignments, scoring, and track-chair decisions.', 'simplyconf' ),
+			),
+			'emails'    => array(
+				'slug'        => 'emails',
+				'name'        => __( 'Emails', 'simplyconf' ),
+				'item_id'     => 28,
+				'basename'    => 'simplyconf-emails/simplyconf-emails.php',
+				'description' => __( 'Automated and broadcast email to authors and reviewers with templates and logs.', 'simplyconf' ),
+			),
+			'payments'  => array(
+				'slug'        => 'payments',
+				'name'        => __( 'Payments', 'simplyconf' ),
+				'item_id'     => 26,
+				'basename'    => 'simplyconf-payments/simplyconf-payments.php',
+				'description' => __( 'Registration fees, payment collection, discount codes, and revenue reports.', 'simplyconf' ),
+			),
+			'schedules' => array(
+				'slug'        => 'schedules',
+				'name'        => __( 'Schedules', 'simplyconf' ),
+				'item_id'     => 32,
+				'basename'    => 'simplyconf-schedules/simplyconf-schedules.php',
+				'description' => __( 'Build and publish a conference agenda with sessions, rooms, and time slots.', 'simplyconf' ),
+			),
+			'exports'   => array(
+				'slug'        => 'exports',
+				'name'        => __( 'Exports', 'simplyconf' ),
+				'item_id'     => 34,
+				'basename'    => 'simplyconf-exports/simplyconf-exports.php',
+				'description' => __( 'Export abstracts, reviews, and registrations to CSV, Excel, and PDF.', 'simplyconf' ),
+			),
+		);
+
+		foreach ( $catalog as $slug => $addon ) {
+			$catalog[ $slug ]['item_name']  = $addon['name'];
+			// Durable per-customer download location (bundle & standalone).
+			$catalog[ $slug ]['download_url'] = $store . '/account/';
+			// Marketing/product page for customers without a license yet.
+			$catalog[ $slug ]['buy_url']      = $store . '/addons/';
+		}
+
+		return $catalog;
+	}
+
+	/**
+	 * Whether an add-on's plugin is installed and active on this site.
+	 *
+	 * @param string $slug Addon slug.
+	 * @return bool
+	 */
+	public static function is_addon_installed( $slug ) {
+		$catalog = self::get_addon_catalog();
+		if ( ! isset( $catalog[ $slug ]['basename'] ) ) {
+			return false;
+		}
+		if ( ! function_exists( 'is_plugin_active' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+		return is_plugin_active( $catalog[ $slug ]['basename'] );
+	}
+
+	/**
 	 * Get registered addon slugs.
-	 * 
+	 *
 	 * @return array
 	 */
 	public static function get_addon_slugs() {
@@ -274,9 +353,20 @@ class SimplyConf_License_Manager {
 	 * @return array
 	 */
 	public static function activate_license( $slug, $license_key, $event_id = 0 ) {
-		// Use get_all_addons_for_licensing() to allow activation without feature flags
+		// Use get_all_addons_for_licensing() to allow activation without feature flags.
 		$all_addons = self::get_all_addons_for_licensing();
-		
+
+		// Fall back to the static catalog when the add-on isn't in the runtime
+		// registry yet. This happens during one-click install: the add-on plugin
+		// is activated mid-request, so its simplyconf_register_addon() hook has
+		// already passed and the registry doesn't know it — but the catalog does.
+		if ( ! isset( $all_addons[ $slug ] ) ) {
+			$catalog = self::get_addon_catalog();
+			if ( isset( $catalog[ $slug ] ) ) {
+				$all_addons[ $slug ] = $catalog[ $slug ];
+			}
+		}
+
 		if ( empty( $license_key ) || ! isset( $all_addons[ $slug ] ) ) {
 			return [ 'success' => false, 'message' => 'Invalid addon or license key' ];
 		}
@@ -378,25 +468,67 @@ class SimplyConf_License_Manager {
 				];
 			}
 			
-			// Handle other specific EDD errors
-			$error_messages = array(
-				'expired'           => 'This license key has expired. Please renew your license.',
-				'revoked'           => 'This license key has been revoked.',
-				'site_inactive'     => 'This site is not active for this license.',
-				'item_name_mismatch' => 'This license key is not valid for this product.',
-				'no_activations_left' => 'This license has reached its activation limit.',
+			// Handle other specific EDD errors.
+			//
+			// Every message here has to tell an organizer what to do next. The
+			// fallback used to print the raw EDD code ("License activation
+			// failed: bundle_activation_not_allowed"), which reads as a fault
+			// in SimplyConf rather than something they can act on.
+			$addon_name = isset( $addon['name'] ) ? $addon['name'] : $slug;
+
+			$wrong_product = sprintf(
+				/* translators: %s: add-on name */
+				__( 'That license key does not cover %s. Check that you are using the key for this add-on, or use "Find my add-ons" at the top of this page if you bought a bundle.', 'simplyconf' ),
+				$addon_name
 			);
-			
-			$message = isset( $error_messages[ $license_data->error ] ) 
-				? $error_messages[ $license_data->error ] 
-				: 'License activation failed: ' . $license_data->error;
-			
-			// Remove invalid license data for certain errors
-			if ( in_array( $license_data->error, array( 'expired', 'revoked', 'item_name_mismatch' ) ) ) {
+
+			$error_messages = array(
+				'expired'  => __( 'This license key has expired. Renew it to keep receiving updates and support.', 'simplyconf' ),
+				'revoked'  => __( 'This license key has been revoked. Please contact support.', 'simplyconf' ),
+				'disabled' => __( 'This license key has been disabled. Please contact support.', 'simplyconf' ),
+
+				'site_inactive' => __( 'This license is not active for this site yet. Try activating it again.', 'simplyconf' ),
+
+				// A bundle's own key cannot be activated against a single
+				// product: EDD issues a separate key per add-on inside the
+				// bundle. Point them at the control that handles it.
+				'bundle_activation_not_allowed' => __( 'That is a bundle license key, so it cannot be entered against a single add-on. Use "Find my add-ons" at the top of this page instead — SimplyConf will find every add-on your bundle covers and license each one for you.', 'simplyconf' ),
+				'license_not_activable'         => __( 'That license key cannot be activated directly. If it is a bundle key, use "Find my add-ons" at the top of this page instead.', 'simplyconf' ),
+
+				// The key is real, just not for this add-on.
+				'invalid_item_id'    => $wrong_product,
+				'item_name_mismatch' => $wrong_product,
+				'key_mismatch'       => $wrong_product,
+
+				'no_activations_left' => sprintf(
+					/* translators: %s: add-on name */
+					__( 'This license is already in use on every site it allows. Deactivate %s on another site first, or contact support to raise the site limit.', 'simplyconf' ),
+					$addon_name
+				),
+
+				// Ours, not theirs.
+				'missing_item_id' => __( 'SimplyConf could not tell which add-on to license. Please reload the page and try again.', 'simplyconf' ),
+				'missing_url'     => __( 'SimplyConf could not identify this site. Please reload the page and try again.', 'simplyconf' ),
+			);
+
+			$message = isset( $error_messages[ $license_data->error ] )
+				? $error_messages[ $license_data->error ]
+				// Unmapped code: still a sentence, with the code kept for
+				// support rather than led with.
+				: sprintf(
+					/* translators: %s: error code from the licensing server */
+					__( 'The license could not be activated. Please try again, or contact support and quote this code: %s', 'simplyconf' ),
+					$license_data->error
+				);
+
+			// Only clear a stored key when the key itself is unusable. A bundle
+			// key, or a key for a different add-on, is perfectly valid — it was
+			// entered in the wrong place — so leave what is already stored.
+			if ( in_array( $license_data->error, array( 'expired', 'revoked', 'disabled' ), true ) ) {
 				delete_option( 'simplyconf_license_key_' . $slug );
 				delete_option( 'simplyconf_license_status_' . $slug );
 				delete_option( 'simplyconf_license_data_' . $slug );
-				$message .= ' License removed - please enter a valid license key.';
+				$message .= ' ' . __( 'It has been removed from this site.', 'simplyconf' );
 			}
 			
 			return [ 'success' => false, 'message' => $message ];

@@ -3,7 +3,7 @@ Contributors: kevonadonis
 Tags: conference, academic, abstracts, peer-review, submissions
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.0.11
+Stable tag: 1.0.12
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -107,6 +107,11 @@ Yes. Visit [simplyconf.com](https://simplyconf.com) for the managed hosted versi
 4. Export options for CSV, PDF abstract books, and conference programs
 
 == Changelog ==
+
+= 1.0.12 - 2026-09-30 =
+* Improvement - Licence errors now explain what to do. Entering a bundle key against a single add-on, or one add-on's key against another, used to show a raw code such as "bundle_activation_not_allowed"; it now says what the key covers and where to enter it.
+* New - Install your add-ons from inside WordPress. Enter one licence key on SimplyConf > Settings > Licences and SimplyConf finds every add-on your licence covers, then downloads, installs, activates and licences them for you. No more downloading zips one at a time.
+* New - SimplyConf now tells you when an installed add-on is older than the version it supports, both on the Plugins page before you activate it and afterwards, with a link to download the current version. Nothing is blocked: what the site runs stays your decision.
 
 = 1.0.11 - 2026-09-13 =
 * Security - Stronger sign-in protection. CAPTCHA now applies consistently across all events, repeated failed sign-in attempts are slowed down automatically, and login-security plugins (brute-force protection, two-factor authentication, user approval) now apply to the SimplyConf sign-in form. We recommend updating.

@@ -3,7 +3,7 @@
  * Plugin Name: SimplyConf
  * Plugin URI: https://simplyconf.com
  * Description: A lightweight and flexible conference submission and event management plugin for WordPress. Create events, accept submissions, manage users, and export submission data — all from your dashboard.
- * Version: 1.0.11
+ * Version: 1.0.12
  * Author: SimplyConf
  * Author URI: https://simplyconf.com
  * Text Domain: simplyconf
@@ -48,8 +48,8 @@ add_filter('plugin_row_meta', function ($links, $file) {
  */
 define('SIMPLYCONF_PATH', trailingslashit(plugin_dir_path(__FILE__)));
 define('SIMPLYCONF_URL', trailingslashit(plugins_url('/', __FILE__)));
-define('SIMPLYCONF_VERSION', '1.0.11');
-define('SIMPLYCONF_BUILD', '1.0.11-20260915.669de85');
+define('SIMPLYCONF_VERSION', '1.0.12');
+define('SIMPLYCONF_BUILD', '1.0.12-20261003.2377e60');
 
 
 /**
@@ -133,11 +133,14 @@ require_once SIMPLYCONF_PATH . 'inc/addons.php';
 require_once SIMPLYCONF_PATH . 'inc/class-simplyconf-feature-registry.php';
 require_once SIMPLYCONF_PATH . 'inc/class-simplyconf-feature-manager.php';
 require_once SIMPLYCONF_PATH . 'inc/class-simplyconf-license-manager.php';
+require_once SIMPLYCONF_PATH . 'inc/class-simplyconf-addon-installer.php';
 SimplyConf_License_Manager::instance();
 
 // Add-on update checker + self-diagnosing admin notices (Tier 1 messaging).
 require_once SIMPLYCONF_PATH . 'inc/class-simplyconf-addon-updater.php';
 require_once SIMPLYCONF_PATH . 'inc/class-simplyconf-notices.php';
+require_once SIMPLYCONF_PATH . 'inc/class-simplyconf-addon-guard.php';
+SimplyConf_Addon_Guard::init();
 SimplyConf_Addon_Updater::instance();
 if ( is_admin() ) {
 	SimplyConf_Notices::instance();
@@ -175,6 +178,7 @@ require_once SIMPLYCONF_PATH . 'routes/statuses.php';
 require_once SIMPLYCONF_PATH . 'routes/preferences.php';
 require_once SIMPLYCONF_PATH . 'routes/dashboard.php';
 require_once SIMPLYCONF_PATH . 'routes/licenses.php';
+require_once SIMPLYCONF_PATH . 'routes/addons.php';
 require_once SIMPLYCONF_PATH . 'routes/appearance.php';
 require_once SIMPLYCONF_PATH . 'routes/features.php';
 require_once SIMPLYCONF_PATH . 'routes/dashboard-setup.php'; // Dashboard setup API

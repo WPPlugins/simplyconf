@@ -202,19 +202,25 @@ function simplyconf_rest_validate_license( $request ) {
  * Get all licenses status endpoint
  */
 function simplyconf_rest_get_all_licenses( $request ) {
-	// Use get_all_addons_for_licensing() to show ALL addons regardless of feature flag status
-	$registered_addons = SimplyConf_License_Manager::get_all_addons_for_licensing();
+	// Drive off the static catalog so EVERY add-on renders a card on the
+	// Licenses page, even when its plugin is not installed yet. This is what
+	// prevents the "core installed, nowhere to enter keys" dead-end.
+	$catalog  = SimplyConf_License_Manager::get_addon_catalog();
 	$licenses = array();
 
-	foreach ($registered_addons as $addon_slug => $addon_info) {
+	foreach ($catalog as $addon_slug => $addon_info) {
 		$status = SimplyConf_License_Manager::get_license_status($addon_slug, 0);
 		$key = SimplyConf_License_Manager::get_license_key($addon_slug, 0);
-		
+
 		// Get license data from options if available
 		$license_data = get_option('simplyconf_license_data_' . $addon_slug, array());
-		
+
 		$licenses[ $addon_slug ] = array(
 			'addon'        => isset($addon_info['item_name']) ? $addon_info['item_name'] : ucfirst($addon_slug),
+			'description'  => isset($addon_info['description']) ? $addon_info['description'] : '',
+			'installed'    => SimplyConf_License_Manager::is_addon_installed($addon_slug),
+			'download_url' => isset($addon_info['download_url']) ? $addon_info['download_url'] : '',
+			'buy_url'      => isset($addon_info['buy_url']) ? $addon_info['buy_url'] : '',
 			'has_license'  => !empty($key),
 			'license_key'  => $key ? substr($key, 0, 8) . '...' . substr($key, -4) : null, // Masked for security
 			'status'       => $status ? $status : 'inactive',

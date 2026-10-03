@@ -5,6 +5,7 @@ import {
 	SafetyCertificateOutlined,
 	WarningOutlined,
 } from '@ant-design/icons';
+import AddonService from '@services/addons';
 import LicenseService from '@services/licenses';
 import { fetchEnabledFeatures } from '@state/featureSlice';
 import { showError, showSuccess, showWarning } from '@utils/feedback';
@@ -34,6 +35,9 @@ const Licenses = () => {
 	const [licenses, setLicenses] = useState({});
 	const [loading, setLoading] = useState({});
 	const [initialLoading, setInitialLoading] = useState(true);
+	const [connecting, setConnecting] = useState(false);
+	const [entitlements, setEntitlements] = useState(null);
+	const [installing, setInstalling] = useState({});
 	const isSaas = window.simplyconf?.isSaas === 'true';
 
 	useEffect(() => {
@@ -59,6 +63,83 @@ const Licenses = () => {
 	const refetchFeatures = async () => {
 		// Dispatch Redux action to fetch and update features
 		dispatch(fetchEnabledFeatures());
+	};
+
+	// Freemius-style: paste one license key, resolve everything the customer
+	// owns, and install/activate/license each add-on in place.
+	const handleConnect = async (values) => {
+		setConnecting(true);
+		try {
+			const response = await AddonService.connect(values.master_key);
+			if (response.success) {
+				setEntitlements(response.addons);
+				if (response.count > 0) {
+					showSuccess(response.message);
+				} else {
+					showWarning(
+						__('No add-ons were found on that license.', 'simplyconf')
+					);
+				}
+			} else {
+				showError(response.message);
+			}
+		} catch (error) {
+			showError(
+				error.response?.data?.message ||
+					__('Could not verify that license key.', 'simplyconf')
+			);
+		} finally {
+			setConnecting(false);
+		}
+	};
+
+	const handleInstall = async (slug) => {
+		setInstalling((prev) => ({ ...prev, [slug]: true }));
+		try {
+			const response = await AddonService.install(slug);
+			if (response.success) {
+				// Installed, but the store may not have confirmed the license yet
+				// (e.g. a transient timeout). Be honest so the customer can retry
+				// activation rather than assuming everything is done.
+				if (response.licensed === false) {
+					showWarning(
+						__(
+							'Add-on installed, but its license didn’t activate. Enter its key below to finish.',
+							'simplyconf'
+						)
+					);
+				} else {
+					showSuccess(response.message);
+				}
+				setEntitlements((prev) =>
+					prev
+						? prev.map((a) => (a.slug === slug ? { ...a, installed: true } : a))
+						: prev
+				);
+				await fetchAllLicenses();
+				await refetchFeatures();
+			} else {
+				showError(response.message);
+			}
+		} catch (error) {
+			showError(
+				error.response?.data?.message ||
+					__('Installation failed. Please try again.', 'simplyconf')
+			);
+		} finally {
+			setInstalling((prev) => ({ ...prev, [slug]: false }));
+		}
+	};
+
+	const handleInstallAll = async () => {
+		const pending = (entitlements || []).filter(
+			(a) => a.installable && !a.installed
+		);
+		for (const addon of pending) {
+			// Sequential: each install writes to the filesystem and activates a
+			// plugin; running them in parallel risks upgrader/FS contention.
+			await handleInstall(addon.slug);
+		}
 	};
 
 	const handleActivate = async (addon, values) => {
@@ -179,6 +260,71 @@ const Licenses = () => {
 		const license = licenses[addon];
 
 		if (!license) return null;
+
+		// Add-on plugin isn't installed yet — there is no license field to show
+		// until it is. Give a clear download + install path instead of a blank
+		// space, so the customer is never stuck with "nowhere to enter keys".
+		if (license.installed === false) {
+			return (
+				<Card
+					title={
+						<Space>
+							<SafetyCertificateOutlined />
+							{title}
+						</Space>
+					}
+					extra={<Tag>{__('Not installed', 'simplyconf')}</Tag>}
+					style={{ height: '100%' }}
+					styles={{ body: { display: 'flex', flexDirection: 'column' } }}
+				>
+					{license.description && (
+						<Paragraph type='secondary'>{license.description}</Paragraph>
+					)}
+
+					<Paragraph style={{ marginBottom: 8 }}>
+						<Text strong>{__('To activate this add-on:', 'simplyconf')}</Text>
+					</Paragraph>
+					<ol style={{ margin: '0 0 16px 0', paddingLeft: 20 }}>
+						<li>
+							{__('Download the add-on from your account.', 'simplyconf')}
+						</li>
+						<li>
+							{__(
+								'Install and activate it under Plugins → Add New → Upload Plugin.',
+								'simplyconf'
+							)}
+						</li>
+						<li>
+							{__(
+								'Return here — a license key field will appear for it.',
+								'simplyconf'
+							)}
+						</li>
+					</ol>
+
+					<Space style={{ marginTop: 'auto' }}>
+						<Button
+							type='primary'
+							href={license.download_url || 'https://simplyconf.com/account'}
+							target='_blank'
+							rel='noopener noreferrer'
+						>
+							{__('Download add-on', 'simplyconf')}
+						</Button>
+						{license.buy_url && (
+							<Button
+								type='link'
+								href={license.buy_url}
+								target='_blank'
+								rel='noopener noreferrer'
+							>
+								{__("Don't own it yet?", 'simplyconf')}
+							</Button>
+						)}
+					</Space>
+				</Card>
+			);
+		}
 
 		return (
 			<Card
@@ -361,19 +507,123 @@ const Licenses = () => {
 
 	return (
 		<div style={{ padding: 24, maxWidth: 1600 }}>
-			<Title level={2}>{__('License Management', 'simplyconf')}</Title>
+			<Title level={2}>{__('Add-Ons & Licenses', 'simplyconf')}</Title>
 			<Paragraph>
 				{__(
-					'Manage your SimplyConf add-on licenses. Each add-on requires a separate license key for updates and support.',
+					'Download and install your purchased add-ons, then activate each license key below. Each add-on is a separate plugin and needs its own key for updates and support.',
 					'simplyconf'
 				)}
 			</Paragraph>
 
 			<Divider />
 
+			<Card
+				style={{ marginBottom: 24 }}
+				title={
+					<Space>
+						<SafetyCertificateOutlined />
+						{__('Install your add-ons automatically', 'simplyconf')}
+					</Space>
+				}
+			>
+				<Paragraph type='secondary'>
+					{__(
+						'Enter any of your SimplyConf license keys and we’ll find every add-on your purchase includes, then download and install them for you — no manual uploads.',
+						'simplyconf'
+					)}
+				</Paragraph>
+
+				<Form layout='inline' onFinish={handleConnect}>
+					<Form.Item
+						name='master_key'
+						style={{ flex: 1, minWidth: 260 }}
+						rules={[
+							{
+								required: true,
+								message: __('Please enter your license key', 'simplyconf'),
+							},
+						]}
+					>
+						<Input
+							placeholder={__(
+								'Enter your license key from simplyconf.com',
+								'simplyconf'
+							)}
+						/>
+					</Form.Item>
+					<Form.Item>
+						<Button type='primary' htmlType='submit' loading={connecting}>
+							{__('Find my add-ons', 'simplyconf')}
+						</Button>
+					</Form.Item>
+				</Form>
+
+				{entitlements && entitlements.length > 0 && (
+					<div style={{ marginTop: 16 }}>
+						<Space
+							style={{
+								width: '100%',
+								justifyContent: 'space-between',
+								marginBottom: 8,
+							}}
+						>
+							<Text strong>{__('Add-ons on your license', 'simplyconf')}</Text>
+							<Button
+								type='primary'
+								onClick={handleInstallAll}
+								disabled={entitlements.every(
+									(a) => a.installed || !a.installable
+								)}
+								loading={Object.values(installing).some(Boolean)}
+							>
+								{__('Install all', 'simplyconf')}
+							</Button>
+						</Space>
+						{entitlements.map((addon) => (
+							<Row
+								key={addon.slug}
+								align='middle'
+								justify='space-between'
+								style={{
+									padding: '8px 0',
+									borderTop: '1px solid #f0f0f0',
+								}}
+							>
+								<Col>
+									<Space>
+										<Text>{addon.name}</Text>
+										{addon.version && (
+											<Text type='secondary'>v{addon.version}</Text>
+										)}
+									</Space>
+								</Col>
+								<Col>
+									{addon.installed ? (
+										<Tag color='success' icon={<CheckCircleOutlined />}>
+											{__('Installed', 'simplyconf')}
+										</Tag>
+									) : (
+										<Button
+											size='small'
+											type='primary'
+											ghost
+											onClick={() => handleInstall(addon.slug)}
+											loading={installing[addon.slug]}
+											disabled={!addon.installable}
+										>
+											{__('Install', 'simplyconf')}
+										</Button>
+									)}
+								</Col>
+							</Row>
+						))}
+					</div>
+				)}
+			</Card>
+
 			<Row gutter={[24, 24]}>
 				{['reviews', 'emails', 'payments', 'schedules', 'exports']
-					.filter((slug) => licenses[slug]) // Only show addons that exist
+					.filter((slug) => licenses[slug]) // Guard against a missing catalog entry
 					.map((addonSlug) => {
 						// Localized add-on card titles (product names, but shown in the
 						// admin UI so they follow the site language like everything else).
