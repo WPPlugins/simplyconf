@@ -3,7 +3,7 @@ Contributors: kevonadonis
 Tags: conference, academic, abstracts, peer-review, submissions
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.0.12
+Stable tag: 1.0.13
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -107,6 +107,11 @@ Yes. Visit [simplyconf.com](https://simplyconf.com) for the managed hosted versi
 4. Export options for CSV, PDF abstract books, and conference programs
 
 == Changelog ==
+
+= 1.0.13 - 2026-10-19 =
+* Fix - Switching off "Enable Abstract Text" did not remove the abstract text from the submission form; it stayed on screen and required. It is now hidden in both the single-page form and the step-by-step form.
+* Fix - The "Auto-link Authors to Users" setting turned itself off every time abstract settings were saved. It now stays as you set it, and sites where it was switched off this way get it back automatically after updating.
+* Improvement - The logo field under Appearance now says what works best (a wide PNG with a transparent background, about 600 × 200 px) and turns away files that would look poor: images smaller than 120 × 40 px, files over 2 MB, and formats other than PNG, JPG, GIF and SVG.
 
 = 1.0.12 - 2026-09-30 =
 * Improvement - Licence errors now explain what to do. Entering a bundle key against a single add-on, or one add-on's key against another, used to show a raw code such as "bundle_activation_not_allowed"; it now says what the key covers and where to enter it.

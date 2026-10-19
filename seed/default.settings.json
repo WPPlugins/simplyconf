@@ -296,7 +296,7 @@
 		"description": "Require at least one special symbol in passwords."
 	},
 	{
-		"category": "author",
+		"category": "abstract",
 		"name": "auto_link_authors_to_users",
 		"label": "Auto-Link Authors to WordPress Users",
 		"type": "boolean",

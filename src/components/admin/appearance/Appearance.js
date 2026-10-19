@@ -21,8 +21,8 @@ import {
 	updateAppearanceSettings,
 } from '@state/appearanceSlice';
 import { injectThemeVariables } from '@utils/cssVariables';
-import { showError, showSuccess } from '@utils/feedback';
-import { __ } from '@wordpress/i18n';
+import { showError, showSuccess, showWarning } from '@utils/feedback';
+import { __, sprintf } from '@wordpress/i18n';
 import {
 	Alert,
 	Button,
@@ -43,6 +43,86 @@ import {
 } from 'antd';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+
+/**
+ * Logo requirements. The logo is shown in the dashboard header and printed on
+ * invoices, including PDFs, so it has to suit both.
+ *
+ * - Formats: what the PDF invoice engine (TCPDF) can draw. WebP and AVIF are
+ *   fine in a browser but come out blank in a PDF.
+ * - Minimum size: below this a raster logo looks soft when printed.
+ * - File size: the logo loads on every dashboard page and in every invoice.
+ */
+const LOGO_MIME_TYPES = [
+	'image/png',
+	'image/jpeg',
+	'image/gif',
+	'image/svg+xml',
+];
+const LOGO_EXTENSIONS = /\.(png|jpe?g|gif|svg)(\?.*)?$/i;
+const LOGO_MIN_WIDTH = 120;
+const LOGO_MIN_HEIGHT = 40;
+const LOGO_RECOMMENDED_WIDTH = 600;
+const LOGO_MAX_BYTES = 2 * 1024 * 1024;
+
+/**
+ * Check an image's pixel size against the logo rules.
+ *
+ * @param {number} width  Natural width in px.
+ * @param {number} height Natural height in px.
+ * @returns {{error: string|null, warning: string|null}}
+ */
+const checkLogoDimensions = (width, height) => {
+	if (width < LOGO_MIN_WIDTH || height < LOGO_MIN_HEIGHT) {
+		return {
+			error: sprintf(
+				/* translators: 1: image width, 2: image height, 3: minimum width, 4: minimum height */
+				__(
+					'This image is %1$d × %2$d px. Logos must be at least %3$d × %4$d px so they stay sharp on invoices.',
+					'simplyconf'
+				),
+				width,
+				height,
+				LOGO_MIN_WIDTH,
+				LOGO_MIN_HEIGHT
+			),
+			warning: null,
+		};
+	}
+	if (height > width) {
+		return {
+			error: null,
+			warning: __(
+				'This logo is taller than it is wide, so it will look small in the header and on invoices. A wide logo (about 3:1) works best.',
+				'simplyconf'
+			),
+		};
+	}
+	if (width < LOGO_RECOMMENDED_WIDTH) {
+		return {
+			error: null,
+			warning: sprintf(
+				/* translators: %d: recommended width in px */
+				__(
+					'This logo will work, but one at least %d px wide will look sharper on high-resolution screens and printed invoices.',
+					'simplyconf'
+				),
+				LOGO_RECOMMENDED_WIDTH
+			),
+		};
+	}
+	return { error: null, warning: null };
+};
+
+/** Load an image URL to read its natural size. */
+const measureImage = (url) =>
+	new Promise((resolve, reject) => {
+		const img = new window.Image();
+		img.onload = () =>
+			resolve({ width: img.naturalWidth, height: img.naturalHeight });
+		img.onerror = reject;
+		img.src = url;
+	});
 
 const { Title, Text, Paragraph } = Typography;
 const { Option } = Select;
@@ -217,8 +297,9 @@ const Appearance = () => {
 					text: __('Use this image', 'simplyconf'),
 				},
 				multiple: false,
+				// Only formats the PDF invoice can draw are listed.
 				library: {
-					type: 'image',
+					type: LOGO_MIME_TYPES,
 				},
 			});
 
@@ -228,6 +309,40 @@ const Appearance = () => {
 					.get('selection')
 					.first()
 					.toJSON();
+
+				if (!LOGO_MIME_TYPES.includes(attachment.mime)) {
+					showError(
+						__(
+							'Please choose a PNG, JPG, GIF or SVG logo. Other formats cannot be printed on PDF invoices.',
+							'simplyconf'
+						)
+					);
+					return;
+				}
+				if (attachment.filesizeInBytes > LOGO_MAX_BYTES) {
+					showError(
+						__(
+							'This image is larger than 2 MB. Please use a smaller file — the logo loads on every page and invoice.',
+							'simplyconf'
+						)
+					);
+					return;
+				}
+				// SVGs scale to any size, so only raster images are measured.
+				if (attachment.mime !== 'image/svg+xml' && attachment.width) {
+					const { error, warning } = checkLogoDimensions(
+						attachment.width,
+						attachment.height
+					);
+					if (error) {
+						showError(error);
+						return;
+					}
+					if (warning) {
+						showWarning(warning);
+					}
+				}
+
 				const currentValues = form.getFieldsValue();
 				form.setFieldsValue({
 					...currentValues,
@@ -388,9 +503,10 @@ const Appearance = () => {
 												label={__('Logo URL', 'simplyconf')}
 												name={['branding', 'logo_url']}
 												extra={__(
-													'Upload or enter the URL of your organization logo',
+													'PNG with a transparent background works best: about 600 × 200 px (a wide 3:1 shape), at least 120 × 40 px, under 2 MB. JPG, GIF and SVG also work. Used in the dashboard header and on invoices.',
 													'simplyconf'
 												)}
+												validateTrigger='onBlur'
 												rules={[
 													{
 														type: 'url',
@@ -398,6 +514,48 @@ const Appearance = () => {
 															'Please enter a valid URL',
 															'simplyconf'
 														),
+													},
+													{
+														validator: async (_, value) => {
+															// A logo already saved is not re-checked: rules
+															// run on every save, and an older logo should not
+															// stop an organizer changing their colors.
+															if (
+																!value ||
+																value === settings?.branding?.logo_url
+															) {
+																return;
+															}
+															if (!LOGO_EXTENSIONS.test(value)) {
+																throw new Error(
+																	__(
+																		'The logo must be a PNG, JPG, GIF or SVG file.',
+																		'simplyconf'
+																	)
+																);
+															}
+															if (/\.svg(\?.*)?$/i.test(value)) {
+																return;
+															}
+															let size;
+															try {
+																size = await measureImage(value);
+															} catch {
+																throw new Error(
+																	__(
+																		'This image could not be loaded. Check the URL.',
+																		'simplyconf'
+																	)
+																);
+															}
+															const { error } = checkLogoDimensions(
+																size.width,
+																size.height
+															);
+															if (error) {
+																throw new Error(error);
+															}
+														},
 													},
 												]}
 											>
@@ -425,7 +583,8 @@ const Appearance = () => {
 													<img
 														src={form.getFieldValue(['branding', 'logo_url'])}
 														alt={__('Logo Preview', 'simplyconf')}
-														style={{ maxWidth: '200px', maxHeight: '100px' }}
+														// The size the invoice header prints it at.
+														style={{ maxWidth: '200px', maxHeight: '80px' }}
 													/>
 												</div>
 											) : (

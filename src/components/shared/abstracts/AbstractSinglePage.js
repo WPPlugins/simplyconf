@@ -73,6 +73,7 @@ const AbstractSinglePage = ({ abstractId: propAbstractId }) => {
 		tracks,
 		isAttachmentsEnabled,
 		isAuthorsEnabled,
+		isDescriptionEnabled,
 		useWYSIWYGEditor,
 		maxCharacterCount,
 		maxTitleCount,
@@ -237,88 +238,93 @@ const AbstractSinglePage = ({ abstractId: propAbstractId }) => {
 							</Card>
 
 							{/* Description */}
-							<Card style={{ marginBottom: 16 }}>
-								<Text strong style={{ display: 'block', marginBottom: 8 }}>
-									{sprintf(__('%s Text', 'simplyconf'), getTerm('abstract', 1))}
-								</Text>
-								<Form.Item
-									name='description'
-									rules={[{ required: true }]}
-									style={{ marginBottom: 0 }}
-								>
-									{useWYSIWYGEditor ? (
-										<>
-											<WYSIWYGEditor
-												value={abstractData.description || ''}
-												placeholder={sprintf(
-													__('Enter %s text...', 'simplyconf'),
-													getTerm('abstract', 1).toLowerCase()
-												)}
-												disabled={isEditingLocked}
-												minHeight={300}
-												maxLength={maxCharacterCount}
-												countMode={countMode}
-												showCharCount={true}
-												onChange={(value) => {
-													const plainText = getPlainTextFromHTML(value);
-													setDescriptionStats({
-														characters: plainText.length,
-														words: getWordCount(value),
-													});
-													form.setFieldValue('description', value);
-													setAbstractData((prev) => ({
-														...prev,
-														description: value,
-													}));
-													setFormData((prev) => ({
-														...prev,
-														description: value,
-													}));
-												}}
-											/>
-											<CountLabel
-												words={descriptionStats.words}
-												characters={descriptionStats.characters}
-												max={maxCharacterCount}
-												mode={countMode}
-											/>
-										</>
-									) : (
-										<>
-											<Input.TextArea
-												data-testid='abstract-description-input'
-												rows={8}
-												value={stripHtmlTags(abstractData.description || '')}
-												maxLength={
-													countMode === 'word' ? undefined : maxCharacterCount
-												}
-												onChange={(e) => {
-													const value = e.target.value;
-													setDescriptionStats({
-														characters: value.length,
-														words: countWords(value),
-													});
-													form.setFieldValue('description', value);
-													setAbstractData((prev) => ({
-														...prev,
-														description: value,
-													}));
-													setFormData((prev) => ({
-														...prev,
-														description: value,
-													}));
-												}}
-											/>
-											<CountLabel
-												words={descriptionStats.words}
-												characters={descriptionStats.characters}
-												max={maxCharacterCount}
-												mode={countMode}
-											/>
-										</>
-									)}
-								</Form.Item>
-							</Card>
+							{isDescriptionEnabled && (
+								<Card style={{ marginBottom: 16 }}>
+									<Text strong style={{ display: 'block', marginBottom: 8 }}>
+										{sprintf(
+											__('%s Text', 'simplyconf'),
+											getTerm('abstract', 1)
+										)}
+									</Text>
+									<Form.Item
+										name='description'
+										rules={[{ required: true }]}
+										style={{ marginBottom: 0 }}
+									>
+										{useWYSIWYGEditor ? (
+											<>
+												<WYSIWYGEditor
+													value={abstractData.description || ''}
+													placeholder={sprintf(
+														__('Enter %s text...', 'simplyconf'),
+														getTerm('abstract', 1).toLowerCase()
+													)}
+													disabled={isEditingLocked}
+													minHeight={300}
+													maxLength={maxCharacterCount}
+													countMode={countMode}
+													showCharCount={true}
+													onChange={(value) => {
+														const plainText = getPlainTextFromHTML(value);
+														setDescriptionStats({
+															characters: plainText.length,
+															words: getWordCount(value),
+														});
+														form.setFieldValue('description', value);
+														setAbstractData((prev) => ({
+															...prev,
+															description: value,
+														}));
+														setFormData((prev) => ({
+															...prev,
+															description: value,
+														}));
+													}}
+												/>
+												<CountLabel
+													words={descriptionStats.words}
+													characters={descriptionStats.characters}
+													max={maxCharacterCount}
+													mode={countMode}
+												/>
+											</>
+										) : (
+											<>
+												<Input.TextArea
+													data-testid='abstract-description-input'
+													rows={8}
+													value={stripHtmlTags(abstractData.description || '')}
+													maxLength={
+														countMode === 'word' ? undefined : maxCharacterCount
+													}
+													onChange={(e) => {
+														const value = e.target.value;
+														setDescriptionStats({
+															characters: value.length,
+															words: countWords(value),
+														});
+														form.setFieldValue('description', value);
+														setAbstractData((prev) => ({
+															...prev,
+															description: value,
+														}));
+														setFormData((prev) => ({
+															...prev,
+															description: value,
+														}));
+													}}
+												/>
+												<CountLabel
+													words={descriptionStats.words}
+													characters={descriptionStats.characters}
+													max={maxCharacterCount}
+													mode={countMode}
+												/>
+											</>
+										)}
+									</Form.Item>
+								</Card>
+							)}
 
 							{/* Custom fields */}
 							{(customFieldsLoading || customFields.length > 0) && (

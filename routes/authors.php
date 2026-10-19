@@ -301,8 +301,8 @@ class SimplyConf_Author_Routes {
 		// Attempt to auto-link to WordPress user if setting is enabled
 		$user_id = null;
 		$event_id = isset($payload['event_id']) ? intval($payload['event_id']) : simplyconf_get_current_event_id();
-		$auto_link_setting = simplyconf_get_setting('auto_link_authors_to_users', $event_id, 'author');
-		$auto_link_enabled = $auto_link_setting ? intval($auto_link_setting) === 1 : true; // Default to true for backwards compatibility
+		$auto_link_setting = simplyconf_get_setting('auto_link_authors_to_users', $event_id, 'abstract');
+		$auto_link_enabled = null === $auto_link_setting ? true : intval($auto_link_setting) === 1; // Default to true when the setting row is missing
 		
 		if ($auto_link_enabled) {
 			$user    = get_user_by('email', $payload['email']);
@@ -415,8 +415,8 @@ class SimplyConf_Author_Routes {
 			$data['email'] = sanitize_email($payload['email']);
 			// Attempt to auto-link to WordPress user if email changed and setting is enabled
 			$event_id = isset($payload['event_id']) ? intval($payload['event_id']) : simplyconf_get_current_event_id();
-			$auto_link_setting = simplyconf_get_setting('auto_link_authors_to_users', $event_id, 'author');
-			$auto_link_enabled = $auto_link_setting ? intval($auto_link_setting) === 1 : true; // Default to true for backwards compatibility
+			$auto_link_setting = simplyconf_get_setting('auto_link_authors_to_users', $event_id, 'abstract');
+			$auto_link_enabled = null === $auto_link_setting ? true : intval($auto_link_setting) === 1; // Default to true when the setting row is missing
 			
 			if ($auto_link_enabled) {
 				$user            = get_user_by('email', $data['email']);

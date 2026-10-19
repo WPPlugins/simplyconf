@@ -61,6 +61,67 @@ class SimplyConf_Migrations {
             self::sanitize_legacy_abstract_html();
             self::set_migration_version('1.7.0');
         }
+
+        if (version_compare($current_version, '1.8.0', '<')) {
+            self::migrate_auto_link_authors_category();
+            self::set_migration_version('1.8.0');
+        }
+    }
+
+    /**
+     * Migration: Move auto_link_authors_to_users into the 'abstract' category.
+     *
+     * The seed used category 'author', which the settings.category ENUM does
+     * not allow. Non-strict MySQL stored the row with category '' and strict
+     * MySQL dropped the insert, so the Abstract Settings page never found the
+     * row and silently skipped it on save. Re-home existing rows and add the
+     * row to any event that never got one.
+     */
+    private static function migrate_auto_link_authors_category() {
+        global $wpdb;
+
+        if (!class_exists('SimplyConf_DB')) {
+            require_once SIMPLYCONF_PATH . 'inc/database.php';
+        }
+
+        $events_table   = SimplyConf_DB::get_table('events');
+        $settings_table = SimplyConf_DB::get_table('settings');
+
+        $wpdb->query($wpdb->prepare(
+            "UPDATE $settings_table SET category = 'abstract' WHERE name = %s AND category <> 'abstract'",
+            'auto_link_authors_to_users'
+        ));
+
+        $events = $wpdb->get_results("SELECT event_id FROM $events_table");
+
+        if (empty($events)) {
+            return;
+        }
+
+        foreach ($events as $event) {
+            $existing = $wpdb->get_row($wpdb->prepare(
+                "SELECT setting_id FROM $settings_table WHERE event_id = %d AND name = %s",
+                $event->event_id,
+                'auto_link_authors_to_users'
+            ));
+
+            if (!$existing) {
+                $wpdb->insert(
+                    $settings_table,
+                    array(
+                        'event_id'      => $event->event_id,
+                        'category'      => 'abstract',
+                        'name'          => 'auto_link_authors_to_users',
+                        'label'         => 'Auto-Link Authors to WordPress Users',
+                        'type'          => 'boolean',
+                        'value'         => 1,
+                        'default_value' => 1,
+                        'description'   => 'Automatically link authors to WordPress accounts by matching email addresses.',
+                        'order'         => 99,
+                    )
+                );
+            }
+        }
     }
 
     /**

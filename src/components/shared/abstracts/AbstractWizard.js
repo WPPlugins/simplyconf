@@ -88,6 +88,7 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 		settingsLoading,
 		isAttachmentsEnabled,
 		isAuthorsEnabled,
+		isDescriptionEnabled,
 		useWYSIWYGEditor,
 		maxCharacterCount,
 		maxTitleCount,
@@ -283,77 +284,82 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 							mode={countMode}
 						/>
 					</Form.Item>
-					<Form.Item
-						name='description'
-						label={sprintf(__('%s Text', 'simplyconf'), getTerm('abstract', 1))}
-						rules={[{ required: true }]}
-					>
-						{useWYSIWYGEditor ? (
-							<>
-								<WYSIWYGEditor
-									value={abstractData.description || ''}
-									placeholder={sprintf(
-										__('Enter %s text...', 'simplyconf'),
-										getTerm('abstract', 1).toLowerCase()
-									)}
-									disabled={isEditingLocked}
-									minHeight={250}
-									maxLength={maxCharacterCount}
-									countMode={countMode}
-									showCharCount={true}
-									onChange={(value) => {
-										const plainText = getPlainTextFromHTML(value);
-										setDescriptionStats({
-											characters: plainText.length,
-											words: getWordCount(value),
-										});
-										form.setFieldValue('description', value);
-										setAbstractData((prev) => ({
-											...prev,
-											description: value,
-										}));
-										setFormData((prev) => ({ ...prev, description: value }));
-									}}
-								/>
-								<CountLabel
-									words={descriptionStats.words}
-									characters={descriptionStats.characters}
-									max={maxCharacterCount}
-									mode={countMode}
-								/>
-							</>
-						) : (
-							<>
-								<Input.TextArea
-									data-testid='abstract-description-input'
-									rows={6}
-									value={stripHtmlTags(abstractData.description || '')}
-									maxLength={
-										countMode === 'word' ? undefined : maxCharacterCount
-									}
-									onChange={(e) => {
-										const value = e.target.value;
-										setDescriptionStats({
-											characters: value.length,
-											words: countWords(value),
-										});
-										form.setFieldValue('description', value);
-										setAbstractData((prev) => ({
-											...prev,
-											description: value,
-										}));
-										setFormData((prev) => ({ ...prev, description: value }));
-									}}
-								/>
-								<CountLabel
-									words={descriptionStats.words}
-									characters={descriptionStats.characters}
-									max={maxCharacterCount}
-									mode={countMode}
-								/>
-							</>
-						)}
-					</Form.Item>
+					{isDescriptionEnabled && (
+						<Form.Item
+							name='description'
+							label={sprintf(
+								__('%s Text', 'simplyconf'),
+								getTerm('abstract', 1)
+							)}
+							rules={[{ required: true }]}
+						>
+							{useWYSIWYGEditor ? (
+								<>
+									<WYSIWYGEditor
+										value={abstractData.description || ''}
+										placeholder={sprintf(
+											__('Enter %s text...', 'simplyconf'),
+											getTerm('abstract', 1).toLowerCase()
+										)}
+										disabled={isEditingLocked}
+										minHeight={250}
+										maxLength={maxCharacterCount}
+										countMode={countMode}
+										showCharCount={true}
+										onChange={(value) => {
+											const plainText = getPlainTextFromHTML(value);
+											setDescriptionStats({
+												characters: plainText.length,
+												words: getWordCount(value),
+											});
+											form.setFieldValue('description', value);
+											setAbstractData((prev) => ({
+												...prev,
+												description: value,
+											}));
+											setFormData((prev) => ({ ...prev, description: value }));
+										}}
+									/>
+									<CountLabel
+										words={descriptionStats.words}
+										characters={descriptionStats.characters}
+										max={maxCharacterCount}
+										mode={countMode}
+									/>
+								</>
+							) : (
+								<>
+									<Input.TextArea
+										data-testid='abstract-description-input'
+										rows={6}
+										value={stripHtmlTags(abstractData.description || '')}
+										maxLength={
+											countMode === 'word' ? undefined : maxCharacterCount
+										}
+										onChange={(e) => {
+											const value = e.target.value;
+											setDescriptionStats({
+												characters: value.length,
+												words: countWords(value),
+											});
+											form.setFieldValue('description', value);
+											setAbstractData((prev) => ({
+												...prev,
+												description: value,
+											}));
+											setFormData((prev) => ({ ...prev, description: value }));
+										}}
+									/>
+									<CountLabel
+										words={descriptionStats.words}
+										characters={descriptionStats.characters}
+										max={maxCharacterCount}
+										mode={countMode}
+									/>
+								</>
+							)}
+						</Form.Item>
+					)}
 					<div style={{ textAlign: 'right', marginTop: 16 }}>
 						<Space>
 							<Button onClick={() => setCurrent(0)} style={{ marginRight: 8 }}>

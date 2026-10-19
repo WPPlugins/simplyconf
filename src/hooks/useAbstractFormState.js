@@ -126,6 +126,14 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 	const showAuthor = useSelector((state) =>
 		getSettingByNameAndCategory(state, 'abstract', 'show_author', globalEventId)
 	);
+	const showDescription = useSelector((state) =>
+		getSettingByNameAndCategory(
+			state,
+			'abstract',
+			'show_description',
+			globalEventId
+		)
+	);
 	const editorMedia = useSelector((state) =>
 		getSettingByNameAndCategory(
 			state,
@@ -220,6 +228,13 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 		if (settingsLoading) return true;
 		return getBooleanSetting(showAuthor, false);
 	}, [settingsLoading, showAuthor]);
+
+	// On unless the event has switched it off; events created before the
+	// setting existed have no row and keep the abstract text.
+	const isDescriptionEnabled = useMemo(() => {
+		if (settingsLoading || !showDescription) return true;
+		return getBooleanSetting(showDescription, false);
+	}, [settingsLoading, showDescription]);
 
 	const useWYSIWYGEditor = useMemo(() => {
 		if (settingsLoading) return false;
@@ -613,7 +628,12 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 			}
 		}
 
-		if (!abstractData.description || abstractData.description.trim() === '') {
+		if (!isDescriptionEnabled) {
+			// Abstract text is switched off for this event; nothing to check.
+		} else if (
+			!abstractData.description ||
+			abstractData.description.trim() === ''
+		) {
 			errors.push(
 				sprintf(__('%s text is required', 'simplyconf'), getTerm('abstract', 1))
 			);
@@ -1071,6 +1091,7 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 		isAttachmentsEnabled,
 		isAttachmentsRequired,
 		isAuthorsEnabled,
+		isDescriptionEnabled,
 		useWYSIWYGEditor,
 		maxCharacterCount,
 		maxTitleCount,

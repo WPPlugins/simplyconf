@@ -456,10 +456,6 @@ const AbstractsSettings = () => {
 		(state) => state.settings.settings.abstract || [],
 		shallowEqual
 	);
-	const authorSettings = useSelector(
-		(state) => state.settings.settings.author || [],
-		shallowEqual
-	);
 	const isLoading = useSelector((state) => state.settings.isLoading);
 
 	const eventId = useSelector((state) => state.events.globalId);
@@ -494,7 +490,7 @@ const AbstractsSettings = () => {
 
 	// Set form values when settings load
 	useEffect(() => {
-		if (settings.length > 0 || authorSettings.length > 0) {
+		if (settings.length > 0) {
 			// Process abstract settings
 			const processedSettings = {};
 			settings.forEach((setting) => {
@@ -518,21 +514,9 @@ const AbstractsSettings = () => {
 				processedSettings[setting.name] = value;
 			});
 
-			// Process author settings
-			authorSettings.forEach((setting) => {
-				let value = setting.value;
-				// Handle different data types
-				if (setting.type === 'boolean') {
-					value = Number.parseInt(value, 10) === 1;
-				} else if (setting.type === 'number') {
-					value = Number.parseInt(value, 10) || 0;
-				}
-				processedSettings[setting.name] = value;
-			});
-
 			form.setFieldsValue(processedSettings);
 		}
-	}, [settings, authorSettings, form]);
+	}, [settings, form]);
 
 	const handleSave = async (values) => {
 		setSaving(true);
@@ -542,11 +526,7 @@ const AbstractsSettings = () => {
 			const updates = [];
 
 			for (const [settingName, value] of Object.entries(values)) {
-				// Check both abstract and author settings
-				let setting = settings.find((s) => s.name === settingName);
-				if (!setting) {
-					setting = authorSettings.find((s) => s.name === settingName);
-				}
+				const setting = settings.find((s) => s.name === settingName);
 
 				if (setting) {
 					// Convert values for database storage
