@@ -57,6 +57,59 @@ export const useRegistrationEnabled = () => {
 };
 
 /**
+ * The "Login Redirect URL" user setting: the page users go to after signing
+ * in. Empty means stay on the SimplyConf dashboard.
+ */
+export const useLoginRedirect = () => {
+	const userSettings = useUserSettings();
+	const value = userSettings.login_redirect?.value;
+	return typeof value === 'string' ? value : '';
+};
+
+// The seeded default. It always meant "the dashboard in the app", so it keeps
+// that meaning even on sites whose SimplyConf page is not at /dashboard/.
+const DEFAULT_LOGIN_REDIRECTS = ['dashboard', '/dashboard', '/dashboard/'];
+
+/**
+ * Work out where to send a user after login.
+ *
+ * @param {string} setting The Login Redirect URL setting (a path or full URL).
+ * @param {Location} [current] The current location.
+ * @returns {{ url: string } | { route: string }} A page to load, or a route
+ *   inside this SimplyConf page.
+ */
+export const resolveLoginRedirect = (setting, current = window.location) => {
+	const value = (setting || '').trim();
+	if (!value || DEFAULT_LOGIN_REDIRECTS.includes(value)) {
+		return { route: '/dashboard' };
+	}
+
+	let target;
+	try {
+		target = new URL(value, current.origin);
+	} catch {
+		return { route: '/dashboard' };
+	}
+	if (target.protocol !== 'https:' && target.protocol !== 'http:') {
+		return { route: '/dashboard' };
+	}
+
+	// The same page this login form is on: stay in the app instead of
+	// reloading it. A hash (e.g. "#/profile") picks the route.
+	const trim = (path) => path.replace(/\/+$/, '');
+	const samePage =
+		target.origin === current.origin &&
+		trim(target.pathname) === trim(current.pathname) &&
+		target.search === current.search;
+	if (samePage) {
+		const route = target.hash.replace(/^#/, '');
+		return { route: route ? `/${route.replace(/^\//, '')}` : '/dashboard' };
+	}
+
+	return { url: target.href };
+};
+
+/**
  * Get password requirements - tries public API first, then falls back to defaults
  */
 export const usePasswordRequirements = () => {

@@ -9,6 +9,8 @@ import {
 } from '@state/authSlice';
 import { showSuccess } from '@utils/feedback';
 import {
+	resolveLoginRedirect,
+	useLoginRedirect,
 	useRegistrationEnabled,
 	useSmartUserSettings,
 } from '@utils/userSettings';
@@ -26,6 +28,7 @@ const Login = ({ onLogin }) => {
 	const dispatch = useDispatch();
 	const navigate = useNavigate();
 	const isRegistrationEnabled = useRegistrationEnabled();
+	const loginRedirect = useLoginRedirect();
 	const { executeRecaptcha } = useRecaptcha();
 	const { isLoading, hasError, errorMessage, successMessage, progress } =
 		useSelector((state) => state.auth);
@@ -70,14 +73,25 @@ const Login = ({ onLogin }) => {
 		const res = await dispatch(login({ ...values, recaptcha_token }));
 		if (res.meta.requestStatus === 'fulfilled' && res.payload.success) {
 			showSuccess(__('Login successful!', 'simplyconf'));
+			// Login Redirect URL names another page: load it. A full page load
+			// also gives the new session a fresh REST nonce, which is what the
+			// host's onLogin reload is for, so skip that.
+			const target = resolveLoginRedirect(loginRedirect);
+			if (target.url) {
+				window.location.assign(target.url);
+				return;
+			}
+			// A route on this page: set it before onLogin, which may reload.
+			if (target.route !== '/dashboard') {
+				navigate(target.route);
+			}
 			// Trigger session check BEFORE navigation to ensure authentication state is ready
 			if (onLogin) {
 				await onLogin();
 			}
 			// Small delay to ensure state updates have propagated
 			await new Promise((resolve) => setTimeout(resolve, 100));
-			// Navigate to dashboard after session check completes
-			navigate('/dashboard');
+			navigate(target.route);
 		} else {
 			// Error is already handled by Redux state and displayed in UI
 		}

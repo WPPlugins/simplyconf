@@ -3,7 +3,7 @@ Contributors: kevonadonis
 Tags: conference, academic, abstracts, peer-review, submissions
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.0.13
+Stable tag: 1.0.14
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -107,6 +107,11 @@ Yes. Visit [simplyconf.com](https://simplyconf.com) for the managed hosted versi
 4. Export options for CSV, PDF abstract books, and conference programs
 
 == Changelog ==
+
+= 1.0.14 - 2026-10-20 =
+* Fix - After creating an account from the "Create one" link, the page stayed on the finished sign-up form. New users are now taken to the login screen.
+* Fix - The "Login Redirect URL" setting under Users > Settings had no effect; users always went to the dashboard after signing in. Enter a page, such as /members/ or a full URL, and users now go there after signing in. Leave it empty, or set to /dashboard, to keep them on the SimplyConf dashboard.
+* Fix - "Back to Login" on the sign-up page did nothing on pages using the [simplyconf_register] shortcode.
 
 = 1.0.13 - 2026-10-19 =
 * Fix - Switching off "Enable Abstract Text" did not remove the abstract text from the submission form; it stayed on screen and required. It is now hidden in both the single-page form and the step-by-step form.

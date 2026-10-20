@@ -55,6 +55,11 @@ const Register = ({ onRegistrationComplete, onBackToLogin }) => {
 	const dispatch = useDispatch();
 	const { getTerm } = useTerminology();
 	const navigate = useNavigate();
+
+	// The host decides where "login" is (another form, page or route); without
+	// one, use the dashboard's login route.
+	const backToLogin = () =>
+		onBackToLogin ? onBackToLogin() : navigate('/login');
 	const { executeRecaptcha } = useRecaptcha();
 	const { isLoading, progress } = useSelector((state) => state.auth);
 	const eventId = useSelector((state) => state.events.globalId);
@@ -383,7 +388,7 @@ const Register = ({ onRegistrationComplete, onBackToLogin }) => {
 
 						<Form.Item style={{ marginTop: 32 }}>
 							<Space style={{ width: '100%', justifyContent: 'space-between' }}>
-								<Button onClick={() => navigate('/login')}>
+								<Button onClick={backToLogin}>
 									{__('Back to Login', 'simplyconf')}
 								</Button>
 								<Button
@@ -610,7 +615,7 @@ const Register = ({ onRegistrationComplete, onBackToLogin }) => {
 						'simplyconf'
 					)}
 				</Paragraph>
-				<Button type='primary' onClick={() => navigate('/login')}>
+				<Button type='primary' onClick={backToLogin}>
 					{__('Back to Login', 'simplyconf')}
 				</Button>
 			</Card>
@@ -656,9 +661,7 @@ Register.propTypes = {
 	onBackToLogin: PropTypes.func,
 };
 
-Register.defaultProps = {
-	onRegistrationComplete: () => {},
-	onBackToLogin: () => {},
-};
+// No defaults: without handlers (the standalone register route) Register
+// falls back to the dashboard's login route.
 
 export default Register;

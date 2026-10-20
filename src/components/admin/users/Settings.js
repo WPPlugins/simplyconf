@@ -149,7 +149,7 @@ const RegistrationSettingsPanel = () => (
 								<div>
 									<Text type='secondary' style={{ fontSize: '12px' }}>
 										{__(
-											'URL where users are redirected after successful login',
+											'Page users go to after signing in, as a path or full URL. Leave empty to stay on the SimplyConf dashboard.',
 											'simplyconf'
 										)}
 									</Text>
@@ -159,7 +159,10 @@ const RegistrationSettingsPanel = () => (
 						<Col style={{ minWidth: '200px' }}>
 							<Form.Item name='login_redirect' style={{ marginBottom: 0 }}>
 								<Input
-									placeholder={__('e.g., /dashboard or /profile', 'simplyconf')}
+									placeholder={__(
+										'e.g., /members/ or https://example.com/welcome/',
+										'simplyconf'
+									)}
 								/>
 							</Form.Item>
 						</Col>
