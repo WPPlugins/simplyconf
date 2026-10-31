@@ -9,6 +9,7 @@ class SimplyConf_Frontend_Dashboard {
 		add_shortcode('simplyconf', array( $this, 'simplyconf_dashboard_shortcode' ));
 		add_shortcode('simplyconf_register', array( $this, 'simplyconf_register_shortcode' ));
 		add_shortcode('simplyconf_login', array( $this, 'simplyconf_login_shortcode' ));
+		add_shortcode('simplyconf_registration', array( $this, 'simplyconf_registration_shortcode' ));
 
 		// Add filters early to catch title rendering - template_redirect fires before template loads
 		add_action('template_redirect', array( $this, 'maybe_hide_title' ));
@@ -240,7 +241,15 @@ class SimplyConf_Frontend_Dashboard {
 			)
 		);
 
-		// Enqueue addon scripts that have frontend support
+		$this->enqueue_addon_scripts();
+
+		return '<div class="wrap"><div id="simplyconf-dashboard"></div></div>';
+	}
+
+	/**
+	 * Enqueue the bundles of add-ons that have frontend support.
+	 */
+	private function enqueue_addon_scripts() {
 		$addons = simplyconf_get_addons();
 		foreach ($addons as $slug => $addon) {
 			if ( ! empty($addon['has_frontend']) && ! empty($addon['js_bundle'])) {
@@ -258,8 +267,71 @@ class SimplyConf_Frontend_Dashboard {
 				}
 			}
 		}
+	}
 
-		return '<div class="wrap"><div id="simplyconf-dashboard"></div></div>';
+	/**
+	 * Render the sign-up and checkout for one registration type.
+	 *
+	 * Visitors sign in or create an account first, then register with the
+	 * type already chosen. The type decides the event.
+	 *
+	 * @param int $type_id Registration type ID (Payments add-on).
+	 * @return string HTML output.
+	 */
+	public function render_registration( $type_id ) {
+		if ( ! function_exists('simplyconf_payments_get_registration_type')) {
+			return $this->shortcode_notice(
+				__('This registration form needs the SimplyConf Payments add-on.', 'simplyconf')
+			);
+		}
+
+		$type = $type_id ? simplyconf_payments_get_registration_type($type_id) : null;
+		if ( ! $type || ! $type['is_active']) {
+			return $this->shortcode_notice(
+				current_user_can('manage_options')
+					/* translators: %d: registration type ID */
+					? sprintf(__('SimplyConf: there is no active registration type with ID %d. Check the type attribute of [simplyconf_registration].', 'simplyconf'), $type_id)
+					: __('Registration is not available at the moment.', 'simplyconf')
+			);
+		}
+
+		$event_id = (int) $type['event_id'];
+
+		$this->enqueue_frontend_assets();
+
+		// reCAPTCHA is site-wide for sign-in: on if any event enables it, so a
+		// page for an event with captcha off cannot be used to bypass another
+		// event's protection. See simplyconf_captcha_config().
+		$captcha            = simplyconf_captcha_config( $event_id );
+		$recaptcha_site_key = $captcha ? $captcha['site_key'] : '';
+
+		wp_localize_script(
+			'simplyconf',
+			'simplyconf',
+			array(
+				'apiUrl'             => home_url('/wp-json/simplyconf/v1'),
+				'nonce'              => wp_create_nonce('wp_rest'),
+				'isLoggedIn'         => is_user_logged_in(),
+				'eventId'            => $event_id,
+				'registrationTypeId' => (int) $type['id'],
+				'addons'             => simplyconf_get_addons(),
+				'recaptchaSiteKey'   => $recaptcha_site_key,
+			)
+		);
+
+		$this->enqueue_addon_scripts();
+
+		return '<div class="wrap"><div id="simplyconf-registration"></div></div>';
+	}
+
+	/**
+	 * A short message shown in place of a SimplyConf form.
+	 *
+	 * @param string $message Message text.
+	 * @return string HTML output.
+	 */
+	private function shortcode_notice( $message ) {
+		return '<p class="simplyconf-notice">' . esc_html($message) . '</p>';
 	}
 
 	/**
@@ -349,6 +421,15 @@ class SimplyConf_Frontend_Dashboard {
 		$a = shortcode_atts(array( 'event_id' => 1 ), $atts);
 
 		return $this->render_register(intval($a['event_id']));
+	}
+
+	/**
+	 * Registration type shortcode handler: [simplyconf_registration type="12"]
+	 */
+	public function simplyconf_registration_shortcode( $atts ) {
+		$a = shortcode_atts(array( 'type' => 0 ), $atts);
+
+		return $this->render_registration(intval($a['type']));
 	}
 
 	/**

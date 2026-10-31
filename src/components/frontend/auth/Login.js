@@ -24,7 +24,7 @@ import Register from './Register';
 
 const { Title, Paragraph, Text } = Typography;
 
-const Login = ({ onLogin }) => {
+const Login = ({ onLogin, followLoginRedirect = true }) => {
 	const dispatch = useDispatch();
 	const navigate = useNavigate();
 	const isRegistrationEnabled = useRegistrationEnabled();
@@ -73,6 +73,12 @@ const Login = ({ onLogin }) => {
 		const res = await dispatch(login({ ...values, recaptcha_token }));
 		if (res.meta.requestStatus === 'fulfilled' && res.payload.success) {
 			showSuccess(__('Login successful!', 'simplyconf'));
+			// A host that keeps the user on its own page (the registration
+			// shortcode) handles the rest itself.
+			if (!followLoginRedirect && onLogin) {
+				await onLogin();
+				return;
+			}
 			// Login Redirect URL names another page: load it. A full page load
 			// also gives the new session a fresh REST nonce, which is what the
 			// host's onLogin reload is for, so skip that.
@@ -416,6 +422,7 @@ const Login = ({ onLogin }) => {
 
 Login.propTypes = {
 	onLogin: PropTypes.func,
+	followLoginRedirect: PropTypes.bool,
 };
 
 export default Login;

@@ -200,8 +200,8 @@ class SimplyConf_Event_Routes {
 		$payload = $req->get_json_params();
 		$id      = intval($req->get_param('id'));
 
-		$event_count = $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$this->events_tbl} WHERE event_id = %d", $id));
-		if ( ! $event_count) {
+		$old_event = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$this->events_tbl} WHERE event_id = %d", $id));
+		if ( ! $old_event) {
 			return new WP_Error('invalid_event_id', 'Could not locate event id', array( 'status' => 404 ));
 		}
 
@@ -250,6 +250,15 @@ class SimplyConf_Event_Routes {
 
 		$wpdb->update($this->events_tbl, $data, array( 'event_id' => $id ));
 		$event = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$this->events_tbl} WHERE event_id = %d", $id));
+
+		/**
+		 * Fires after an event is edited.
+		 *
+		 * @param object $event     The event row after the edit.
+		 * @param object $old_event The event row before the edit.
+		 */
+		do_action('simplyconf_event_updated', $event, $old_event);
+
 		return rest_ensure_response($event);
 	}
 

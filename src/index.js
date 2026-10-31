@@ -209,6 +209,7 @@ const UserReviews = createAddonComponent(
 import Login from '@components/frontend/auth/Login';
 import UserProfile from '@components/frontend/auth/Profile';
 import Register from '@components/frontend/auth/Register';
+import RegistrationShortcode from '@components/frontend/registration/RegistrationShortcode';
 // shared components
 import AbstractSubmission from '@components/shared/abstracts/AbstractSubmission';
 import AbstractView from '@components/shared/abstracts/AbstractView';
@@ -338,6 +339,9 @@ document.addEventListener('DOMContentLoaded', () => {
 	const adminElement = document.getElementById('simplyconf-admin');
 	const dashboardElement = document.getElementById('simplyconf-dashboard');
 	const loginElement = document.getElementById('simplyconf-login');
+	const registrationElement = document.getElementById(
+		'simplyconf-registration'
+	);
 
 	// Fetch appearance settings and apply theme
 	const initializeTheme = async () => {
@@ -816,6 +820,37 @@ document.addEventListener('DOMContentLoaded', () => {
 												/>
 											}
 										/>
+									</Routes>
+								</HashRouter>
+							</ErrorBoundary>
+						</ThemeProvider>
+					</PersistGate>
+				</Provider>
+			);
+		});
+	}
+
+	if (registrationElement) {
+		const root = createRoot(registrationElement);
+
+		initializeTheme().then(() => {
+			root.render(
+				<Provider store={store}>
+					<PersistGate loading={null} persistor={persistor}>
+						<ThemeProvider>
+							<ErrorBoundary>
+								<HashRouter
+									hashType='noslash'
+									future={{
+										v7_startTransition: true,
+										v7_relativeSplatPath: true,
+									}}
+								>
+									<Routes>
+										{/* "Create one" on the sign-in form; when done, Register
+										    returns to /login, which shows the sign-in again. */}
+										<Route path='register' element={<Register />} />
+										<Route path='*' element={<RegistrationShortcode />} />
 									</Routes>
 								</HashRouter>
 							</ErrorBoundary>
