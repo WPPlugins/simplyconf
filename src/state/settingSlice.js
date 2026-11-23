@@ -20,6 +20,9 @@ const initialState = {
 	settingIds: [],
 	terminology: {}, // Terminology overrides for entities
 	isLoading: false,
+	// Event whose settings are currently in `settings` (null until the first
+	// load). Lets forms tell "first load" apart from a background refetch.
+	loadedEventId: null,
 	hasError: false,
 	errorMessage: '',
 };
@@ -156,6 +159,7 @@ const settingsSlice = createSlice({
 				}
 
 				state.settingIds = action.payload.normalized?.result || [];
+				state.loadedEventId = Number.parseInt(action.meta.arg, 10) || null;
 				state.isLoading = false;
 				state.hasError = false;
 				state.errorMessage = '';

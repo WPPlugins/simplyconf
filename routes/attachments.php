@@ -300,6 +300,11 @@ class SimplyConf_Attachment_Routes {
 			return new WP_Error('file_too_large', 'File size exceeds limit', array( 'status' => 400 ));
 		}
 
+		$event_limit_error = $this->check_event_attachment_limits( $file, $entity_type, $entity_id, $file_purpose );
+		if ( is_wp_error( $event_limit_error ) ) {
+			return $event_limit_error;
+		}
+
 		// Handle WordPress file upload
 		if ( ! function_exists('wp_handle_upload')) {
 			require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -531,6 +536,88 @@ class SimplyConf_Attachment_Routes {
 				'mov'  => 'video/quicktime',
 			)
 		);
+	}
+
+	/**
+	 * Enforce the event's own attachment settings (Upload Limit, Maximum File
+	 * Size, Allowed File Types) on submission documents. The submission form
+	 * checks these too, but only in the browser.
+	 *
+	 * Applies to abstract documents uploaded by non-admins. Custom-field file
+	 * uploads are separate (they have their own field settings) and neither
+	 * count toward nor are limited by these settings. An event without a given
+	 * setting keeps the global limits.
+	 *
+	 * @return true|WP_Error
+	 */
+	private function check_event_attachment_limits( $file, $entity_type, $entity_id, $file_purpose ) {
+		global $wpdb;
+
+		if ( 'abstract' !== $entity_type || 'custom_field' === $file_purpose || current_user_can( 'manage_options' ) ) {
+			return true;
+		}
+
+		$abstracts_tbl = SimplyConf_DB::get_table( 'abstracts' );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name from SimplyConf_DB::get_table().
+		$event_id = (int) $wpdb->get_var( $wpdb->prepare( "SELECT event_id FROM {$abstracts_tbl} WHERE abstract_id = %d", $entity_id ) );
+		if ( $event_id <= 0 ) {
+			return true;
+		}
+
+		// Maximum file size (MB). Never above the global cap.
+		$max_mb = (int) simplyconf_get_setting( 'max_attach_size', $event_id, 'abstract' );
+		if ( $max_mb > 0 && $file['size'] > min( $max_mb * 1024 * 1024, $this->get_max_file_size() ) ) {
+			return new WP_Error(
+				'file_too_large',
+				sprintf( 'File size exceeds the %d MB limit for this event', $max_mb ),
+				array( 'status' => 400 )
+			);
+		}
+
+		// Allowed file types, stored as a JSON list of groups (pdf, doc, ...).
+		$allowed_raw = simplyconf_get_setting( 'allowed_file_types', $event_id, 'abstract' );
+		$allowed     = is_string( $allowed_raw ) ? json_decode( $allowed_raw, true ) : null;
+		if ( is_array( $allowed ) && ! empty( $allowed ) ) {
+			$groups     = array(
+				'pdf' => array( 'pdf' ),
+				'doc' => array( 'doc', 'docx' ),
+				'ppt' => array( 'ppt', 'pptx' ),
+				'xls' => array( 'xls', 'xlsx' ),
+				'jpg' => array( 'jpg', 'jpeg' ),
+				'png' => array( 'png' ),
+			);
+			$extensions = array();
+			foreach ( $allowed as $group ) {
+				if ( is_string( $group ) && isset( $groups[ $group ] ) ) {
+					$extensions = array_merge( $extensions, $groups[ $group ] );
+				}
+			}
+			$file_ext = strtolower( pathinfo( $file['name'], PATHINFO_EXTENSION ) );
+			if ( ! empty( $extensions ) && ! in_array( $file_ext, $extensions, true ) ) {
+				return new WP_Error( 'invalid_file_type', 'File type not allowed for this event', array( 'status' => 400 ) );
+			}
+		}
+
+		// Upload limit: number of documents per submission.
+		$limit = (int) simplyconf_get_setting( 'upload_limit', $event_id, 'abstract' );
+		if ( $limit > 0 ) {
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is a class property.
+			$existing = (int) $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT COUNT(*) FROM {$this->attachments_tbl} WHERE entity_type = 'abstract' AND entity_id = %d AND ( file_purpose IS NULL OR file_purpose <> 'custom_field' )",
+					$entity_id
+				)
+			);
+			if ( $existing >= $limit ) {
+				return new WP_Error(
+					'upload_limit_reached',
+					sprintf( 'This event allows at most %d files per submission', $limit ),
+					array( 'status' => 400 )
+				);
+			}
+		}
+
+		return true;
 	}
 
 	private function get_max_file_size() {

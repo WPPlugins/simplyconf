@@ -3,7 +3,7 @@ Contributors: kevonadonis
 Tags: conference, academic, abstracts, peer-review, submissions
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -107,6 +107,12 @@ Yes. Visit [simplyconf.com](https://simplyconf.com) for the managed hosted versi
 4. Export options for CSV, PDF abstract books, and conference programs
 
 == Changelog ==
+
+= 1.2.0 - 2026-11-23 =
+* New - Change a submission's status right from its details page.
+* New - Rename invoices in Settings > Terminology (with Payments 1.3.0).
+* Improvement - Submission forms now follow the event's upload settings and submission limit more closely.
+* Fix - Users > Sync Users works again.
 
 = 1.1.0 - 2026-10-31 =
 * New - The [simplyconf_registration type="ID"] shortcode sells one registration type on any page of your site. Visitors sign in or create an account, then register with that type already chosen, without leaving the page. Needs the Payments add-on, version 1.2.0 or later.

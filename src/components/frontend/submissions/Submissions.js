@@ -862,8 +862,11 @@ const Submissions = () => {
 										const maxSubmitLimit = submitLimitSetting?.value
 											? Number.parseInt(submitLimitSetting.value, 10)
 											: 0;
+										// Drafts don't count toward the limit (BUG-F057).
 										const userSubmissionCount = submissions
-											? submissions.length
+											? submissions.filter(
+													(item) => item.status_name !== 'draft'
+												).length
 											: 0;
 
 										if (

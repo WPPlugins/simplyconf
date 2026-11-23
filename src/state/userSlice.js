@@ -79,13 +79,16 @@ export const bulkDeleteUsers = createAsyncThunk(
 	}
 );
 
+// The server answers with the number of WordPress users it added (a plain
+// number), not a list, so reload the event's users afterwards.
 export const syncUsers = createAsyncThunk(
 	'users/sync',
-	async (_, { rejectWithValue }) => {
+	async (_, { dispatch, rejectWithValue }) => {
 		try {
-			const users = await UserService.sync();
-			const normalized = normalize(users, [user]);
-			return normalized;
+			const result = await UserService.sync();
+			const added = Number.parseInt(result?.added ?? result, 10) || 0;
+			await dispatch(getEventUsers());
+			return { added };
 		} catch (error) {
 			return rejectWithValue(error.response?.data?.message || error.message);
 		}
@@ -201,9 +204,7 @@ const userSlice = createSlice({
 			.addCase(syncUsers.pending, (state) => {
 				state.isLoading = true;
 			})
-			.addCase(syncUsers.fulfilled, (state, action) => {
-				state.users = action.payload.entities.users;
-				state.userIds = action.payload.result;
+			.addCase(syncUsers.fulfilled, (state) => {
 				state.isLoading = false;
 				state.hasError = false;
 				state.errorMessage = '';

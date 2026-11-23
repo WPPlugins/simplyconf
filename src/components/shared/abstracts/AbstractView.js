@@ -20,7 +20,11 @@ import { useTerminology } from '@hooks/useTerminology';
 import AttachmentService from '@services/attachments';
 import userService from '@services/users';
 import CustomFieldFileUpload from '@shared/customFields/CustomFieldFileUpload';
-import { exportAbstractPDF, getAbstractById } from '@state/abstractSlice';
+import {
+	exportAbstractPDF,
+	getAbstractById,
+	updateAbstract,
+} from '@state/abstractSlice';
 import {
 	fetchAttachments,
 	selectAttachmentsError,
@@ -46,6 +50,7 @@ import {
 	Empty,
 	FloatButton,
 	Row,
+	Select,
 	Space,
 	Spin,
 	Statistic,
@@ -56,7 +61,7 @@ import {
 } from 'antd';
 import PropTypes from 'prop-types';
 import { isValidElement, useEffect, useMemo, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector, useStore } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { sprintf } from 'sprintf-js';
 
@@ -73,6 +78,7 @@ const SubmissionView = ({
 }) => {
 	const navigate = useNavigate();
 	const dispatch = useDispatch();
+	const store = useStore();
 	// Using feedback utilities
 	const [loading, setLoading] = useState(true);
 	const [submission, setSubmission] = useState(null);
@@ -113,10 +119,14 @@ const SubmissionView = ({
 	// Hide only if blind review is enabled AND user is a reviewer AND user is NOT the submitter
 	const shouldHideAuthorInfo = isBlindReview && isReviewer && !isSubmitter;
 
-	// Add status selectors
+	// Add status selectors. Statuses are fetched for the abstract's own event
+	// (see loadSubmission), so select them by that id, falling back to the
+	// page's event before the submission has loaded.
+	const statusEventId = Number.parseInt(submission?.event_id, 10) || eventId;
 	const statuses = useSelector((state) =>
-		selectStatuses(eventId, 'abstract')(state)
+		selectStatuses(statusEventId, 'abstract')(state)
 	);
+	const [statusUpdating, setStatusUpdating] = useState(false);
 	const statusesLoading = useSelector((state) => state.statuses.isLoading);
 
 	// Add attachment selectors
@@ -144,6 +154,46 @@ const SubmissionView = ({
 		} catch (error) {
 			console.error('Error exporting PDF:', error);
 			showError(__('Failed to export PDF', 'simplyconf'));
+		}
+	};
+
+	// Admin status change from the details header. Uses the same
+	// updateAbstract thunk as the Abstracts list's "Change Status" action, so
+	// the server-side side effects (status-change emails, add-on hooks) are
+	// identical, and the thunk refreshes the list in Redux.
+	const handleStatusChange = async (newStatus) => {
+		if (!submission || !newStatus) {
+			return;
+		}
+		if (String(newStatus) === String(submission.status)) {
+			return;
+		}
+		setStatusUpdating(true);
+		try {
+			await dispatch(
+				updateAbstract({
+					absId: submission.abstract_id,
+					payload: { status: newStatus },
+				})
+			).unwrap();
+			// Re-read the record so the joined status label/colour are current.
+			const refreshed = await dispatch(
+				getAbstractById(submission.abstract_id)
+			).unwrap();
+			setSubmission((prev) => ({
+				...prev,
+				status: refreshed?.status ?? newStatus,
+				status_name: refreshed?.status_name,
+				status_label: refreshed?.status_label,
+				status_color: refreshed?.status_color,
+				modified: refreshed?.modified ?? prev.modified,
+			}));
+			showSuccess(__('Status updated successfully', 'simplyconf'));
+		} catch (error) {
+			console.error('Error updating status:', error);
+			showError(__('Failed to update status', 'simplyconf'));
+		} finally {
+			setStatusUpdating(false);
 		}
 	};
 
@@ -237,8 +287,14 @@ const SubmissionView = ({
 				dispatch(getEvents());
 				dispatch(fetchStatuses({ eventId: absEventId, type: 'abstract' }));
 
-				// Fetch settings (including blind_review)
-				await dispatch(getSettings(absEventId));
+				// Fetch settings (including blind_review), unless this event's
+				// settings are already loaded: inside the submission wizard a
+				// refetch here is redundant and used to make steps flicker in
+				// and out (BUG-F048). Settings saves refetch on their own.
+				const { loadedEventId } = store.getState().settings;
+				if (loadedEventId !== absEventId) {
+					await dispatch(getSettings(absEventId));
+				}
 
 				// Fetch attachments for this abstract
 				dispatch(
@@ -264,7 +320,7 @@ const SubmissionView = ({
 		if (abstractId) {
 			loadSubmission();
 		}
-	}, [abstractId, dispatch, navigate, eventId, onBack, context]);
+	}, [abstractId, dispatch, navigate, eventId, onBack, context, store]);
 
 	// Helper function to get field label by field_id
 	const getFieldLabel = (fieldId) => {
@@ -706,13 +762,39 @@ const SubmissionView = ({
 									</>
 								)}
 								{showActions && context === 'admin' && (
-									<Button
-										icon={<FilePdfOutlined />}
-										size='large'
-										onClick={handleExportPDF}
-									>
-										{__('Export PDF', 'simplyconf')}
-									</Button>
+									<>
+										<Space size='small'>
+											<Text type='secondary'>
+												{__('Change status:', 'simplyconf')}
+											</Text>
+											<Select
+												data-testid='abstract-view-status-select'
+												aria-label={__('Change status', 'simplyconf')}
+												size='large'
+												style={{ minWidth: 180 }}
+												value={
+													submission.status != null
+														? String(submission.status)
+														: undefined
+												}
+												onChange={handleStatusChange}
+												loading={statusUpdating || statusesLoading}
+												disabled={statusUpdating}
+												placeholder={__('Select a status', 'simplyconf')}
+												options={statuses.map((status) => ({
+													value: String(status.status_id),
+													label: status.label || status.name,
+												}))}
+											/>
+										</Space>
+										<Button
+											icon={<FilePdfOutlined />}
+											size='large'
+											onClick={handleExportPDF}
+										>
+											{__('Export PDF', 'simplyconf')}
+										</Button>
+									</>
 								)}
 							</div>
 						</Col>

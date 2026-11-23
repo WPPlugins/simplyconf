@@ -4,6 +4,7 @@ import {
 	getSettings,
 	updateSettingsBatch,
 } from '@state/settingSlice';
+import { hasAddon } from '@utils/addons';
 import { showError, showSuccess } from '@utils/feedback';
 import { __ } from '@wordpress/i18n';
 import {
@@ -53,7 +54,7 @@ const TerminologySettings = () => {
 		}
 	}, [terminologySetting, form]);
 
-	const entities = [
+	const allEntities = [
 		{
 			key: 'abstract',
 			defaultSingular: __('Abstract', 'simplyconf'),
@@ -103,6 +104,13 @@ const TerminologySettings = () => {
 			description: __('Event participants', 'simplyconf'),
 		},
 		{
+			key: 'invoice',
+			defaultSingular: __('Invoice', 'simplyconf'),
+			defaultPlural: __('Invoices', 'simplyconf'),
+			description: __('Invoices and receipts sent for payments', 'simplyconf'),
+			addon: 'payments',
+		},
+		{
 			key: 'submission',
 			defaultSingular: __('Submission', 'simplyconf'),
 			defaultPlural: __('Submissions', 'simplyconf'),
@@ -116,6 +124,11 @@ const TerminologySettings = () => {
 		},
 	];
 
+	// Terms for an add-on's entities only show while that add-on is active.
+	const entities = allEntities.filter(
+		(entity) => !entity.addon || hasAddon(entity.addon)
+	);
+
 	const handleSave = async (values) => {
 		if (!currentEventId) {
 			console.error('No event selected');
@@ -123,8 +136,20 @@ const TerminologySettings = () => {
 		}
 
 		try {
-			// Convert form values to terminology structure
+			// Convert form values to terminology structure. Start from the saved
+			// terms of entities not shown here (an add-on that is switched off),
+			// so saving the page does not wipe them.
 			const terminology = {};
+			try {
+				const saved = JSON.parse(terminologySetting?.value || '{}');
+				Object.keys(saved || {}).forEach((entityKey) => {
+					if (!entities.some((e) => e.key === entityKey)) {
+						terminology[entityKey] = saved[entityKey];
+					}
+				});
+			} catch (_error) {
+				// Unreadable saved value: the form values below replace it.
+			}
 			Object.keys(values).forEach((entityKey) => {
 				if (values[entityKey]) {
 					terminology[entityKey] = {

@@ -26,7 +26,7 @@ import {
 	Typography,
 } from 'antd';
 import PropTypes from 'prop-types';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useDispatch } from 'react-redux';
 import { sprintf } from 'sprintf-js';
 
@@ -111,6 +111,7 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 	// ── Step definitions ────────────────────────────────────────────────────────
 	const allSteps = [
 		{
+			key: 'event',
 			title: __('Event', 'simplyconf'),
 			content: (
 				<Form
@@ -244,6 +245,7 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 			),
 		},
 		{
+			key: 'info',
 			title: sprintf(__('%s Info', 'simplyconf'), getTerm('abstract', 1)),
 			content: (
 				<Form
@@ -400,6 +402,7 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 			),
 		},
 		{
+			key: 'details',
 			title: __('Additional Details', 'simplyconf'),
 			content: (
 				<Form
@@ -433,7 +436,10 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 					)}
 					<div style={{ textAlign: 'right', marginTop: 16 }}>
 						<Space>
-							<Button onClick={() => setCurrent(1)} style={{ marginRight: 8 }}>
+							<Button
+								onClick={() => setCurrent(current - 1)}
+								style={{ marginRight: 8 }}
+							>
 								{__('Back', 'simplyconf')}
 							</Button>
 							{(!isEdit || isDraftMode) && (
@@ -477,6 +483,7 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 			),
 		},
 		{
+			key: 'authors',
 			title: getTerm('author', 2),
 			content: (
 				<div>
@@ -531,6 +538,7 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 			),
 		},
 		{
+			key: 'attachments',
 			title: __('Attachments', 'simplyconf'),
 			content: (
 				<DocumentsStep
@@ -538,6 +546,7 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 					draftAbstractId={Number.parseInt(draftAbstractId, 10)}
 					ensureDraft={ensureDraft}
 					abstractData={abstractData}
+					eventId={globalEventId}
 					isEdit={isEdit}
 					onBack={() => setCurrent(current - 1)}
 					onNext={() => setCurrent(current + 1)}
@@ -546,6 +555,7 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 			),
 		},
 		{
+			key: 'review',
 			title: getTerm('review', 1),
 			content: (
 				<div>
@@ -632,19 +642,34 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 	];
 
 	// ── Filter steps based on settings ─────────────────────────────────────────
-	const steps = allSteps.filter((_step, index) => {
-		if (index === 0 && isEventPreSelected) return false;
-		if (index === 3 && !isAuthorsEnabled) return false;
-		if (index === 4 && !isAttachmentsEnabled) return false;
+	const steps = allSteps.filter((step) => {
+		if (step.key === 'event' && isEventPreSelected) return false;
+		if (step.key === 'authors' && !isAuthorsEnabled) return false;
+		if (step.key === 'attachments' && !isAttachmentsEnabled) return false;
 		return true;
 	});
 
-	// Clamp current to valid range if steps array shrinks
+	// Keep the user on the same step (by identity, not position) if the set of
+	// visible steps changes under them, e.g. when settings arrive. Without this
+	// a step appearing earlier in the list shifts every index and silently
+	// swaps the screen the user is on (BUG-F048).
+	const stepSignature = steps.map((step) => step.key).join('|');
+	const committedStepRef = useRef({ signature: stepSignature, key: null });
+	let activeIndex = Math.min(current, Math.max(steps.length - 1, 0));
+	if (committedStepRef.current.signature !== stepSignature) {
+		const keptIndex = steps.findIndex(
+			(step) => step.key === committedStepRef.current.key
+		);
+		if (keptIndex >= 0) activeIndex = keptIndex;
+	}
+	const activeKey = steps[activeIndex]?.key ?? null;
+
 	useEffect(() => {
-		if (steps.length > 0 && current >= steps.length) {
-			setCurrent(steps.length - 1);
+		committedStepRef.current = { signature: stepSignature, key: activeKey };
+		if (steps.length > 0 && activeIndex !== current) {
+			setCurrent(activeIndex);
 		}
-	}, [steps.length, current]);
+	}, [stepSignature, activeKey, activeIndex, current, steps.length]);
 
 	// ── Page header helpers ─────────────────────────────────────────────────────
 	const renderHeader = () => (
@@ -746,23 +771,23 @@ const AbstractWizard = ({ abstractId: propAbstractId }) => {
 					)}
 
 					<Steps
-						current={current}
+						current={activeIndex}
 						onChange={handleStepChange}
 						type={isEdit ? 'navigation' : 'default'}
 						style={{ cursor: isEdit ? 'pointer' : 'default' }}
 					>
 						{steps.map((item, index) => (
 							<Step
-								key={item.title}
+								key={item.key}
 								title={item.title}
 								style={{
 									cursor: isEdit ? 'pointer' : 'default',
-									opacity: isEdit ? 1 : index <= current ? 1 : 0.5,
+									opacity: isEdit ? 1 : index <= activeIndex ? 1 : 0.5,
 								}}
 							/>
 						))}
 					</Steps>
-					<div style={{ marginTop: 32 }}>{steps[current]?.content}</div>
+					<div style={{ marginTop: 32 }}>{steps[activeIndex]?.content}</div>
 				</div>
 			</div>
 		</div>

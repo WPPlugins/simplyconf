@@ -360,6 +360,7 @@ const AbstractSinglePage = ({ abstractId: propAbstractId }) => {
 										draftAbstractId={Number.parseInt(draftAbstractId, 10)}
 										ensureDraft={ensureDraft}
 										abstractData={abstractData}
+										eventId={globalEventId}
 										isEdit={isEdit}
 										disabled={isEditingLocked}
 										/* no onBack/onNext — single page has no steps */

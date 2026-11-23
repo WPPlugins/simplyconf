@@ -103,19 +103,21 @@ function simplyconf_get_term( $entity, $count = 1, $event_id = null ) {
 		$event_id = simplyconf_get_current_event_id();
 	}
 
-	// Get terminology settings from database
+	// Get terminology settings from database. The Terminology settings page
+	// saves them in the 'event' category.
 	$settings_tbl = SimplyConf_DB::get_table('settings');
 	$terminology  = $wpdb->get_var(
 		$wpdb->prepare(
-			"SELECT value FROM $settings_tbl WHERE event_id = %d AND category = 'general' AND name = 'terminology'",
+			"SELECT value FROM $settings_tbl WHERE event_id = %d AND category = 'event' AND name = 'terminology'",
 			$event_id
 		)
 	);
 
 	if ($terminology) {
 		$terminology = json_decode($terminology, true);
-		if (isset($terminology[ $entity ])) {
-			return $count === 1 ? $terminology[ $entity ]['singular'] : $terminology[ $entity ]['plural'];
+		$form        = 1 === (int) $count ? 'singular' : 'plural';
+		if (is_array($terminology) && ! empty($terminology[ $entity ][ $form ])) {
+			return $terminology[ $entity ][ $form ];
 		}
 	}
 
@@ -130,10 +132,11 @@ function simplyconf_get_term( $entity, $count = 1, $event_id = null ) {
 		'submission'   => array( __('Submission', 'simplyconf'), __('Submissions', 'simplyconf') ),
 		'registration' => array( __('Registration', 'simplyconf'), __('Registrations', 'simplyconf') ),
 		'attendee'     => array( __('Attendee', 'simplyconf'), __('Attendees', 'simplyconf') ),
+		'invoice'      => array( __('Invoice', 'simplyconf'), __('Invoices', 'simplyconf') ),
 		'user'         => array( __('User', 'simplyconf'), __('Users', 'simplyconf') ),
 	);
 
-	return $defaults[ $entity ][ $count === 1 ? 0 : 1 ] ?? $entity;
+	return $defaults[ $entity ][ 1 === (int) $count ? 0 : 1 ] ?? $entity;
 }
 
 /**
@@ -384,6 +387,68 @@ function simplyconf_normalize_custom_fields( $custom_fields ) {
  * @return integer|WP_Error Abstract ID on success, WP_Error on failure
  */
 /**
+ * Refuse a new submission once an author has reached the event's submission
+ * limit (the "submit_limit" abstract setting).
+ *
+ * Only submitted abstracts count. Drafts (auto-created when an author starts
+ * the form or uploads a first file) are left out, so an author one below the
+ * limit can still finish and submit. Admins are never limited.
+ *
+ * @param int $event_id            Event ID.
+ * @param int $user_id             Author whose submissions are counted.
+ * @param int $exclude_abstract_id Abstract being submitted, left out of the count.
+ * @return WP_Error|null Error when the limit is reached, null otherwise.
+ */
+function simplyconf_check_submission_limit( $event_id, $user_id, $exclude_abstract_id = 0 ) {
+	if ( current_user_can('manage_options') || ! $user_id ) {
+		return null;
+	}
+
+	$submit_limit = (int) simplyconf_get_setting('submit_limit', $event_id, 'abstract');
+	if ( $submit_limit <= 0 ) {
+		return null;
+	}
+
+	global $wpdb;
+	$abstracts_tbl = SimplyConf_DB::get_table('abstracts');
+	$draft_id      = (int) $wpdb->get_var(
+		$wpdb->prepare(
+			'SELECT status_id FROM ' . SimplyConf_DB::get_table('statuses') . " WHERE event_id = %d AND type = 'abstract' AND name = 'draft'",
+			$event_id
+		)
+	);
+
+	$submitted = (int) $wpdb->get_var(
+		$wpdb->prepare(
+			"SELECT COUNT(*) FROM {$abstracts_tbl} WHERE event_id = %d AND submit_by = %d AND status <> %d AND abstract_id <> %d",
+			$event_id,
+			$user_id,
+			$draft_id,
+			(int) $exclude_abstract_id
+		)
+	);
+
+	if ( $submitted < $submit_limit ) {
+		return null;
+	}
+
+	return new WP_Error(
+		'submission_limit_reached',
+		sprintf(
+			/* translators: %d: maximum number of submissions per author */
+			_n(
+				'You have reached the limit of %d submission for this event, so this one can\'t be submitted.',
+				'You have reached the limit of %d submissions for this event, so this one can\'t be submitted.',
+				$submit_limit,
+				'simplyconf'
+			),
+			$submit_limit
+		),
+		array( 'status' => 403 )
+	);
+}
+
+/**
  * Whether the submission window for an event is closed for the CURRENT user.
  *
  * The deadline lives in events.deadline (a Y-m-d date) and is treated as
@@ -486,34 +551,12 @@ function simplyconf_create_abstract( $data ) {
 	$abstract_authors_tbl = SimplyConf_DB::get_table('abstract_authors');
 	$custom_values_tbl    = SimplyConf_DB::get_table('custom_values');
 
-	// Check submission limit for non-admin users
-	$current_user_id = get_current_user_id();
-	$is_admin = current_user_can('manage_options');
-	
-	if ( ! $is_admin && $current_user_id) {
-		$submit_limit_setting = simplyconf_get_setting('submit_limit', $data['event_id'], 'abstract');
-		$submit_limit = $submit_limit_setting ? intval($submit_limit_setting) : 0;
-		
-		if ($submit_limit > 0) {
-			// Count user's existing abstracts for this event
-			$user_abstract_count = $wpdb->get_var(
-				$wpdb->prepare(
-					"SELECT COUNT(*) FROM $abstracts_tbl WHERE event_id = %d AND submit_by = %d",
-					$data['event_id'],
-					$current_user_id
-				)
-			);
-			
-			if ($user_abstract_count >= $submit_limit) {
-				return new WP_Error(
-					'submission_limit_reached',
-					sprintf(
-						'You have reached the maximum submission limit of %d for this event.',
-						$submit_limit
-					),
-					array( 'status' => 403 )
-				);
-			}
+	// Submission limit (non-admins). Drafts never count and are never
+	// refused: the limit is checked when an abstract is actually submitted.
+	if ( ! $creating_as_draft ) {
+		$limit_error = simplyconf_check_submission_limit($data['event_id'], get_current_user_id());
+		if ( is_wp_error($limit_error) ) {
+			return $limit_error;
 		}
 	}
 
@@ -767,6 +810,20 @@ function simplyconf_update_abstract( $abstract_id, $data ) {
 			$deadline_error = simplyconf_check_submission_deadline($deadline_event_id);
 			if ( is_wp_error($deadline_error) ) {
 				return $deadline_error;
+			}
+
+			// The submission limit is checked here, when the draft becomes a
+			// submission, against the author's other submitted abstracts.
+			$limit_owner = (int) $wpdb->get_var(
+				$wpdb->prepare("SELECT submit_by FROM {$abstracts_tbl} WHERE abstract_id = %d", $abstract_id)
+			);
+			$limit_error = simplyconf_check_submission_limit(
+				$deadline_event_id,
+				$limit_owner ? $limit_owner : get_current_user_id(),
+				$abstract_id
+			);
+			if ( is_wp_error($limit_error) ) {
+				return $limit_error;
 			}
 		}
 	}

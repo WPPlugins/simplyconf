@@ -83,7 +83,7 @@ class UsersService {
 
 	/**
 	 * Sync WordPress users with SimplyConf
-	 * @returns {Promise<Object>} Sync result with counts
+	 * @returns {Promise<number>} Number of WordPress users added
 	 */
 	async sync() {
 		try {

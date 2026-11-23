@@ -28,6 +28,7 @@ const DocumentsStep = ({
 	draftAbstractId,
 	ensureDraft,
 	abstractData,
+	eventId: eventIdProp,
 	isEdit,
 	onBack,
 	onNext,
@@ -39,7 +40,15 @@ const DocumentsStep = ({
 
 	// Use abstractId for edit mode, draftAbstractId for new abstracts
 	const currentAbstractId = abstractId || draftAbstractId;
-	const eventId = abstractData.event_id;
+	// The submission's own event first, then the event the form is for. A new
+	// single-page submission has no event_id on abstractData yet, so without
+	// the fallback the event's limits were never found and the defaults (5
+	// files, 50 MB) applied (BUG-F049). Settings are matched by number, so a
+	// string id from the API would also miss them.
+	const eventId =
+		Number.parseInt(abstractData?.event_id, 10) ||
+		Number.parseInt(eventIdProp, 10) ||
+		null;
 
 	// Load this abstract's existing attachments when the step mounts (edit/view
 	// of an existing submission). Without this, DocumentsStep only ever fetched
@@ -440,6 +449,8 @@ DocumentsStep.propTypes = {
 		title: PropTypes.string,
 		description: PropTypes.string,
 	}).isRequired,
+	// Event the form is for; used when abstractData has no event_id yet.
+	eventId: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
 	isEdit: PropTypes.bool.isRequired,
 	// Optional: only supplied in wizard (stepped) mode; single-page omits them.
 	onBack: PropTypes.func,

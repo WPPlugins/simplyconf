@@ -106,7 +106,16 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 	}, []);
 
 	// Settings selectors
-	const settingsLoading = useSelector((state) => state.settings.isLoading);
+	// Only the first load for this event counts as "loading". A background
+	// refetch (e.g. the Review step's preview) must not flip the section flags
+	// back to their loading defaults, or steps appear and vanish under the user
+	// and the wizard bounces between Attachments and Review (BUG-F048).
+	const settingsFetching = useSelector((state) => state.settings.isLoading);
+	const settingsLoadedEventId = useSelector(
+		(state) => state.settings.loadedEventId
+	);
+	const settingsLoading =
+		settingsFetching && settingsLoadedEventId !== globalEventId;
 	const showAttachments = useSelector((state) =>
 		getSettingByNameAndCategory(
 			state,
@@ -340,6 +349,18 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 		selectUserAbstractsByEvent(state, globalEventId)
 	);
 
+	// Only submitted abstracts count toward the limit. Drafts, including the
+	// one this form auto-saves, never do (BUG-F057), so an author one below the
+	// limit can finish and submit. The server checks again on submit. Until the
+	// draft status is known we cannot tell drafts apart, so we don't count.
+	const submittedAbstractCount = useMemo(() => {
+		const draftId = Number.parseInt(draftStatus?.status_id, 10);
+		if (!draftId) return 0;
+		return userAbstracts.filter(
+			(abs) => Number.parseInt(abs.status, 10) !== draftId
+		).length;
+	}, [userAbstracts, draftStatus]);
+
 	// ── Effects ────────────────────────────────────────────────────────────────
 	useEffect(() => {
 		const id = searchParams.get('event_id');
@@ -366,10 +387,10 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 			!isAdminMode &&
 			globalEventId &&
 			maxSubmitLimit &&
-			userAbstracts.length > 0
+			submittedAbstractCount > 0
 		) {
 			if (
-				userAbstracts.length >= maxSubmitLimit &&
+				submittedAbstractCount >= maxSubmitLimit &&
 				!limitAlertShownRef.current
 			) {
 				limitAlertShownRef.current = true;
@@ -393,7 +414,7 @@ const useAbstractFormState = ({ abstractId: propAbstractId } = {}) => {
 		isAdminMode,
 		globalEventId,
 		maxSubmitLimit,
-		userAbstracts.length,
+		submittedAbstractCount,
 		navigate,
 		getTerm,
 	]);

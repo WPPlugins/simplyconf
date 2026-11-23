@@ -489,6 +489,22 @@ const Users = () => {
 		});
 	};
 
+	const handleSync = async () => {
+		try {
+			const { added } = await dispatch(syncUsers()).unwrap();
+			showSuccess(
+				added > 0
+					? __('{count} {users} added from WordPress', 'simplyconf')
+							.replace('{count}', added)
+							.replace('{users}', getTerm('user', added).toLowerCase())
+					: __('Everyone is already here. No new users to add.', 'simplyconf')
+			);
+		} catch (err) {
+			console.error('User sync failed:', err);
+			showError(__('Could not sync users. Please try again.', 'simplyconf'));
+		}
+	};
+
 	const handleBulkAssignRole = async () => {
 		if (bulkRoles.length === 0) {
 			showError(__('Please select at least one role.', 'simplyconf'));
@@ -865,7 +881,7 @@ const Users = () => {
 							<Button
 								type='text'
 								icon={<SyncOutlined />}
-								onClick={() => dispatch(syncUsers())}
+								onClick={handleSync}
 								title={__('Sync users from WordPress', 'simplyconf')}
 								className='simplyconf-secondary-action-btn'
 							>

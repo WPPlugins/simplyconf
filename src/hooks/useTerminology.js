@@ -136,6 +136,7 @@ function getDefaultTerm(entity, plural = false) {
 		submission: ['Submission', 'Submissions'],
 		registration: ['Registration', 'Registrations'],
 		attendee: ['Attendee', 'Attendees'],
+		invoice: ['Invoice', 'Invoices'],
 		user: ['User', 'Users'],
 	};
 	return defaults[entity]?.[plural ? 1 : 0] || entity;

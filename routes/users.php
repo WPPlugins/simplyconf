@@ -383,6 +383,14 @@ class SimplyConf_Users_Routes {
 
 	public function sync_users() {
 		global $wpdb;
+
+		// Active events get the default role. Nothing to assign without one.
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name uses $wpdb->prefix + hardcoded suffix; no user input.
+		$events = $wpdb->get_results("SELECT event_id FROM {$wpdb->prefix}simplyconf_events WHERE status = 1");
+		if ( ! $events) {
+			return rest_ensure_response(0);
+		}
+
 		// Get users from current site only (multisite-aware)
 		$user_args = array();
 		if ( is_multisite() ) {
@@ -396,7 +404,7 @@ class SimplyConf_Users_Routes {
 				continue;
 			}
 
-			// Check if user already has SimplyConf-specific data (check event roles instead)
+			// Only users with no SimplyConf role in any event are new here.
 			$existing_roles = $wpdb->get_var(
 				$wpdb->prepare(
 					"SELECT COUNT(*) FROM {$this->event_user_roles_tbl} WHERE user_id = %d",
@@ -405,12 +413,7 @@ class SimplyConf_Users_Routes {
 			);
 
 			if ( ! $existing_roles) {
-				// Set default event role as 'author' for all events
-				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name uses $wpdb->prefix + hardcoded suffix; no user input.
-				$events = $wpdb->get_results("SELECT event_id FROM {$wpdb->prefix}simplyconf_events where status = 1");
-				if ( ! $events) {
-					continue; // No events to assign roles
-				}
+				// Default event role is 'author' in every active event.
 				foreach ($events as $event) {
 					$wpdb->insert(
 						$this->event_user_roles_tbl,
@@ -425,6 +428,8 @@ class SimplyConf_Users_Routes {
 				++$count;
 			}
 		}
+		// The response is the number of users added (the Users screen reloads
+		// its list itself).
 		return rest_ensure_response($count);
 	}
 
