@@ -17,6 +17,7 @@ import attachmentReducer from './attachmentSlice';
 import authReducer from './authSlice';
 import customFieldsReducer from './customFieldsSlice';
 import dashboardReducer from './dashboardSlice';
+import debugReducer from './debugSlice';
 import eventReducer from './eventSlice';
 import featureReducer from './featureSlice';
 import frontendReducer from './frontendSlice';
@@ -236,6 +237,7 @@ const rootReducer = combineReducers({
 	payments: paymentsReducer,
 	reports: reportsReducer,
 	features: featureReducer,
+	debug: debugReducer,
 });
 
 const persistConfig = {

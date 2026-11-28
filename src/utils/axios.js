@@ -1,4 +1,10 @@
 import axios from 'axios';
+import { installDebugReporter } from './debugReporter';
+
+// Reports go through the one recorder installed on the page (see
+// debugReporter.js), not this module's copy, which may be older.
+installDebugReporter();
+const debugReporter = () => window.simplyconf?.debugReporter;
 
 // Create axios instance
 const axiosInstance = axios.create({
@@ -79,6 +85,7 @@ axiosInstance.interceptors.response.use(
 		// WordPress returns a refreshed X-WP-Nonce on valid cookie-authenticated
 		// requests. Adopt it so a long session never drifts to a stale nonce
 		// (which would later fail with "Cookie check failed").
+		debugReporter()?.reportUnexpectedResponse?.(response);
 		const freshNonce = response?.headers?.['x-wp-nonce'];
 		if (freshNonce && window.simplyconf) {
 			window.simplyconf.nonce = freshNonce;
@@ -161,6 +168,7 @@ axiosInstance.interceptors.response.use(
 			}
 		}
 
+		debugReporter()?.reportFailedRequest?.(error);
 		return Promise.reject(error);
 	}
 );

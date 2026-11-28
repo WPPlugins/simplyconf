@@ -3,7 +3,7 @@ Contributors: kevonadonis
 Tags: conference, academic, abstracts, peer-review, submissions
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -107,6 +107,13 @@ Yes. Visit [simplyconf.com](https://simplyconf.com) for the managed hosted versi
 4. Export options for CSV, PDF abstract books, and conference programs
 
 == Changelog ==
+
+= 1.3.0 - 2026-11-28 =
+* New - Debug report under Settings > Support: turn on debug mode, repeat the problem, and copy the report into your support ticket. Passwords and keys are never included.
+* Fix - The sign-in form now shows the real reason a sign-in failed, instead of "undefined", on sites where another plugin redirects failed logins.
+* Fix - A mistyped password on the sign-in form is now reported as an incorrect password, not an "invalid application password".
+* Fix - The submission page now loads on WordPress.com and other sites that combine scripts, instead of showing "Something went wrong".
+* Improvement - Translations updated for all 11 languages.
 
 = 1.2.0 - 2026-11-23 =
 * New - Change a submission's status right from its details page.

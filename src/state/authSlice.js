@@ -2,7 +2,12 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import AuthService from '@services/auth';
 
 // Helper function to strip HTML tags from strings
+// Returns '' for a missing message: innerHTML = undefined renders the word
+// "undefined", which is what the login form showed (BUG-F059).
 const stripHtml = (html) => {
+	if (html === undefined || html === null || html === '') {
+		return '';
+	}
 	const tmp = document.createElement('div');
 	tmp.innerHTML = html;
 	return tmp.textContent || tmp.innerText || '';

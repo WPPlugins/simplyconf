@@ -1,5 +1,6 @@
 import {
 	BgColorsOutlined,
+	BugOutlined,
 	SafetyCertificateOutlined,
 	TagsOutlined,
 } from '@ant-design/icons';
@@ -18,12 +19,15 @@ const SettingsWrapper = () => {
 		const path = location.pathname;
 		if (path.includes('/settings/terminology')) return 'terminology';
 		if (path.includes('/settings/licenses')) return 'licenses';
+		if (path.includes('/settings/support')) return 'support';
 		return 'appearance';
 	};
 
 	const isAppearance = getCurrentSection() === 'appearance';
 	const isTerminology = getCurrentSection() === 'terminology';
 	const isLicenses = getCurrentSection() === 'licenses';
+	const isSupport = getCurrentSection() === 'support';
+	const isSaas = window.simplyconf?.isSaas === 'true';
 
 	const getPageTitle = () => {
 		switch (getCurrentSection()) {
@@ -31,6 +35,8 @@ const SettingsWrapper = () => {
 				return __('Terminology Settings', 'simplyconf');
 			case 'licenses':
 				return __('Licenses', 'simplyconf');
+			case 'support':
+				return __('Support', 'simplyconf');
 			default:
 				return __('Appearance Settings', 'simplyconf');
 		}
@@ -74,6 +80,16 @@ const SettingsWrapper = () => {
 						>
 							{__('Licenses', 'simplyconf')}
 						</Button>
+						{!isSaas && (
+							<Button
+								type={isSupport ? 'primary' : 'default'}
+								icon={<BugOutlined />}
+								onClick={() => navigate('/settings/support')}
+								size='large'
+							>
+								{__('Support', 'simplyconf')}
+							</Button>
+						)}
 					</Space>
 				</div>
 			</div>

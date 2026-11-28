@@ -1,3 +1,4 @@
+import './publicPath';
 import '@assets/css/index.css';
 
 import React, { Suspense, useEffect } from 'react';
@@ -76,6 +77,7 @@ import TerminologySettings from '@components/admin/events/TerminologySettings';
 import EventsWrapper from '@components/admin/events/Wrapper';
 import Licenses from '@components/admin/licenses/Licenses';
 import SettingsWrapper from '@components/admin/settings/Wrapper';
+import Support from '@components/admin/support/Support';
 import Tracks from '@components/admin/tracks/Tracks';
 import UsersFormBuilder from '@components/admin/users/FormBuilder';
 import UsersSettings from '@components/admin/users/Settings';
@@ -585,6 +587,7 @@ document.addEventListener('DOMContentLoaded', () => {
 														element={<TerminologySettings />}
 													/>
 													<Route path='licenses' element={<Licenses />} />
+													<Route path='support' element={<Support />} />
 												</Route>
 											</Route>
 										</Routes>

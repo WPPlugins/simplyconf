@@ -1400,3 +1400,21 @@ function simplyconf_asset_version( $file, $fallback ) {
 
 	return $mtime ? (string) $mtime : $fallback;
 }
+
+/**
+ * Tell the main bundle where its lazy-loaded chunk files live.
+ *
+ * The bundle works this out from its own script URL, which breaks when a host
+ * concatenates scripts and serves them from another path (WordPress.com serves
+ * them from /_static/, so every chunk 404s and the screen shows "Something went
+ * wrong"). src/publicPath.js reads this value before any chunk loads.
+ *
+ * @param string $handle The script handle the bundle was enqueued under.
+ */
+function simplyconf_add_chunk_path( $handle ) {
+	wp_add_inline_script(
+		$handle,
+		'window.simplyconf = window.simplyconf || {}; window.simplyconf.chunkUrl = ' . wp_json_encode( SIMPLYCONF_URL . 'dist/' ) . ';',
+		'before'
+	);
+}

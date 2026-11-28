@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SimplyConf 3.0.0\n"
 "Report-Msgid-Bugs-To: https://simplyconf.com\n"
-"POT-Creation-Date: 2026-08-23T18:56:12+0000\n"
+"POT-Creation-Date: 2026-11-25T21:17:57+0000\n"
 "PO-Revision-Date: 2025-12-05 16:59-0500\n"
 "Last-Translator: \n"
 "Language-Team: Turkish\n"
@@ -24,25 +24,41 @@ msgstr " (%d seçildi)"
 msgid "—"
 msgstr "—"
 
+#: src/components/admin/users/Users.js:497
+msgid "{count} {users} added from WordPress"
+msgstr "{count} {users} WordPress'ten eklendi"
+
 #: src/components/frontend/submissions/Submissions.js:307
 msgid "{count} submissions deleted successfully"
 msgstr "{count} başvuru başarıyla silindi"
 
-#: src/components/shared/attachments/DocumentsStep.js:269
+#: src/components/shared/attachments/DocumentsStep.js:278
 msgid "* At least one file is required"
 msgstr "* En az bir dosya gereklidir"
 
-#: src/hooks/useAbstractFormState.js:629
+#: inc/class-simplyconf-addon-guard.php:129
+msgid ""
+"%1$s is older than the oldest supported version (%2$s). Download the current"
+" version from your account at %3$s."
+msgstr ""
+"%1$s, desteklenen en eski sürümden (%2$s) daha eski. Güncel sürümü %3$s "
+"adresindeki hesabınızdan indirin."
+
+#: src/hooks/useAbstractFormState.js:670
 msgid "%1$s text must not exceed %2$d words (currently %3$d)."
 msgstr "%1$s metni %2$d kelimeyi aşmamalıdır (şu anda %3$d)."
 
-#: src/hooks/useAbstractFormState.js:604
+#: src/hooks/useAbstractFormState.js:640
 msgid "%1$s title must not exceed %2$d words (currently %3$d)."
 msgstr "%1$s başlığı %2$d kelimeyi aşmamalıdır (şu anda %3$d)."
 
 #: src/components/shared/attachments/FilePreview.js:177
 msgid "%d downloads"
 msgstr "%d indirme"
+
+#: src/components/admin/support/Support.js:205
+msgid "%d entries recorded"
+msgstr "%d giriş kaydedildi"
 
 #: src/components/shared/customFields/CustomFieldsAdmin.js:149
 msgid "%d field(s) deleted successfully"
@@ -61,7 +77,7 @@ msgstr "%d dosya başarıyla silindi"
 msgid "%s - Dashboard"
 msgstr "%s - Kontrol Paneli"
 
-#: src/components/shared/abstracts/AbstractView.js:1094
+#: src/components/shared/abstracts/AbstractView.js:1176
 msgid "%s (%d)"
 msgstr "%s (%d)"
 
@@ -69,7 +85,7 @@ msgstr "%s (%d)"
 msgid "%s Add-On"
 msgstr "%s Eklentisi"
 
-#: src/components/shared/abstracts/AbstractView.js:1315
+#: src/components/shared/abstracts/AbstractView.js:1397
 msgid "%s Created"
 msgstr "%s Oluşturuldu"
 
@@ -77,16 +93,16 @@ msgstr "%s Oluşturuldu"
 msgid "%s feature"
 msgstr "%s özelliği"
 
-#: src/components/shared/abstracts/AbstractWizard.js:246
+#: src/components/shared/abstracts/AbstractWizard.js:249
 msgid "%s Info"
 msgstr "%s Bilgisi"
 
-#: src/hooks/useAbstractFormState.js:672
+#: src/hooks/useAbstractFormState.js:713
 msgid "%s is required"
 msgstr "%s gereklidir"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:176
-#: src/components/shared/abstracts/AbstractWizard.js:729
+#: src/components/shared/abstracts/AbstractSinglePage.js:177
+#: src/components/shared/abstracts/AbstractWizard.js:760
 msgid "%s Locked"
 msgstr "%s Kilitli"
 
@@ -94,30 +110,30 @@ msgstr "%s Kilitli"
 msgid "%s Settings"
 msgstr "%s Ayarları"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:242
-#: src/components/shared/abstracts/AbstractWizard.js:288
+#: src/components/shared/abstracts/AbstractSinglePage.js:245
+#: src/components/shared/abstracts/AbstractWizard.js:293
 msgid "%s Text"
 msgstr "%s Metni"
 
-#: src/hooks/useAbstractFormState.js:618
+#: src/hooks/useAbstractFormState.js:659
 msgid "%s text is required"
 msgstr "%s metni gereklidir"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:202
-#: src/components/shared/abstracts/AbstractWizard.js:257
+#: src/components/shared/abstracts/AbstractSinglePage.js:203
+#: src/components/shared/abstracts/AbstractWizard.js:260
 msgid "%s Title"
 msgstr "%s Başlığı"
 
-#: src/hooks/useAbstractFormState.js:590
+#: src/hooks/useAbstractFormState.js:626
 msgid "%s title is required"
 msgstr "%s başlığı gereklidir"
 
-#: src/components/shared/attachments/DocumentsStep.js:229
+#: src/components/shared/attachments/DocumentsStep.js:238
 msgid "%s uploaded successfully"
 msgstr "%s başarıyla yüklendi"
 
-#: src/components/frontend/auth/Login.js:322
-#: src/components/frontend/auth/Login.js:385
+#: src/components/frontend/auth/Login.js:342
+#: src/components/frontend/auth/Login.js:405
 msgid "← Back to Login"
 msgstr "← Giriş sayfasına dön"
 
@@ -125,15 +141,15 @@ msgstr "← Giriş sayfasına dön"
 msgid "⚙️ Custom Fields"
 msgstr "⚙️ Özel Alanlar"
 
-#: src/components/admin/appearance/Appearance.js:676
+#: src/components/admin/appearance/Appearance.js:835
 msgid "⚙️ Layout & Spacing"
 msgstr "⚙️ Düzen ve Boşluk"
 
-#: src/components/admin/appearance/Appearance.js:361
+#: src/components/admin/appearance/Appearance.js:476
 msgid "🎨 Branding & Organization"
 msgstr "🎨 Marka ve Organizasyon"
 
-#: src/components/admin/appearance/Appearance.js:449
+#: src/components/admin/appearance/Appearance.js:608
 msgid "🎨 Color Scheme"
 msgstr "🎨 Renk Şeması"
 
@@ -141,7 +157,7 @@ msgstr "🎨 Renk Şeması"
 msgid "👥 Author Fields"
 msgstr "👥 Yazar Alanları"
 
-#: src/components/admin/abstracts/Settings.js:477
+#: src/components/admin/abstracts/Settings.js:473
 msgid "👥 Author Settings"
 msgstr "👥 Yazar Ayarları"
 
@@ -149,7 +165,7 @@ msgstr "👥 Yazar Ayarları"
 msgid "📌 Fixed Columns"
 msgstr "📌 Sabit Sütunlar"
 
-#: src/components/admin/abstracts/Settings.js:482
+#: src/components/admin/abstracts/Settings.js:478
 msgid "📎 Attachment Settings"
 msgstr "📎 Ek Ayarları"
 
@@ -157,41 +173,41 @@ msgstr "📎 Ek Ayarları"
 msgid "📝 Abstract Fields"
 msgstr "📝 Özet Alanları"
 
-#: src/components/admin/abstracts/Settings.js:472
+#: src/components/admin/abstracts/Settings.js:468
 msgid "📝 Abstract Settings"
 msgstr "📝 Özet Ayarları"
 
-#: src/components/admin/appearance/Appearance.js:500
+#: src/components/admin/appearance/Appearance.js:659
 msgid "📝 Typography"
 msgstr "📝 Tipografi"
 
-#: src/components/admin/appearance/Appearance.js:689
+#: src/components/admin/appearance/Appearance.js:848
 msgid "0px"
 msgstr "0px"
 
-#: src/components/admin/appearance/Appearance.js:552
-#: src/components/admin/appearance/Appearance.js:692
+#: src/components/admin/appearance/Appearance.js:711
+#: src/components/admin/appearance/Appearance.js:851
 msgid "12px"
 msgstr "12px"
 
-#: src/components/admin/appearance/Appearance.js:553
+#: src/components/admin/appearance/Appearance.js:712
 msgid "14px"
 msgstr "14px"
 
-#: src/components/admin/appearance/Appearance.js:554
-#: src/components/admin/appearance/Appearance.js:693
+#: src/components/admin/appearance/Appearance.js:713
+#: src/components/admin/appearance/Appearance.js:852
 msgid "16px"
 msgstr "16px"
 
-#: src/components/admin/appearance/Appearance.js:555
+#: src/components/admin/appearance/Appearance.js:714
 msgid "18px"
 msgstr "18px"
 
-#: src/components/admin/appearance/Appearance.js:690
+#: src/components/admin/appearance/Appearance.js:849
 msgid "4px"
 msgstr "4px"
 
-#: src/components/admin/appearance/Appearance.js:691
+#: src/components/admin/appearance/Appearance.js:850
 msgid "8px"
 msgstr "8px"
 
@@ -199,11 +215,11 @@ msgstr "8px"
 msgid "A dashboard page already exists for this event."
 msgstr "Bu Etkinlik için zaten bir kontrol paneli sayfası mevcut."
 
-#: src/components/admin/events/TerminologySettings.js:59 inc/functions.php:124
+#: src/components/admin/events/TerminologySettings.js:60 inc/functions.php:126
 msgid "Abstract"
 msgstr "Özet"
 
-#: src/Admin.js:304
+#: src/Admin.js:310
 msgid "Abstract Book"
 msgstr "Özet Kitabı"
 
@@ -223,11 +239,12 @@ msgstr "Özet Belgeleri"
 msgid "Abstract PDF"
 msgstr "Özet PDF"
 
-#: src/components/admin/abstracts/Settings.js:606
+#: src/components/admin/abstracts/Settings.js:586
 msgid "Abstract Settings"
 msgstr "Özet Ayarları"
 
-#: src/hooks/useAbstractFormState.js:985 src/hooks/useAbstractFormState.js:998
+#: src/hooks/useAbstractFormState.js:1026
+#: src/hooks/useAbstractFormState.js:1039
 msgid "Abstract submitted successfully!"
 msgstr "Özet başarıyla gönderildi!"
 
@@ -239,7 +256,7 @@ msgstr "Özet Metni Sınırı"
 msgid "Abstract Title Limit"
 msgstr "Özet Başlığı Sınırı"
 
-#: src/hooks/useAbstractFormState.js:950
+#: src/hooks/useAbstractFormState.js:991
 msgid "Abstract updated successfully!"
 msgstr "Özet başarıyla güncellendi!"
 
@@ -247,7 +264,7 @@ msgstr "Özet başarıyla güncellendi!"
 msgid "abstracts"
 msgstr "özetler"
 
-#: src/components/admin/events/TerminologySettings.js:60 inc/functions.php:124
+#: src/components/admin/events/TerminologySettings.js:61 inc/functions.php:126
 #: classes/admin-menu.php:50 classes/admin-menu.php:51
 msgid "Abstracts"
 msgstr "Özetler"
@@ -268,13 +285,13 @@ msgstr ""
 msgid "Access:"
 msgstr "Erişim:"
 
-#: src/components/frontend/auth/Register.js:85
-#: src/components/frontend/auth/Register.js:156
+#: src/components/frontend/auth/Register.js:90
+#: src/components/frontend/auth/Register.js:161
 msgid "Account"
 msgstr "Hesap"
 
-#: src/components/frontend/auth/Register.js:309
-#: src/components/frontend/auth/Register.js:505
+#: src/components/frontend/auth/Register.js:327
+#: src/components/frontend/auth/Register.js:523
 msgid "Account Information"
 msgstr "Hesap Bilgileri"
 
@@ -297,7 +314,7 @@ msgstr "Yapılacak İşler"
 #: src/components/admin/tracks/Tracks.js:422
 #: src/components/frontend/attachments/Attachments.js:289
 #: src/components/frontend/submissions/Submissions.js:618
-#: src/components/shared/abstracts/AbstractView.js:529
+#: src/components/shared/abstracts/AbstractView.js:585
 #: src/components/shared/attachments/FileList.js:451
 #: src/components/shared/customFields/CustomFieldsAdmin.js:297
 msgid "Actions"
@@ -307,11 +324,11 @@ msgstr "İşlemler"
 msgid "Activate addon licenses to unlock premium features"
 msgstr "Premium özellikleri kullanmak için eklenti lisanslarını etkinleştirin"
 
-#: src/components/admin/licenses/Licenses.js:306
+#: src/components/admin/licenses/Licenses.js:452
 msgid "Activate License"
 msgstr "Lisansı Etkinleştir"
 
-#: src/components/shared/UpgradePrompt.js:45
+#: src/components/shared/UpgradePrompt.js:49
 msgid ""
 "Activate or renew your license to access this feature. If you don't have a "
 "license yet, you can purchase one from our website."
@@ -328,7 +345,7 @@ msgid "Activate your license for %s to receive updates and support."
 msgstr ""
 "Güncellemeleri ve desteği almak için %s için lisansınızı etkinleştirin."
 
-#: src/components/admin/licenses/Licenses.js:268
+#: src/components/admin/licenses/Licenses.js:414
 msgid ""
 "Activate your license key to receive updates, support, and access to premium"
 " features."
@@ -336,15 +353,15 @@ msgstr ""
 "Güncellemeleri, desteği almak ve premium özelliklere erişmek için lisans "
 "anahtarınızı etkinleştirin."
 
-#: src/components/admin/licenses/Licenses.js:212
+#: src/components/admin/licenses/Licenses.js:358
 msgid "Activated"
 msgstr "Etkinleştirildi"
 
-#: src/components/admin/licenses/Licenses.js:80
+#: src/components/admin/licenses/Licenses.js:161
 msgid "Activation failed"
 msgstr "Etkinleştirme başarısız oldu"
 
-#: src/components/admin/licenses/Licenses.js:208
+#: src/components/admin/licenses/Licenses.js:354
 msgid "Activations"
 msgstr "Etkinleştirmeler"
 
@@ -353,8 +370,8 @@ msgstr "Etkinleştirmeler"
 #: src/components/admin/events/Events.js:287
 #: src/components/admin/events/Events.js:522
 #: src/components/admin/events/Events.js:609
-#: src/components/admin/licenses/Licenses.js:135
-#: src/components/admin/licenses/Licenses.js:140
+#: src/components/admin/licenses/Licenses.js:216
+#: src/components/admin/licenses/Licenses.js:221
 msgid "Active"
 msgstr "Etkin"
 
@@ -367,7 +384,7 @@ msgstr "Yazar Ekle"
 msgid "Add Chairs"
 msgstr "Oturum Grubu Başkanları Ekle"
 
-#: src/components/admin/appearance/Appearance.js:726
+#: src/components/admin/appearance/Appearance.js:885
 msgid "Add custom CSS to override theme styles. Use with caution."
 msgstr ""
 "Tema stillerini geçersiz kılmak için özel CSS ekleyin. Dikkatli kullanın."
@@ -392,7 +409,23 @@ msgstr "Durum Ekle"
 msgid "Add Track"
 msgstr "Oturum Grubu Ekle"
 
-#: src/components/shared/UpgradePrompt.js:52
+#: routes/addons.php:143
+msgid "Add-on installed and activated."
+msgstr "Eklenti yüklendi ve etkinleştirildi."
+
+#: src/components/admin/licenses/Licenses.js:106
+msgid ""
+"Add-on installed, but its license didn’t activate. Enter its key below to "
+"finish."
+msgstr ""
+"Eklenti yüklendi ancak lisansı etkinleştirilemedi. Tamamlamak için "
+"anahtarını aşağıya girin."
+
+#: src/components/shared/UpgradePrompt.js:79
+msgid "Add-on installed. Loading it now…"
+msgstr "Eklenti yüklendi. Şimdi yükleniyor…"
+
+#: src/components/shared/UpgradePrompt.js:56
 msgid "Add-On Required"
 msgstr "Eklenti Gerekli"
 
@@ -404,15 +437,23 @@ msgstr "Eklenti en son sürüme güncellendi."
 msgid "add-on."
 msgstr "eklenti."
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:327
-#: src/components/shared/abstracts/AbstractWizard.js:397
+#: src/components/admin/licenses/Licenses.js:510
+msgid "Add-Ons & Licenses"
+msgstr "Eklentiler ve Lisanslar"
+
+#: src/components/admin/licenses/Licenses.js:570
+msgid "Add-ons on your license"
+msgstr "Lisansınızdaki eklentiler"
+
+#: src/components/shared/abstracts/AbstractSinglePage.js:333
+#: src/components/shared/abstracts/AbstractWizard.js:406
 msgid "Additional Details"
 msgstr "Ek Ayrıntılar"
 
-#: src/components/frontend/auth/Register.js:162
-#: src/components/frontend/auth/Register.js:418
-#: src/components/frontend/auth/Register.js:524
-#: src/components/shared/abstracts/AbstractView.js:767
+#: src/components/frontend/auth/Register.js:167
+#: src/components/frontend/auth/Register.js:436
+#: src/components/frontend/auth/Register.js:542
+#: src/components/shared/abstracts/AbstractView.js:849
 msgid "Additional Information"
 msgstr "Ek Bilgi"
 
@@ -420,7 +461,7 @@ msgstr "Ek Bilgi"
 msgid "Additional supporting documents (figures, tables, etc.)"
 msgstr "Ek destekleyici belgeler (şekiller, tablolar, vb.)"
 
-#: src/components/admin/users/Settings.js:367
+#: src/components/admin/users/Settings.js:370
 msgid ""
 "Additional user settings will be available here in future updates. Current "
 "settings focus on registration security and password policies."
@@ -441,11 +482,19 @@ msgstr "Eklenti etkin değil"
 msgid "Address Information"
 msgstr "Adres Bilgileri"
 
+#: src/components/admin/support/Support.js:265
+msgid ""
+"Adds your current event's dates, contents and settings. Turn this on only if"
+" SimplyConf support asks for it."
+msgstr ""
+"Geçerli Etkinliğinizin tarihlerini, içeriklerini ve ayarlarını ekler. Bunu "
+"yalnızca SimplyConf desteği isterse açın."
+
 #: src/Frontend.js:527
 msgid "Admin"
 msgstr "Yönetici"
 
-#: src/components/admin/users/Settings.js:408
+#: src/components/admin/users/Settings.js:411
 msgid "Advanced Settings"
 msgstr "Gelişmiş Ayarlar"
 
@@ -461,7 +510,7 @@ msgstr "Her şey tamam! Bekleyen işlem yok."
 msgid "All Files"
 msgstr "Tüm Dosyalar"
 
-#: src/components/admin/users/Users.js:842
+#: src/components/admin/users/Users.js:858
 msgid "All Roles"
 msgstr "Tüm Roller"
 
@@ -516,31 +565,37 @@ msgstr "İzin Verilen Dosya Türleri"
 msgid "Allowed types:"
 msgstr "İzin verilen türler:"
 
-#: src/components/frontend/auth/Register.js:439
+#: src/components/frontend/auth/Register.js:457
 msgid "Almost Done!"
 msgstr "Neredeyse Tamamlandı!"
+
+#: src/components/shared/UpgradePrompt.js:112
+msgid ""
+"Already purchased? Enter your license key and we’ll install it for you."
+msgstr ""
+"Zaten satın aldınız mı? Lisans anahtarınızı girin, sizin için yükleyelim."
 
 #: inc/class-simplyconf-notices.php:145
 msgid "An update is available for your SimplyConf add-on:"
 msgstr "SimplyConf eklentiniz için bir güncelleme mevcut:"
 
-#: src/Admin.js:131 src/components/admin/settings/Wrapper.js:59
+#: src/Admin.js:132 src/components/admin/settings/Wrapper.js:65
 msgid "Appearance"
 msgstr "Görünüm"
 
-#: src/components/admin/settings/Wrapper.js:35
+#: src/components/admin/settings/Wrapper.js:41
 msgid "Appearance Settings"
 msgstr "Görünüm Ayarları"
 
-#: src/components/admin/appearance/Appearance.js:793
+#: src/components/admin/appearance/Appearance.js:952
 msgid "Apply & Save"
 msgstr "Uygula ve Kaydet"
 
-#: src/components/admin/appearance/Appearance.js:788
+#: src/components/admin/appearance/Appearance.js:947
 msgid "Apply Theme Preset?"
 msgstr "Tema Ön Ayarı Uygulansın mı?"
 
-#: src/components/admin/appearance/Appearance.js:805
+#: src/components/admin/appearance/Appearance.js:964
 msgid ""
 "Applying this preset will override your current theme settings. Any unsaved "
 "changes will be lost."
@@ -572,7 +627,7 @@ msgstr "Silmek istediğinizden emin misiniz"
 
 #: src/components/admin/abstracts/Attachments.js:297
 #: src/components/frontend/attachments/Attachments.js:313
-#: src/components/shared/attachments/DocumentsStep.js:379
+#: src/components/shared/attachments/DocumentsStep.js:388
 msgid "Are you sure you want to delete \"%s\"?"
 msgstr "\"%s\" öğesini silmek istediğinizden emin misiniz?"
 
@@ -677,7 +732,7 @@ msgstr "Bu kullanıcıyı silmek istediğinizden emin misiniz?"
 msgid "Are you sure you want to remove %s %s?"
 msgstr "%s %s öğesini kaldırmak istediğinizden emin misiniz?"
 
-#: src/components/admin/appearance/Appearance.js:516
+#: src/components/admin/appearance/Appearance.js:675
 msgid "Arial"
 msgstr "Arial"
 
@@ -694,15 +749,15 @@ msgstr "Ata"
 msgid "Assign Reviewers"
 msgstr "Değerlendiren Ata"
 
-#: src/components/admin/users/Users.js:799
+#: src/components/admin/users/Users.js:815
 msgid "Assign Role"
 msgstr "Rol Ata"
 
-#: src/components/admin/users/Users.js:1300
+#: src/components/admin/users/Users.js:1316
 msgid "Assign Roles"
 msgstr "Roller Ata"
 
-#: src/components/admin/users/Users.js:1274
+#: src/components/admin/users/Users.js:1290
 msgid "Assign Roles to {count} {users}"
 msgstr "{count} {users} için Rol Ata"
 
@@ -715,7 +770,7 @@ msgstr "Oturum Grubu Başkanı Ata"
 msgid "Assigned"
 msgstr "Atandı"
 
-#: src/components/shared/abstracts/AbstractView.js:300
+#: src/components/shared/abstracts/AbstractView.js:356
 msgid "Assigned Session"
 msgstr "Atanan Oturum"
 
@@ -723,11 +778,11 @@ msgstr "Atanan Oturum"
 msgid "At least"
 msgstr "En az"
 
-#: src/hooks/useAbstractFormState.js:647
+#: src/hooks/useAbstractFormState.js:688
 msgid "At least one %s is required"
 msgstr "En az bir %s gereklidir"
 
-#: src/hooks/useAbstractFormState.js:654
+#: src/hooks/useAbstractFormState.js:695
 msgid "At least one attachment is required"
 msgstr "En az bir ek gereklidir"
 
@@ -743,11 +798,11 @@ msgstr "Ek Tercihi"
 msgid "attachments"
 msgstr "ekler"
 
-#: src/Admin.js:186 src/components/admin/abstracts/Wrapper.js:48
+#: src/Admin.js:192 src/components/admin/abstracts/Wrapper.js:48
 #: src/components/admin/abstracts/Wrapper.js:93
-#: src/components/shared/abstracts/AbstractSinglePage.js:350
-#: src/components/shared/abstracts/AbstractView.js:921
-#: src/components/shared/abstracts/AbstractWizard.js:528
+#: src/components/shared/abstracts/AbstractSinglePage.js:356
+#: src/components/shared/abstracts/AbstractView.js:1003
+#: src/components/shared/abstracts/AbstractWizard.js:542
 msgid "Attachments"
 msgstr "Ekler"
 
@@ -755,13 +810,13 @@ msgstr "Ekler"
 msgid "Attachments refreshed"
 msgstr "Ekler yenilendi"
 
-#: src/components/admin/events/TerminologySettings.js:101
-#: inc/functions.php:132
+#: src/components/admin/events/TerminologySettings.js:102
+#: inc/functions.php:134
 msgid "Attendee"
 msgstr "Katılımcı"
 
-#: src/components/admin/events/TerminologySettings.js:102
-#: inc/functions.php:132
+#: src/components/admin/events/TerminologySettings.js:103
+#: inc/functions.php:134
 msgid "Attendees"
 msgstr "Katılımcılar"
 
@@ -769,19 +824,19 @@ msgstr "Katılımcılar"
 msgid "Audio"
 msgstr "Ses"
 
-#: src/components/frontend/auth/Register.js:86
+#: src/components/frontend/auth/Register.js:91
 msgid "Auth"
 msgstr "Kimlik Doğrulama"
 
-#: src/components/frontend/auth/Login.js:57
+#: src/components/frontend/auth/Login.js:60
 msgid "Authenticate"
 msgstr "Kimlik Doğrula"
 
-#: src/components/admin/events/TerminologySettings.js:65
+#: src/components/admin/events/TerminologySettings.js:66
 #: src/components/admin/users/Users.js:283
-#: src/components/admin/users/Users.js:675
-#: src/components/admin/users/Users.js:851
-#: src/components/admin/users/Users.js:1326 inc/functions.php:125
+#: src/components/admin/users/Users.js:691
+#: src/components/admin/users/Users.js:867
+#: src/components/admin/users/Users.js:1342 inc/functions.php:127
 msgid "Author"
 msgstr "Yazar"
 
@@ -801,8 +856,8 @@ msgstr "Yazar başarıyla güncellendi"
 msgid "authors"
 msgstr "yazarlar"
 
-#: src/Admin.js:181 src/components/admin/events/TerminologySettings.js:66
-#: inc/functions.php:125
+#: src/Admin.js:187 src/components/admin/events/TerminologySettings.js:67
+#: inc/functions.php:127
 msgid "Authors"
 msgstr "Yazarlar"
 
@@ -814,6 +869,14 @@ msgstr "Yazarlar (%d)"
 msgid "Auto-link Authors to Users"
 msgstr "Yazarları Kullanıcılara Otomatik Bağla"
 
+#: inc/class-simplyconf-license-manager.php:197
+msgid ""
+"Automated and broadcast email to authors and reviewers with templates and "
+"logs."
+msgstr ""
+"Şablonlar ve günlük kayıtlarıyla Yazarlara ve Değerlendirenlere otomatik ve "
+"toplu e-posta gönderimi."
+
 #: src/components/admin/abstracts/Settings.js:272
 msgid "Automatically link authors to existing WordPress users based on email"
 msgstr ""
@@ -824,24 +887,24 @@ msgstr ""
 msgid "Available Track Chairs"
 msgstr "Mevcut Oturum Grubu Başkanları"
 
-#: src/components/shared/abstracts/AbstractWizard.js:360
-#: src/components/shared/abstracts/AbstractWizard.js:431
-#: src/components/shared/abstracts/AbstractWizard.js:492
-#: src/components/shared/attachments/DocumentsStep.js:144
-#: src/components/shared/attachments/DocumentsStep.js:414
+#: src/components/shared/abstracts/AbstractWizard.js:368
+#: src/components/shared/abstracts/AbstractWizard.js:443
+#: src/components/shared/abstracts/AbstractWizard.js:505
+#: src/components/shared/attachments/DocumentsStep.js:153
+#: src/components/shared/attachments/DocumentsStep.js:423
 msgid "Back"
 msgstr "Geri"
 
-#: src/components/frontend/auth/Register.js:374
-#: src/components/frontend/auth/Register.js:601
+#: src/components/frontend/auth/Register.js:392
+#: src/components/frontend/auth/Register.js:619
 msgid "Back to Login"
 msgstr "Giriş Sayfasına Dön"
 
-#: src/components/shared/abstracts/AbstractView.js:624
+#: src/components/shared/abstracts/AbstractView.js:680
 msgid "Back to Submissions"
 msgstr "Başvurulara Dön"
 
-#: src/components/admin/appearance/Appearance.js:534
+#: src/components/admin/appearance/Appearance.js:693
 msgid "Base Font Size"
 msgstr "Temel Yazı Tipi Boyutu"
 
@@ -849,11 +912,11 @@ msgstr "Temel Yazı Tipi Boyutu"
 msgid "Basic Info"
 msgstr "Temel Bilgiler"
 
-#: src/components/frontend/auth/Register.js:157
+#: src/components/frontend/auth/Register.js:162
 msgid "Basic Information"
 msgstr "Temel Bilgiler"
 
-#: src/components/admin/appearance/Appearance.js:682
+#: src/components/admin/appearance/Appearance.js:841
 msgid "Border Radius"
 msgstr "Kenarlık Yarıçapı"
 
@@ -861,21 +924,28 @@ msgstr "Kenarlık Yarıçapı"
 msgid "Brief description of this status"
 msgstr "Bu durumun kısa açıklaması"
 
-#: src/components/shared/UpgradePrompt.js:58
+#: src/components/shared/UpgradePrompt.js:62
 msgid "Browse Add-Ons"
 msgstr "Eklentilere Göz At"
 
-#: src/Admin.js:291
+#: inc/class-simplyconf-license-manager.php:211
+msgid ""
+"Build and publish a conference agenda with sessions, rooms, and time slots."
+msgstr ""
+"Oturumlar, salonlar ve zaman aralıklarıyla bir konferans gündemi oluşturun "
+"ve yayımlayın."
+
+#: src/Admin.js:297
 msgid "Builder"
 msgstr "Oluşturucu"
 
 #: src/components/admin/tracks/Tracks.js:533
-#: src/components/frontend/submissions/Submissions.js:916
+#: src/components/frontend/submissions/Submissions.js:919
 #: src/components/shared/customFields/CustomFieldsAdmin.js:384
 msgid "Bulk Actions"
 msgstr "Toplu İşlemler"
 
-#: src/components/admin/users/Users.js:815
+#: src/components/admin/users/Users.js:831
 msgid "Bulk Actions ({count})"
 msgstr "Toplu İşlemler ({count})"
 
@@ -905,8 +975,8 @@ msgstr "Toplu Atama (%d oturum grubu)"
 #: src/components/admin/abstracts/Abstracts.js:1115
 #: src/components/admin/abstracts/Attachments.js:131
 #: src/components/admin/abstracts/Authors.js:782
-#: src/components/admin/appearance/Appearance.js:794
-#: src/components/admin/appearance/Appearance.js:826
+#: src/components/admin/appearance/Appearance.js:953
+#: src/components/admin/appearance/Appearance.js:985
 #: src/components/admin/dashboard/DashboardSetup.js:83
 #: src/components/admin/events/Events.js:158
 #: src/components/admin/events/Events.js:995
@@ -916,10 +986,10 @@ msgstr "Toplu Atama (%d oturum grubu)"
 #: src/components/admin/tracks/Tracks.js:603
 #: src/components/admin/users/EditUser.js:128
 #: src/components/admin/users/Users.js:467
-#: src/components/admin/users/Users.js:752
-#: src/components/admin/users/Users.js:952
-#: src/components/admin/users/Users.js:1193
-#: src/components/admin/users/Users.js:1292
+#: src/components/admin/users/Users.js:768
+#: src/components/admin/users/Users.js:968
+#: src/components/admin/users/Users.js:1209
+#: src/components/admin/users/Users.js:1308
 #: src/components/frontend/submissions/Submissions.js:264
 #: src/components/frontend/submissions/Submissions.js:299
 #: src/components/shared/abstracts/AuthorManagement.js:164
@@ -934,11 +1004,19 @@ msgstr "İptal"
 msgid "Cannot upload file: missing entity or event context"
 msgstr "Dosya yüklenemiyor: varlık veya etkinlik bağlamı eksik"
 
+#: src/components/shared/abstracts/AbstractView.js:772
+msgid "Change status"
+msgstr "Durumu değiştir"
+
 #: src/components/admin/abstracts/Abstracts.js:711
 #: src/components/admin/abstracts/Abstracts.js:1076
 #: src/hooks/useAbstractColumns.js:412
 msgid "Change Status"
 msgstr "Durumu Değiştir"
+
+#: src/components/shared/abstracts/AbstractView.js:768
+msgid "Change status:"
+msgstr "Durumu değiştir:"
 
 #: src/components/shared/abstracts/CountLabel.js:40
 #: src/components/shared/abstracts/CountLabel.js:45
@@ -980,7 +1058,11 @@ msgstr "Şehir"
 msgid "Clear Filters"
 msgstr "Filtreleri Temizle"
 
-#: src/components/frontend/submissions/Submissions.js:920
+#: src/components/admin/support/Support.js:215
+msgid "Clear log"
+msgstr "Günlüğü temizle"
+
+#: src/components/frontend/submissions/Submissions.js:923
 msgid "Clear Selection"
 msgstr "Seçimi Temizle"
 
@@ -988,11 +1070,11 @@ msgstr "Seçimi Temizle"
 msgid "Click \"Add Author\" to get started"
 msgstr "Başlamak için \"Yazar Ekle\"ye tıklayın"
 
-#: src/components/admin/users/Users.js:1229
+#: src/components/admin/users/Users.js:1245
 msgid "Click \"Add New\" in WordPress Users"
 msgstr "WordPress Kullanıcılar bölümünde \"Yeni Ekle\"ye tıklayın"
 
-#: src/components/admin/users/Users.js:1226
+#: src/components/admin/users/Users.js:1242
 msgid "Click \"Go to WordPress Users\" below"
 msgstr "Aşağıdaki \"WordPress Kullanıcılarına Git\"e tıklayın"
 
@@ -1000,7 +1082,7 @@ msgstr "Aşağıdaki \"WordPress Kullanıcılarına Git\"e tıklayın"
 msgid "Click or drag a file to upload"
 msgstr "Yüklemek için tıklayın veya bir dosya sürükleyin"
 
-#: src/components/shared/attachments/DocumentsStep.js:290
+#: src/components/shared/attachments/DocumentsStep.js:299
 msgid "Click or drag files to upload"
 msgstr "Yüklemek için tıklayın veya dosyaları sürükleyin"
 
@@ -1021,8 +1103,8 @@ msgstr "Sıralamak için tıklayın"
 #: src/components/admin/abstracts/Authors.js:707
 #: src/components/admin/events/Events.js:620
 #: src/components/admin/tracks/TrackChairAssignmentModal.js:214
-#: src/components/admin/users/Users.js:980
-#: src/components/shared/abstracts/AbstractView.js:625
+#: src/components/admin/users/Users.js:996
+#: src/components/shared/abstracts/AbstractView.js:681
 #: src/components/shared/attachments/FilePreview.js:195
 msgid "Close"
 msgstr "Kapat"
@@ -1032,7 +1114,7 @@ msgstr "Kapat"
 msgid "Color"
 msgstr "Renk"
 
-#: src/components/frontend/submissions/Submissions.js:973
+#: src/components/frontend/submissions/Submissions.js:976
 msgid "Columns"
 msgstr "Sütunlar"
 
@@ -1044,8 +1126,8 @@ msgstr ""
 "Virgülle ayrılmış MIME türleri veya uzantılar. Tüm yaygın belge türlerine "
 "izin vermek için boş bırakın."
 
-#: src/components/frontend/auth/Login.js:59
-#: src/components/frontend/auth/Register.js:89
+#: src/components/frontend/auth/Login.js:62
+#: src/components/frontend/auth/Register.js:94
 msgid "Complete"
 msgstr "Tamamlandı"
 
@@ -1057,7 +1139,7 @@ msgstr "Koşullu"
 msgid "Conditional Logic"
 msgstr "Koşullu Mantık"
 
-#: src/Admin.js:309
+#: src/Admin.js:315
 msgid "Conference Program"
 msgstr "Konferans Programı"
 
@@ -1074,7 +1156,7 @@ msgstr "Bu etkinlik için konferans kayıt ödemesi gerekli değildir."
 msgid "Configuration"
 msgstr "Yapılandırma"
 
-#: src/components/admin/abstracts/Settings.js:609
+#: src/components/admin/abstracts/Settings.js:589
 msgid ""
 "Configure abstract submissions, author requirements, and attachment settings"
 " for this event"
@@ -1086,7 +1168,7 @@ msgstr ""
 msgid "Configure custom fields for abstracts and authors"
 msgstr "Özetler ve yazarlar için özel alanları yapılandırın"
 
-#: src/components/admin/users/Settings.js:507
+#: src/components/admin/users/Settings.js:510
 msgid ""
 "Configure user registration, login, and password requirements for this "
 "event."
@@ -1094,7 +1176,7 @@ msgstr ""
 "Bu etkinlik için kullanıcı kaydı, oturum açma ve parola gereksinimlerini "
 "yapılandırın."
 
-#: src/components/frontend/auth/Register.js:167
+#: src/components/frontend/auth/Register.js:172
 msgid "Confirm & Submit"
 msgstr "Onayla ve Gönder"
 
@@ -1106,7 +1188,7 @@ msgstr "Onayla ve Gönder"
 msgid "Confirmation"
 msgstr "Onay"
 
-#: src/components/admin/licenses/Licenses.js:417
+#: src/components/admin/licenses/Licenses.js:667
 msgid "Contact support for license-related issues"
 msgstr "Lisansla ilgili sorunlar için destek ekibiyle iletişime geçin"
 
@@ -1118,16 +1200,28 @@ msgstr "içerir"
 msgid "Content"
 msgstr "İçerik"
 
-#: src/components/shared/attachments/DocumentsStep.js:149
+#: src/components/shared/attachments/DocumentsStep.js:158
 msgid "Continue"
 msgstr "Devam Et"
 
+#: src/components/admin/support/Support.js:254
+msgid "Copy debug report"
+msgstr "Hata ayıklama raporunu kopyala"
+
+#: src/components/admin/support/Support.js:237
+msgid ""
+"Copy this report and paste it into your reply to SimplyConf support, or "
+"download it and attach the file."
+msgstr ""
+"Bu raporu kopyalayıp SimplyConf desteğine vereceğiniz yanıta yapıştırın veya"
+" indirip dosyayı ekleyin."
+
 #: src/components/admin/abstracts/Abstracts.js:918
-#: src/components/admin/users/Users.js:1022
+#: src/components/admin/users/Users.js:1038
 msgid "Core Identity Columns (Always Visible)"
 msgstr "Temel Kimlik Sütunları (Her Zaman Görünür)"
 
-#: src/components/shared/abstracts/AbstractView.js:1275
+#: src/components/shared/abstracts/AbstractView.js:1357
 msgid "Corresponding"
 msgstr "Sorumlu"
 
@@ -1135,9 +1229,25 @@ msgstr "Sorumlu"
 msgid "Corresponding Author"
 msgstr "Sorumlu Yazar"
 
-#: src/hooks/useAbstractFormState.js:753 src/hooks/useAbstractFormState.js:763
+#: src/components/admin/support/Support.js:62
+msgid "Could not change debug mode."
+msgstr "Hata ayıklama modu değiştirilemedi."
+
+#: src/components/admin/support/Support.js:132
+msgid "Could not copy automatically"
+msgstr "Otomatik olarak kopyalanamadı"
+
+#: src/hooks/useAbstractFormState.js:794 src/hooks/useAbstractFormState.js:804
 msgid "Could not prepare the submission for upload."
 msgstr "Başvuru yükleme için hazırlanamadı."
+
+#: src/components/admin/users/Users.js:504
+msgid "Could not sync users. Please try again."
+msgstr "Kullanıcılar eşitlenemedi. Lütfen tekrar deneyin."
+
+#: src/components/admin/licenses/Licenses.js:89
+msgid "Could not verify that license key."
+msgstr "Lisans anahtarı doğrulanamadı."
 
 #: src/components/admin/abstracts/Settings.js:98
 msgid "Count Mode"
@@ -1148,7 +1258,7 @@ msgstr "Sayım Modu"
 msgid "Country"
 msgstr "Ülke"
 
-#: src/components/admin/appearance/Appearance.js:528
+#: src/components/admin/appearance/Appearance.js:687
 msgid "Courier New"
 msgstr "Courier New"
 
@@ -1157,12 +1267,12 @@ msgstr "Courier New"
 #: src/components/admin/events/Events.js:1030
 #: src/components/admin/events/StatusManagement.js:336
 #: src/components/admin/tracks/Tracks.js:553
-#: src/components/admin/users/Users.js:890
+#: src/components/admin/users/Users.js:906
 #: src/components/shared/customFields/CustomFieldsAdmin.js:396
 msgid "Create"
 msgstr "Oluştur"
 
-#: src/components/admin/users/Users.js:1184
+#: src/components/admin/users/Users.js:1200
 msgid "Create {user}"
 msgstr "{user} Oluştur"
 
@@ -1176,15 +1286,15 @@ msgstr ""
 "oluşturun. Bu sayfa, en iyi görüntüleme için SimplyConf Dashboard bloğunu "
 "kullanacaktır."
 
-#: src/components/frontend/auth/Register.js:355
+#: src/components/frontend/auth/Register.js:373
 msgid "Create a strong password (min. %d characters)"
 msgstr "Güçlü bir parola oluşturun (en az %d karakter)"
 
-#: src/components/frontend/auth/Register.js:565
+#: src/components/frontend/auth/Register.js:583
 msgid "Create Account"
 msgstr "Hesap Oluştur"
 
-#: src/Admin.js:79
+#: src/Admin.js:80
 msgid "Create an Event"
 msgstr "Etkinlik Oluştur"
 
@@ -1192,23 +1302,23 @@ msgstr "Etkinlik Oluştur"
 msgid "Create Dashboard Page"
 msgstr "Pano Sayfası Oluştur"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:106
-#: src/components/shared/abstracts/AbstractWizard.js:658
+#: src/components/shared/abstracts/AbstractSinglePage.js:107
+#: src/components/shared/abstracts/AbstractWizard.js:689
 msgid "Create New %s"
 msgstr "Yeni %s Oluştur"
 
-#: src/components/frontend/auth/Login.js:255
+#: src/components/frontend/auth/Login.js:275
 msgid "Create one"
 msgstr "Bir tane oluşturun"
 
-#: src/components/frontend/auth/Register.js:620
+#: src/components/frontend/auth/Register.js:638
 msgid "Create Your Account"
 msgstr "Hesabınızı Oluşturun"
 
 #: src/components/admin/abstracts/Abstracts.js:998
 #: src/components/admin/events/Events.js:945
 #: src/components/frontend/submissions/Submissions.js:699
-#: src/components/frontend/submissions/Submissions.js:994
+#: src/components/frontend/submissions/Submissions.js:997
 #: src/hooks/useAbstractColumns.js:325
 msgid "Created"
 msgstr "Oluşturuldu"
@@ -1221,7 +1331,7 @@ msgstr "Oluşturulma Tarihi"
 msgid "Current Event"
 msgstr "Geçerli Etkinlik"
 
-#: src/components/shared/abstracts/AbstractView.js:1369
+#: src/components/shared/abstracts/AbstractView.js:1451
 msgid "Current Status:"
 msgstr "Geçerli Durum:"
 
@@ -1229,27 +1339,27 @@ msgstr "Geçerli Durum:"
 msgid "Currently Assigned"
 msgstr "Şu Anda Atanmış"
 
-#: src/components/admin/appearance/Appearance.js:724
+#: src/components/admin/appearance/Appearance.js:883
 msgid "Custom CSS"
 msgstr "Özel CSS"
 
-#: src/Admin.js:191 src/Admin.js:209 src/Admin.js:227
+#: src/Admin.js:197 src/Admin.js:215 src/Admin.js:233
 #: src/components/admin/abstracts/Authors.js:732
 #: src/components/admin/abstracts/FormBuilder.js:23
 #: src/components/admin/abstracts/Wrapper.js:44
 #: src/components/admin/abstracts/Wrapper.js:102
 #: src/components/admin/users/ViewUser.js:179
 #: src/components/admin/users/Wrapper.js:66
-#: src/components/frontend/submissions/Submissions.js:1012
+#: src/components/frontend/submissions/Submissions.js:1015
 #: src/components/shared/customFields/CustomFieldsAdmin.js:48
 msgid "Custom Fields"
 msgstr "Özel Alanlar"
 
-#: src/components/admin/appearance/Appearance.js:293
+#: src/components/admin/appearance/Appearance.js:408
 msgid "Customize colors, typography, and layout for your conference site"
 msgstr "Konferans siteniz için renkleri, tipografiyi ve düzeni özelleştirin"
 
-#: src/components/admin/events/TerminologySettings.js:188
+#: src/components/admin/events/TerminologySettings.js:213
 msgid ""
 "Customize how entities are labeled throughout the system. Leave fields blank"
 " to use default translations."
@@ -1259,12 +1369,12 @@ msgstr ""
 
 #: src/components/admin/abstracts/Abstracts.js:893
 #: src/components/admin/abstracts/Authors.js:580
-#: src/components/admin/users/Users.js:997
-#: src/components/frontend/submissions/Submissions.js:949
+#: src/components/admin/users/Users.js:1013
+#: src/components/frontend/submissions/Submissions.js:952
 msgid "Customize which columns are visible in your table view"
 msgstr "Tablo görünümünde hangi sütunların görünür olacağını özelleştirin"
 
-#: src/Admin.js:152 src/Frontend.js:184 classes/admin-menu.php:32
+#: src/Admin.js:158 src/Frontend.js:184 classes/admin-menu.php:32
 #: classes/admin-menu.php:33
 msgid "Dashboard"
 msgstr "Kontrol Paneli"
@@ -1302,21 +1412,46 @@ msgstr "Oluşturulma Tarihi"
 msgid "days to deadline"
 msgstr "son tarihe kalan gün"
 
-#: src/components/admin/licenses/Licenses.js:229
+#: src/components/admin/licenses/Licenses.js:375
 msgid "Deactivate License"
 msgstr "Lisansı Devre Dışı Bırak"
 
-#: src/components/admin/licenses/Licenses.js:160
+#: src/components/admin/licenses/Licenses.js:241
 msgid "Deactivated"
 msgstr "Devre Dışı Bırakıldı"
 
-#: src/components/admin/licenses/Licenses.js:102
+#: src/components/admin/licenses/Licenses.js:183
 msgid "Deactivation failed"
 msgstr "Devre dışı bırakma başarısız oldu"
 
 #: src/components/admin/events/Events.js:251
 msgid "Deadline"
 msgstr "Son Tarih"
+
+#: src/components/admin/support/Support.js:81
+msgid "Debug log cleared"
+msgstr "Hata ayıklama günlüğü temizlendi"
+
+#: src/components/admin/support/Support.js:160
+#: src/components/admin/support/Support.js:191
+msgid "Debug mode"
+msgstr "Hata ayıklama modu"
+
+#: src/components/admin/support/Support.js:68
+msgid "Debug mode is off"
+msgstr "Hata ayıklama modu kapalı"
+
+#: src/components/admin/support/Support.js:67
+msgid "Debug mode is on"
+msgstr "Hata ayıklama modu açık"
+
+#: src/components/admin/support/Support.js:221
+msgid "Debug report"
+msgstr "Hata ayıklama raporu"
+
+#: src/components/admin/support/Support.js:120
+msgid "Debug report copied"
+msgstr "Hata ayıklama raporu kopyalandı"
 
 #: src/components/admin/events/StatusManagement.js:234
 msgid "Default"
@@ -1358,8 +1493,8 @@ msgstr "Varsayılan durumlar başarıyla ilklendirildi"
 #: src/components/frontend/submissions/Submissions.js:259
 #: src/components/frontend/submissions/Submissions.js:297
 #: src/components/frontend/submissions/Submissions.js:586
-#: src/components/shared/attachments/DocumentsStep.js:385
-#: src/components/shared/attachments/DocumentsStep.js:395
+#: src/components/shared/attachments/DocumentsStep.js:394
+#: src/components/shared/attachments/DocumentsStep.js:404
 #: src/components/shared/attachments/FileList.js:234
 #: src/components/shared/attachments/FileList.js:295
 #: src/components/shared/customFields/CustomFieldsAdmin.js:135
@@ -1400,7 +1535,7 @@ msgstr "Alanı Sil"
 
 #: src/components/admin/abstracts/Attachments.js:295
 #: src/components/frontend/attachments/Attachments.js:311
-#: src/components/shared/attachments/DocumentsStep.js:377
+#: src/components/shared/attachments/DocumentsStep.js:386
 msgid "Delete File"
 msgstr "Dosyayı Sil"
 
@@ -1412,7 +1547,7 @@ msgstr "Dosyaları Sil"
 #: src/components/admin/abstracts/Attachments.js:368
 #: src/components/admin/events/Events.js:487
 #: src/components/admin/tracks/Tracks.js:523
-#: src/components/admin/users/Users.js:806
+#: src/components/admin/users/Users.js:822
 #: src/components/frontend/submissions/Submissions.js:342
 #: src/components/shared/customFields/CustomFieldsAdmin.js:374
 msgid "Delete Selected"
@@ -1451,7 +1586,7 @@ msgstr "Azalan"
 #: src/components/admin/events/StatusManagement.js:461
 #: src/components/admin/tracks/Tracks.js:350
 #: src/components/admin/tracks/Tracks.js:631
-#: src/components/shared/abstracts/AbstractView.js:738
+#: src/components/shared/abstracts/AbstractView.js:820
 msgid "Description"
 msgstr "Açıklama"
 
@@ -1459,15 +1594,15 @@ msgstr "Açıklama"
 msgid "Detailed review notes and comments"
 msgstr "Ayrıntılı değerlendirme notları ve yorumlar"
 
-#: src/components/frontend/auth/Register.js:161
+#: src/components/frontend/auth/Register.js:166
 msgid "Details"
 msgstr "Ayrıntılar"
 
-#: src/Admin.js:268
+#: src/Admin.js:274
 msgid "Discount Codes"
 msgstr "İndirim Kodları"
 
-#: inc/class-simplyconf-notices.php:265 classes/frontend-dashboard.php:414
+#: inc/class-simplyconf-notices.php:265 classes/frontend-dashboard.php:480
 msgid "Dismiss"
 msgstr "Kapat"
 
@@ -1520,30 +1655,58 @@ msgstr "Belgeler"
 msgid "does not equal"
 msgstr "eşit değil"
 
-#: src/components/admin/licenses/Licenses.js:312
+#: src/components/admin/licenses/Licenses.js:458
 msgid "Don't have a license?"
 msgstr "Lisansınız yok mu?"
 
-#: src/components/frontend/auth/Login.js:245
+#: src/components/frontend/auth/Login.js:265
 msgid "Don't have an account?"
 msgstr "Hesabınız yok mu?"
 
+#: src/components/admin/licenses/Licenses.js:321
+msgid "Don't own it yet?"
+msgstr "Henüz sahip değil misiniz?"
+
 #: src/components/admin/abstracts/Attachments.js:284
+#: src/components/admin/support/Support.js:262
 #: src/components/frontend/attachments/Attachments.js:303
-#: src/components/shared/abstracts/AbstractView.js:537
+#: src/components/shared/abstracts/AbstractView.js:593
 #: src/components/shared/attachments/FileList.js:226
 #: src/components/shared/attachments/FileList.js:287
 #: src/components/shared/attachments/FilePreview.js:188
 msgid "Download"
 msgstr "İndir"
 
+#: src/components/admin/licenses/Licenses.js:312
+msgid "Download add-on"
+msgstr "Eklentiyi indir"
+
+#: src/components/admin/licenses/Licenses.js:512
+msgid ""
+"Download and install your purchased add-ons, then activate each license key "
+"below. Each add-on is a separate plugin and needs its own key for updates "
+"and support."
+msgstr ""
+"Satın aldığınız eklentileri indirip yükleyin, ardından aşağıdaki her lisans "
+"anahtarını etkinleştirin. Her eklenti ayrı bir eklentidir ve güncellemeler "
+"ile destek için kendi anahtarına ihtiyaç duyar."
+
 #: src/components/admin/abstracts/Attachments.js:106
 #: src/components/frontend/attachments/Attachments.js:176
-#: src/components/shared/abstracts/AbstractView.js:488
+#: src/components/shared/abstracts/AbstractView.js:544
 #: src/components/shared/attachments/FileList.js:55
 #: src/components/shared/attachments/FilePreview.js:77
 msgid "Download failed. Please try again."
 msgstr "İndirme başarısız oldu. Lütfen tekrar deneyin."
+
+#: src/components/admin/licenses/Licenses.js:289
+msgid "Download the add-on from your account."
+msgstr "Eklentiyi hesabınızdan indirin."
+
+#: inc/class-simplyconf-addon-guard.php:162
+#: inc/class-simplyconf-addon-guard.php:197
+msgid "Download the current version from your account"
+msgstr "Güncel sürümü hesabınızdan indirin"
 
 #: src/components/shared/attachments/FilePreview.js:117
 msgid "Download to View"
@@ -1555,22 +1718,22 @@ msgstr "Görüntülemek için indirin"
 msgid "Downloads"
 msgstr "İndirmeler"
 
-#: src/hooks/useAbstractFormState.js:271
+#: src/hooks/useAbstractFormState.js:295
 msgid "Draft"
 msgstr "Taslak"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:127
-#: src/components/shared/abstracts/AbstractWizard.js:679
+#: src/components/shared/abstracts/AbstractSinglePage.js:128
+#: src/components/shared/abstracts/AbstractWizard.js:710
 msgid "Draft Saved (ID: %d) - Only visible to you until submitted"
 msgstr ""
 "Taslak Kaydedildi (ID: %d) - Başvuru yapılana kadar yalnızca siz "
 "görebilirsiniz"
 
-#: src/hooks/useAbstractFormState.js:834 src/hooks/useAbstractFormState.js:860
+#: src/hooks/useAbstractFormState.js:875 src/hooks/useAbstractFormState.js:901
 msgid "Draft saved successfully!"
 msgstr "Taslak başarıyla kaydedildi!"
 
-#: src/hooks/useAbstractFormState.js:719 src/hooks/useAbstractFormState.js:806
+#: src/hooks/useAbstractFormState.js:760 src/hooks/useAbstractFormState.js:847
 msgid ""
 "Draft status not found. Please ensure statuses are configured for this "
 "event."
@@ -1578,7 +1741,7 @@ msgstr ""
 "Taslak durumu bulunamadı. Lütfen bu Etkinlik için durumların "
 "yapılandırıldığından emin olun."
 
-#: src/hooks/useAbstractFormState.js:965
+#: src/hooks/useAbstractFormState.js:1006
 msgid "Draft submitted successfully!"
 msgstr "Taslak başarıyla gönderildi!"
 
@@ -1595,8 +1758,8 @@ msgid "Dropdown Select"
 msgstr "Açılır Liste Seçimi"
 
 #: src/components/admin/users/Settings.js:162
-msgid "e.g., /dashboard or /profile"
-msgstr "örn. /dashboard veya /profile"
+msgid "e.g., /members/ or https://example.com/welcome/"
+msgstr "örn. /members/ veya https://example.com/welcome/"
 
 #: src/components/admin/events/StatusManagement.js:439
 msgid "e.g., draft, submitted"
@@ -1617,9 +1780,9 @@ msgid "Edit"
 msgstr "Düzenle"
 
 #: src/components/admin/abstracts/Authors.js:776
-#: src/components/shared/abstracts/AbstractSinglePage.js:104
-#: src/components/shared/abstracts/AbstractView.js:702
-#: src/components/shared/abstracts/AbstractWizard.js:656
+#: src/components/shared/abstracts/AbstractSinglePage.js:105
+#: src/components/shared/abstracts/AbstractView.js:758
+#: src/components/shared/abstracts/AbstractWizard.js:687
 msgid "Edit %s"
 msgstr "%s Düzenle"
 
@@ -1640,7 +1803,7 @@ msgstr "Alanı Düzenle"
 msgid "Edit Roles"
 msgstr "Rolleri Düzenle"
 
-#: src/components/admin/users/Users.js:1160
+#: src/components/admin/users/Users.js:1176
 msgid "Edit Roles for"
 msgstr "için Rolleri Düzenle"
 
@@ -1652,7 +1815,7 @@ msgstr "Oturumu Düzenle"
 msgid "Edit Status"
 msgstr "Durumu Düzenle"
 
-#: src/components/admin/users/Users.js:1241
+#: src/components/admin/users/Users.js:1257
 msgid "Edit the user to add custom fields and assign roles"
 msgstr "Özel alanlar eklemek ve roller atamak için kullanıcıyı düzenleyin"
 
@@ -1661,13 +1824,13 @@ msgstr "Özel alanlar eklemek ve roller atamak için kullanıcıyı düzenleyin"
 msgid "Edit Track"
 msgstr "Oturum Grubunu Düzenle"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:144
-#: src/components/shared/abstracts/AbstractWizard.js:696
+#: src/components/shared/abstracts/AbstractSinglePage.js:145
+#: src/components/shared/abstracts/AbstractWizard.js:727
 msgid "Editing Draft (Not yet submitted)"
 msgstr "Taslak Düzenleniyor (Henüz gönderilmedi)"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:149
-#: src/components/shared/abstracts/AbstractWizard.js:701
+#: src/components/shared/abstracts/AbstractSinglePage.js:150
+#: src/components/shared/abstracts/AbstractWizard.js:732
 msgid "Editing Submitted %s"
 msgstr "Gönderilen %s Düzenleniyor"
 
@@ -1681,25 +1844,26 @@ msgstr "Gönderilen %s Düzenleniyor"
 msgid "Email"
 msgstr "E-posta"
 
-#: src/components/frontend/auth/Login.js:293
+#: src/components/frontend/auth/Login.js:313
 msgid "Email address"
 msgstr "E-posta adresi"
 
-#: src/components/frontend/auth/Register.js:319
+#: src/components/frontend/auth/Register.js:337
 msgid "Email Address"
 msgstr "E-posta Adresi"
 
-#: src/components/frontend/auth/Register.js:507
+#: src/components/frontend/auth/Register.js:525
 msgid "Email:"
 msgstr "E-posta:"
 
-#: src/Admin.js:239 src/components/admin/dashboard/Dashboard.js:292
-#: src/components/admin/dashboard/Dashboard.js:320 classes/admin-menu.php:77
+#: src/Admin.js:245 src/components/admin/dashboard/Dashboard.js:292
+#: src/components/admin/dashboard/Dashboard.js:320
+#: inc/class-simplyconf-license-manager.php:194 classes/admin-menu.php:77
 #: classes/admin-menu.php:78
 msgid "Emails"
 msgstr "E-postalar"
 
-#: src/components/admin/licenses/Licenses.js:382 inc/addons.php:206
+#: src/components/admin/licenses/Licenses.js:632 inc/addons.php:206
 msgid "Emails Add-On"
 msgstr "E-postalar Eklentisi"
 
@@ -1746,10 +1910,20 @@ msgstr "Bitiş Saati"
 msgid "Enter %s"
 msgstr "%s girin"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:254
-#: src/components/shared/abstracts/AbstractWizard.js:296
+#: src/components/shared/abstracts/AbstractSinglePage.js:259
+#: src/components/shared/abstracts/AbstractWizard.js:303
 msgid "Enter %s text..."
 msgstr "%s metnini girin..."
+
+#: src/components/admin/licenses/Licenses.js:530
+msgid ""
+"Enter any of your SimplyConf license keys and we’ll find every add-on your "
+"purchase includes, then download and install them for you — no manual "
+"uploads."
+msgstr ""
+"SimplyConf lisans anahtarlarınızdan herhangi birini girin; satın alımınıza "
+"dahil olan tüm eklentileri bulalım, sizin için indirip kuralım — manuel "
+"yükleme gerekmez."
 
 #: src/components/admin/events/CreateEvent.js:186
 #: src/components/admin/events/EditEvent.js:234
@@ -1804,23 +1978,28 @@ msgstr "Oturum Grubu açıklamasını girin (isteğe bağlı)"
 msgid "Enter track name"
 msgstr "Oturum Grubu adını girin"
 
-#: src/components/frontend/auth/Login.js:150
+#: src/components/frontend/auth/Login.js:170
 msgid "Enter your credentials to access your account"
 msgstr "Hesabınıza erişmek için kimlik bilgilerinizi girin"
 
-#: src/components/frontend/auth/Register.js:311
+#: src/components/frontend/auth/Register.js:329
 msgid "Enter your email address and create a password for your account."
 msgstr "E-posta adresinizi girin ve hesabınız için bir parola oluşturun."
 
-#: src/components/frontend/auth/Login.js:155
+#: src/components/frontend/auth/Login.js:175
 msgid "Enter your email to receive reset instructions"
 msgstr "Sıfırlama talimatlarını almak için e-posta adresinizi girin"
 
-#: src/components/admin/licenses/Licenses.js:293
+#: src/components/shared/UpgradePrompt.js:128
+msgid "Enter your license key"
+msgstr "Lisans anahtarınızı girin"
+
+#: src/components/admin/licenses/Licenses.js:439
+#: src/components/admin/licenses/Licenses.js:548
 msgid "Enter your license key from simplyconf.com"
 msgstr "simplyconf.com adresinden lisans anahtarınızı girin"
 
-#: src/components/frontend/auth/Login.js:159
+#: src/components/frontend/auth/Login.js:179
 msgid "Enter your new password"
 msgstr "Yeni parolanızı girin"
 
@@ -1836,7 +2015,7 @@ msgstr "eşittir"
 msgid "Error"
 msgstr "Hata"
 
-#: src/components/admin/appearance/Appearance.js:486
+#: src/components/admin/appearance/Appearance.js:645
 msgid "Error Color"
 msgstr "Hata Rengi"
 
@@ -1858,10 +2037,10 @@ msgid "Error: User ID is required"
 msgstr "Hata: Kullanıcı ID gereklidir"
 
 #: src/components/admin/abstracts/Attachments.js:240
-#: src/components/shared/abstracts/AbstractSinglePage.js:373
-#: src/components/shared/abstracts/AbstractView.js:1012
-#: src/components/shared/abstracts/AbstractWizard.js:113
-#: src/components/shared/abstracts/AbstractWizard.js:121
+#: src/components/shared/abstracts/AbstractSinglePage.js:380
+#: src/components/shared/abstracts/AbstractView.js:1094
+#: src/components/shared/abstracts/AbstractWizard.js:115
+#: src/components/shared/abstracts/AbstractWizard.js:123
 #: inc/class-dashboard-setup.php:59 blocks/dashboard/index.js:61
 #: blocks/login/index.js:58 blocks/register/index.js:58
 msgid "Event"
@@ -1871,11 +2050,11 @@ msgstr "Etkinlik"
 msgid "Event {status} successfully"
 msgstr "Etkinlik {status} olarak başarıyla güncellendi"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:370
+#: src/components/shared/abstracts/AbstractSinglePage.js:377
 msgid "Event & Track"
 msgstr "Etkinlik ve Oturum Grubu"
 
-#: src/components/admin/events/TerminologySettings.js:85
+#: src/components/admin/events/TerminologySettings.js:86
 msgid "Event categories"
 msgstr "Etkinlik kategorileri"
 
@@ -1893,7 +2072,7 @@ msgstr "Etkinlik Ayrıntıları"
 msgid "Event ID: "
 msgstr "Etkinlik ID: "
 
-#: src/components/shared/abstracts/AbstractView.js:984
+#: src/components/shared/abstracts/AbstractView.js:1066
 msgid "Event Information"
 msgstr "Etkinlik Bilgileri"
 
@@ -1905,11 +2084,11 @@ msgstr "Etkinlik Adı"
 msgid "Event Not Found"
 msgstr "Etkinlik Bulunamadı"
 
-#: src/components/admin/events/TerminologySettings.js:103
+#: src/components/admin/events/TerminologySettings.js:104
 msgid "Event participants"
 msgstr "Etkinlik katılımcıları"
 
-#: src/components/admin/events/TerminologySettings.js:97
+#: src/components/admin/events/TerminologySettings.js:98
 msgid "Event registrations"
 msgstr "Etkinlik kayıtları"
 
@@ -1917,16 +2096,16 @@ msgstr "Etkinlik kayıtları"
 msgid "Event Schedule"
 msgstr "Etkinlik Program Çizelgesi"
 
-#: src/components/admin/users/Users.js:1101
+#: src/components/admin/users/Users.js:1117
 msgid "Event-Specific Custom Fields"
 msgstr "Etkinliğe Özel Özel Alanlar"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:392
+#: src/components/shared/abstracts/AbstractSinglePage.js:399
 msgid "Event: "
 msgstr "Etkinlik: "
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:112
-#: src/components/shared/abstracts/AbstractWizard.js:664
+#: src/components/shared/abstracts/AbstractSinglePage.js:113
+#: src/components/shared/abstracts/AbstractWizard.js:695
 msgid "Event: %s"
 msgstr "Etkinlik: %s"
 
@@ -1934,7 +2113,7 @@ msgstr "Etkinlik: %s"
 msgid "events"
 msgstr "etkinlikler"
 
-#: src/Admin.js:157 src/components/admin/events/Events.js:466
+#: src/Admin.js:163 src/components/admin/events/Events.js:466
 #: src/components/admin/events/Wrapper.js:38
 #: src/components/admin/events/Wrapper.js:62 classes/admin-menu.php:41
 #: classes/admin-menu.php:42
@@ -1949,33 +2128,44 @@ msgstr "etkinlikler başarıyla arşivlendi"
 msgid "events deleted successfully"
 msgstr "etkinlikler başarıyla silindi"
 
+#: src/components/admin/users/Users.js:500
+msgid "Everyone is already here. No new users to add."
+msgstr "Herkes zaten burada. Eklenecek yeni kullanıcı yok."
+
 #: src/components/admin/abstracts/Settings.js:429
 msgid "Excel (XLS/XLSX)"
 msgstr "Excel (XLS/XLSX)"
 
-#: src/components/admin/licenses/Licenses.js:145
+#: src/components/admin/licenses/Licenses.js:226
 msgid "Expired"
 msgstr "Süresi Doldu"
 
-#: src/components/admin/licenses/Licenses.js:204
+#: src/components/admin/licenses/Licenses.js:350
 msgid "Expires"
 msgstr "Sona Eriyor"
 
-#: src/components/admin/appearance/Appearance.js:331
+#: src/components/admin/appearance/Appearance.js:446
 msgid "Export"
 msgstr "Dışa Aktar"
 
-#: src/components/shared/abstracts/AbstractView.js:690
-#: src/components/shared/abstracts/AbstractView.js:714
+#: inc/class-simplyconf-license-manager.php:218
+msgid "Export abstracts, reviews, and registrations to CSV, Excel, and PDF."
+msgstr ""
+"Özetleri, değerlendirmeleri ve kayıtları CSV, Excel ve PDF olarak dışa "
+"aktarın."
+
+#: src/components/shared/abstracts/AbstractView.js:746
+#: src/components/shared/abstracts/AbstractView.js:795
 #: src/hooks/useAbstractColumns.js:424
 msgid "Export PDF"
 msgstr "PDF Olarak Dışa Aktar"
 
-#: src/Admin.js:298 classes/admin-menu.php:104 classes/admin-menu.php:105
+#: src/Admin.js:304 inc/class-simplyconf-license-manager.php:215
+#: classes/admin-menu.php:104 classes/admin-menu.php:105
 msgid "Exports"
 msgstr "Dışa Aktarımlar"
 
-#: src/components/admin/licenses/Licenses.js:385 inc/addons.php:209
+#: src/components/admin/licenses/Licenses.js:635 inc/addons.php:209
 msgid "Exports Add-On"
 msgstr "Dışa Aktarım Eklentisi"
 
@@ -1996,7 +2186,7 @@ msgstr "Yalnızca Harici"
 msgid "failed"
 msgstr "başarısız oldu"
 
-#: src/components/admin/users/Users.js:519
+#: src/components/admin/users/Users.js:535
 msgid "Failed to assign roles to some users. Please try again."
 msgstr "Bazı kullanıcılara rol atanamadı. Lütfen tekrar deneyin."
 
@@ -2053,7 +2243,7 @@ msgid "Failed to download file"
 msgstr "Dosya indirilemedi"
 
 #: src/components/admin/abstracts/Abstracts.js:377
-#: src/components/shared/abstracts/AbstractView.js:146
+#: src/components/shared/abstracts/AbstractView.js:156
 msgid "Failed to export PDF"
 msgstr "PDF dışa aktarılamadı"
 
@@ -2084,7 +2274,7 @@ msgstr "Yazar bilgileri yüklenemedi"
 msgid "Failed to load authors"
 msgstr "Yazarlar yüklenemedi"
 
-#: src/components/admin/licenses/Licenses.js:53
+#: src/components/admin/licenses/Licenses.js:57
 msgid "Failed to load license information"
 msgstr "Lisans bilgileri yüklenemedi"
 
@@ -2092,7 +2282,7 @@ msgstr "Lisans bilgileri yüklenemedi"
 msgid "Failed to load preview"
 msgstr "Önizleme yüklenemedi"
 
-#: src/components/shared/abstracts/AbstractView.js:253
+#: src/components/shared/abstracts/AbstractView.js:309
 msgid "Failed to load submission details"
 msgstr "Başvuru ayrıntıları yüklenemedi"
 
@@ -2108,20 +2298,20 @@ msgstr "Özellik iptal edilemedi"
 msgid "Failed to save - Click to retry"
 msgstr "Kaydedilemedi - Yeniden denemek için tıklayın"
 
-#: src/hooks/useAbstractFormState.js:863
+#: src/hooks/useAbstractFormState.js:904
 msgid "Failed to save draft. Please try again."
 msgstr "Taslak kaydedilemedi. Lütfen tekrar deneyin."
 
-#: src/components/admin/abstracts/Settings.js:580
-#: src/components/admin/users/Settings.js:478
+#: src/components/admin/abstracts/Settings.js:560
+#: src/components/admin/users/Settings.js:481
 msgid "Failed to save settings. Please try again."
 msgstr "Ayarlar kaydedilemedi. Lütfen tekrar deneyin."
 
-#: src/components/admin/events/TerminologySettings.js:166
+#: src/components/admin/events/TerminologySettings.js:191
 msgid "Failed to save terminology settings"
 msgstr "Terminoloji ayarları kaydedilemedi"
 
-#: src/components/admin/appearance/Appearance.js:109
+#: src/components/admin/appearance/Appearance.js:189
 msgid "Failed to save theme settings"
 msgstr "Tema ayarları kaydedilemedi"
 
@@ -2148,6 +2338,7 @@ msgstr "Profil güncellenemedi"
 
 #: src/components/admin/abstracts/Abstracts.js:429
 #: src/components/admin/events/StatusManagement.js:105
+#: src/components/shared/abstracts/AbstractView.js:194
 msgid "Failed to update status"
 msgstr "Durum güncellenemedi"
 
@@ -2160,11 +2351,11 @@ msgstr "Bazı özetlerin durumu güncellenemedi"
 msgid "Failed to update user"
 msgstr "Kullanıcı güncellenemedi"
 
-#: src/components/admin/users/Users.js:602
+#: src/components/admin/users/Users.js:618
 msgid "Failed to update user roles"
 msgstr "Kullanıcı rolleri güncellenemedi"
 
-#: src/components/shared/attachments/DocumentsStep.js:233
+#: src/components/shared/attachments/DocumentsStep.js:242
 msgid "Failed to upload %s"
 msgstr "%s yüklenemedi"
 
@@ -2172,7 +2363,7 @@ msgstr "%s yüklenemedi"
 msgid "Failed to upload file"
 msgstr "Dosya yüklenemedi"
 
-#: src/utils/userSettings.js:177
+#: src/utils/userSettings.js:230
 msgid "Fair"
 msgstr "Orta"
 
@@ -2180,7 +2371,7 @@ msgstr "Orta"
 msgid "Feature granted successfully"
 msgstr "Özellik başarıyla verildi"
 
-#: src/components/shared/UpgradePrompt.js:34
+#: src/components/shared/UpgradePrompt.js:38
 msgid "Feature Not Available"
 msgstr "Özellik Kullanılamıyor"
 
@@ -2188,7 +2379,7 @@ msgstr "Özellik Kullanılamıyor"
 msgid "Feature revoked successfully"
 msgstr "Özellik başarıyla iptal edildi"
 
-#: src/components/shared/abstracts/AbstractView.js:275
+#: src/components/shared/abstracts/AbstractView.js:331
 msgid "Field %s"
 msgstr "Alan %s"
 
@@ -2224,18 +2415,18 @@ msgstr "Alan güncellendi"
 msgid "field_name"
 msgstr "field_name"
 
-#: src/components/frontend/auth/Register.js:88
+#: src/components/frontend/auth/Register.js:93
 msgid "Fields"
 msgstr "Alanlar"
 
 #: src/components/admin/abstracts/Attachments.js:200
 #: src/components/frontend/attachments/Attachments.js:246
-#: src/components/shared/abstracts/AbstractView.js:505
+#: src/components/shared/abstracts/AbstractView.js:561
 #: src/components/shared/customFields/CustomFieldFileValue.js:80
 msgid "File"
 msgstr "Dosya"
 
-#: src/components/shared/attachments/DocumentsStep.js:174
+#: src/components/shared/attachments/DocumentsStep.js:183
 msgid "File \"%s\" exceeds the maximum size of %d MB"
 msgstr "\"%s\" dosyası %d MB olan maksimum boyutu aşıyor"
 
@@ -2268,7 +2459,7 @@ msgstr "Dosya Türü"
 msgid "File type not allowed"
 msgstr "Dosya türüne izin verilmiyor"
 
-#: src/components/shared/attachments/DocumentsStep.js:163
+#: src/components/shared/attachments/DocumentsStep.js:172
 msgid "File type not allowed. Allowed types: %s"
 msgstr "Dosya türüne izin verilmiyor. İzin verilen türler: %s"
 
@@ -2283,15 +2474,15 @@ msgstr "Dosya başarıyla yüklendi"
 #: src/components/admin/abstracts/Attachments.js:441
 #: src/components/frontend/attachments/Attachments.js:404
 #: src/components/shared/attachments/AbstractFileManager.js:317
-#: src/components/shared/attachments/DocumentsStep.js:250
+#: src/components/shared/attachments/DocumentsStep.js:259
 msgid "files"
 msgstr "dosyalar"
 
-#: src/components/admin/users/Users.js:1232
+#: src/components/admin/users/Users.js:1248
 msgid "Fill in the user information and save"
 msgstr "Kullanıcı bilgilerini doldurun ve kaydedin"
 
-#: src/components/admin/users/Users.js:839
+#: src/components/admin/users/Users.js:855
 msgid "Filter by role"
 msgstr "Role göre filtrele"
 
@@ -2313,6 +2504,10 @@ msgstr "Nihai"
 msgid "Final Status"
 msgstr "Nihai Durum"
 
+#: src/components/admin/licenses/Licenses.js:556
+msgid "Find my add-ons"
+msgstr "Eklentilerimi bul"
+
 #: src/components/admin/abstracts/Authors.js:714
 #: src/components/shared/authors/AuthorForm.js:66
 msgid "First Name"
@@ -2322,19 +2517,19 @@ msgstr "Ad"
 msgid "Flags"
 msgstr "Bayraklar"
 
-#: src/components/admin/appearance/Appearance.js:506
+#: src/components/admin/appearance/Appearance.js:665
 msgid "Font Family"
 msgstr "Yazı Tipi Ailesi"
 
-#: src/components/admin/appearance/Appearance.js:504
+#: src/components/admin/appearance/Appearance.js:663
 msgid "Font Settings"
 msgstr "Yazı Tipi Ayarları"
 
-#: src/components/admin/appearance/Appearance.js:541
+#: src/components/admin/appearance/Appearance.js:700
 msgid "Font size must be between 12 and 18 pixels"
 msgstr "Yazı tipi boyutu 12 ile 18 piksel arasında olmalıdır"
 
-#: src/components/admin/appearance/Appearance.js:561
+#: src/components/admin/appearance/Appearance.js:720
 msgid "Font Weight"
 msgstr "Yazı Tipi Kalınlığı"
 
@@ -2346,11 +2541,11 @@ msgstr ""
 "En iyi sonuç için tam genişlikte bir sayfa şablonu kullanın. "
 "Kullanılamıyorsa SimplyConf otomatik olarak ayarlayacaktır."
 
-#: src/components/admin/users/Users.js:733
+#: src/components/admin/users/Users.js:749
 msgid "for full functionality."
 msgstr "tam işlevsellik için."
 
-#: src/components/frontend/auth/Login.js:264
+#: src/components/frontend/auth/Login.js:284
 msgid "Forgot your password?"
 msgstr "Şifrenizi mi unuttunuz?"
 
@@ -2366,11 +2561,11 @@ msgstr ""
 "Konferans katılımcıları için ön uç panosu. Bu blok, SimplyConf panosunun "
 "tamamını ön uçta görüntüler."
 
-#: src/components/shared/abstracts/AbstractView.js:140
+#: src/components/shared/abstracts/AbstractView.js:150
 msgid "Generating PDF..."
 msgstr "PDF Oluşturuluyor..."
 
-#: src/components/admin/appearance/Appearance.js:525
+#: src/components/admin/appearance/Appearance.js:684
 msgid "Georgia"
 msgstr "Georgia"
 
@@ -2382,7 +2577,7 @@ msgstr "%s Alın →"
 msgid "Get Exports Add-on"
 msgstr "Dışa Aktarma Eklentisini Alın"
 
-#: src/components/admin/users/Users.js:740
+#: src/components/admin/users/Users.js:756
 msgid "Get it here"
 msgstr "Buradan edinin"
 
@@ -2403,11 +2598,11 @@ msgstr "Lisanslara Git"
 msgid "Go to Submissions"
 msgstr "Başvurulara Git"
 
-#: src/components/admin/users/Users.js:1204
+#: src/components/admin/users/Users.js:1220
 msgid "Go to WordPress Users"
 msgstr "WordPress Kullanıcılarına Git"
 
-#: src/utils/userSettings.js:180
+#: src/utils/userSettings.js:233
 msgid "Good"
 msgstr "İyi"
 
@@ -2419,7 +2614,7 @@ msgstr "Izgara Görünümü"
 msgid "Help Text"
 msgstr "Yardım Metni"
 
-#: src/components/admin/appearance/Appearance.js:519
+#: src/components/admin/appearance/Appearance.js:678
 msgid "Helvetica"
 msgstr "Helvetica"
 
@@ -2459,13 +2654,13 @@ msgstr "Simge"
 msgid "ID"
 msgstr "ID"
 
-#: src/components/shared/abstracts/AbstractView.js:664
+#: src/components/shared/abstracts/AbstractView.js:720
 msgid "ID:"
 msgstr "ID:"
 
 #: src/components/admin/abstracts/Attachments.js:232
-#: src/components/shared/abstracts/AbstractSinglePage.js:155
-#: src/components/shared/abstracts/AbstractWizard.js:707
+#: src/components/shared/abstracts/AbstractSinglePage.js:156
+#: src/components/shared/abstracts/AbstractWizard.js:738
 msgid "ID: %s"
 msgstr "ID: %s"
 
@@ -2474,13 +2669,17 @@ msgstr "ID: %s"
 msgid "Images"
 msgstr "Görseller"
 
-#: src/components/admin/appearance/Appearance.js:324
+#: src/components/admin/appearance/Appearance.js:439
 msgid "Import"
 msgstr "İçe Aktar"
 
 #: src/components/admin/dashboard/Dashboard.js:657
 msgid "Inactive"
 msgstr "Etkin Değil"
+
+#: src/components/admin/support/Support.js:278
+msgid "Include event details"
+msgstr "Etkinlik ayrıntılarını dahil et"
 
 #: src/components/shared/customFields/CustomFieldsAdmin.js:691
 msgid "Include this field in user registration forms"
@@ -2520,15 +2719,46 @@ msgstr "Varsayılan Durumları Başlat"
 msgid "Initials"
 msgstr "Baş Harfler"
 
+#: src/components/admin/licenses/Licenses.js:614
+msgid "Install"
+msgstr "Kur"
+
+#: src/components/shared/UpgradePrompt.js:138
+msgid "Install add-on"
+msgstr "Eklentiyi kur"
+
+#: src/components/admin/licenses/Licenses.js:579
+msgid "Install all"
+msgstr "Tümünü kur"
+
+#: src/components/admin/licenses/Licenses.js:292
+msgid "Install and activate it under Plugins → Add New → Upload Plugin."
+msgstr ""
+"Eklentiyi Eklentiler → Yeni Ekle → Eklenti Yükle bölümünden kurup "
+"etkinleştirin."
+
 #: inc/class-simplyconf-addon-updater.php:224
 msgid "Install failed."
 msgstr "Kurulum başarısız oldu."
+
+#: src/components/admin/licenses/Licenses.js:525
+msgid "Install your add-ons automatically"
+msgstr "Eklentilerinizi otomatik olarak kurun"
+
+#: src/components/admin/licenses/Licenses.js:127
+#: src/components/shared/UpgradePrompt.js:88
+msgid "Installation failed. Please try again."
+msgstr "Kurulum başarısız oldu. Lütfen tekrar deneyin."
+
+#: src/components/admin/licenses/Licenses.js:603
+msgid "Installed"
+msgstr "Kuruldu"
 
 #: src/components/shared/customFields/CustomFieldsAdmin.js:631
 msgid "Instructions displayed below the upload field"
 msgstr "Yükleme alanının altında görüntülenen talimatlar"
 
-#: src/components/admin/licenses/Licenses.js:155
+#: src/components/admin/licenses/Licenses.js:236
 msgid "Invalid"
 msgstr "Geçersiz"
 
@@ -2536,16 +2766,30 @@ msgstr "Geçersiz"
 msgid "Invalid feature slug"
 msgstr "Geçersiz özellik kısa adı"
 
-#: src/components/admin/appearance/Appearance.js:257
+#: src/components/admin/appearance/Appearance.js:372
 msgid "Invalid JSON file. Please check the file format."
 msgstr "Geçersiz JSON dosyası. Lütfen dosya biçimini kontrol edin."
 
-#: src/components/admin/licenses/Licenses.js:285
+#: src/components/admin/licenses/Licenses.js:431
 msgid ""
 "Invalid license key format. Please enter a valid 32-character license key."
 msgstr ""
 "Geçersiz lisans anahtarı biçimi. Lütfen geçerli, 32 karakterli bir lisans "
 "anahtarı girin."
+
+#: src/components/admin/events/TerminologySettings.js:108
+#: inc/functions.php:135
+msgid "Invoice"
+msgstr "Fatura"
+
+#: src/components/admin/events/TerminologySettings.js:109
+#: inc/functions.php:135
+msgid "Invoices"
+msgstr "Faturalar"
+
+#: src/components/admin/events/TerminologySettings.js:110
+msgid "Invoices and receipts sent for payments"
+msgstr "Ödemeler için gönderilen faturalar ve makbuzlar"
 
 #: src/components/shared/customFields/CustomFieldsAdmin.js:838
 msgid "is empty"
@@ -2555,13 +2799,49 @@ msgstr "boş"
 msgid "is not empty"
 msgstr "boş değil"
 
-#: src/components/shared/UpgradePrompt.js:35
+#: src/components/shared/UpgradePrompt.js:39
 msgid "is not included in your current plan."
 msgstr "geçerli planınıza dahil değil."
 
-#: src/components/frontend/submissions/Submissions.js:912
+#: inc/class-simplyconf-addon-guard.php:157
+msgid "is older than the oldest supported version (%s)."
+msgstr "desteklenen en eski sürümden (%s) daha eski."
+
+#: inc/class-simplyconf-license-manager.php:531
+msgid "It has been removed from this site."
+msgstr "Bu siteden kaldırıldı."
+
+#: src/components/admin/support/Support.js:241
+msgid ""
+"It lists your versions, plugins and theme, and anything debug mode recorded."
+" Passwords, keys and payment details are left out, and email addresses are "
+"shortened."
+msgstr ""
+"Sürümlerinizi, eklentilerinizi ve temanızı, ayrıca hata ayıklama modunun "
+"kaydettiği her şeyi listeler. Parolalar, anahtarlar ve ödeme bilgileri dahil"
+" edilmez, e-posta adresleri kısaltılır."
+
+#: src/components/admin/support/Support.js:178
+msgid ""
+"It turns itself off after 7 days. The record stays on your site and never "
+"includes passwords, keys or payment details."
+msgstr ""
+"7 gün sonra kendiliğinden kapanır. Kayıt sitenizde kalır ve hiçbir zaman "
+"parola, anahtar veya ödeme bilgisi içermez."
+
+#: src/components/frontend/submissions/Submissions.js:915
 msgid "item(s) selected"
 msgstr "öğe seçildi"
+
+#: routes/auth.php:493
+msgid ""
+"Jetpack has temporarily blocked sign-ins from your network after too many "
+"failed attempts. Wait a few minutes, or sign in once at %s to answer its "
+"security check."
+msgstr ""
+"Jetpack, çok fazla başarısız deneme nedeniyle ağınızdan yapılan oturum açma "
+"işlemlerini geçici olarak engelledi. Birkaç dakika bekleyin veya güvenlik "
+"doğrulamasını yanıtlamak için %s adresinde bir kez oturum açın."
 
 #: src/components/admin/abstracts/Settings.js:434
 msgid "JPEG Images"
@@ -2577,12 +2857,12 @@ msgstr "Etiket"
 msgid "Label is required"
 msgstr "Etiket gereklidir"
 
-#: src/components/admin/licenses/Licenses.js:217
+#: src/components/admin/licenses/Licenses.js:363
 msgid "Last Checked"
 msgstr "Son Kontrol"
 
 #: src/components/admin/events/Events.js:962
-#: src/components/shared/abstracts/AbstractView.js:1346
+#: src/components/shared/abstracts/AbstractView.js:1428
 msgid "Last Modified"
 msgstr "Son Değişiklik"
 
@@ -2591,15 +2871,15 @@ msgstr "Son Değişiklik"
 msgid "Last Name"
 msgstr "Soyad"
 
-#: src/components/admin/appearance/Appearance.js:741
+#: src/components/admin/appearance/Appearance.js:900
 msgid "Layout Preview"
 msgstr "Yerleşim Önizlemesi"
 
-#: src/components/admin/appearance/Appearance.js:680
+#: src/components/admin/appearance/Appearance.js:839
 msgid "Layout Settings"
 msgstr "Yerleşim Ayarları"
 
-#: src/components/admin/appearance/Appearance.js:600
+#: src/components/admin/appearance/Appearance.js:759
 msgid "Letter Spacing (px)"
 msgstr "Harf Aralığı (px)"
 
@@ -2607,26 +2887,25 @@ msgstr "Harf Aralığı (px)"
 msgid "License activated successfully!"
 msgstr "Lisans başarıyla etkinleştirildi!"
 
-#: src/components/admin/licenses/Licenses.js:242
+#: src/components/admin/licenses/Licenses.js:388
 msgid "License Expired"
 msgstr "Lisans Süresi Doldu"
 
-#: src/components/admin/licenses/Licenses.js:401
+#: src/components/admin/licenses/Licenses.js:651
 msgid "License Information"
 msgstr "Lisans Bilgileri"
 
-#: src/components/admin/licenses/Licenses.js:200
-#: src/components/admin/licenses/Licenses.js:277
+#: src/components/admin/licenses/Licenses.js:346
+#: src/components/admin/licenses/Licenses.js:423
 msgid "License Key"
 msgstr "Lisans Anahtarı"
 
 #: src/components/admin/dashboard/Dashboard.js:590
-#: src/components/admin/licenses/Licenses.js:345
-#: src/components/admin/licenses/Licenses.js:364
+#: src/components/admin/licenses/Licenses.js:491
 msgid "License Management"
 msgstr "Lisans Yönetimi"
 
-#: src/components/admin/licenses/Licenses.js:349
+#: src/components/admin/licenses/Licenses.js:495
 msgid ""
 "License management is not available in SaaS mode. All premium features are "
 "automatically included with your subscription."
@@ -2634,28 +2913,28 @@ msgstr ""
 "SaaS modunda lisans yönetimi kullanılamaz. Tüm premium özellikler "
 "aboneliğinize otomatik olarak dahildir."
 
-#: src/components/shared/UpgradePrompt.js:43
+#: src/components/shared/UpgradePrompt.js:47
 msgid "License Required"
 msgstr "Lisans Gerekli"
 
-#: src/components/admin/licenses/Licenses.js:115
+#: src/components/admin/licenses/Licenses.js:196
 msgid "License validated successfully"
 msgstr "Lisans başarıyla doğrulandı"
 
-#: src/components/admin/licenses/Licenses.js:118
+#: src/components/admin/licenses/Licenses.js:199
 msgid "License validation failed"
 msgstr "Lisans doğrulaması başarısız oldu"
 
-#: src/Admin.js:144 src/components/admin/settings/Wrapper.js:33
-#: src/components/admin/settings/Wrapper.js:75 simplyconf.php:28
+#: src/Admin.js:145 src/components/admin/settings/Wrapper.js:37
+#: src/components/admin/settings/Wrapper.js:81 simplyconf.php:28
 msgid "Licenses"
 msgstr "Lisanslar"
 
-#: src/components/admin/licenses/Licenses.js:405
+#: src/components/admin/licenses/Licenses.js:655
 msgid "Licenses are validated automatically every 24 hours"
 msgstr "Lisanslar her 24 saatte bir otomatik olarak doğrulanır"
 
-#: src/components/admin/appearance/Appearance.js:712
+#: src/components/admin/appearance/Appearance.js:871
 msgid "Light"
 msgstr "Açık"
 
@@ -2663,7 +2942,7 @@ msgstr "Açık"
 msgid "limit"
 msgstr "sınır"
 
-#: src/components/admin/appearance/Appearance.js:582
+#: src/components/admin/appearance/Appearance.js:741
 msgid "Line Height"
 msgstr "Satır Yüksekliği"
 
@@ -2695,22 +2974,22 @@ msgstr "Liste Görünümü"
 msgid "Load Preview"
 msgstr "Önizlemeyi Yükle"
 
-#: src/components/frontend/auth/Register.js:412
+#: src/components/frontend/auth/Register.js:430
 msgid "Loading additional fields..."
 msgstr "Ek alanlar yükleniyor..."
 
-#: src/index.js:388
+#: src/index.js:393
 msgid "Loading Admin Panel..."
 msgstr "Yönetim Paneli yükleniyor..."
 
-#: src/components/shared/abstracts/AbstractView.js:937
+#: src/components/shared/abstracts/AbstractView.js:1019
 msgid "Loading attachments..."
 msgstr "Ekler yükleniyor..."
 
 #: src/components/admin/users/EditUser.js:94
 #: src/components/frontend/auth/Profile.js:109
-#: src/components/shared/abstracts/AbstractSinglePage.js:330
-#: src/components/shared/abstracts/AbstractWizard.js:406
+#: src/components/shared/abstracts/AbstractSinglePage.js:336
+#: src/components/shared/abstracts/AbstractWizard.js:415
 #: src/components/shared/users/UserWizard.js:122
 msgid "Loading custom fields..."
 msgstr "Özel alanlar yükleniyor..."
@@ -2719,7 +2998,7 @@ msgstr "Özel alanlar yükleniyor..."
 msgid "Loading dashboard statistics..."
 msgstr "Panel istatistikleri yükleniyor..."
 
-#: src/index.js:627
+#: src/index.js:633
 msgid "Loading Dashboard..."
 msgstr "Panel yükleniyor..."
 
@@ -2735,7 +3014,7 @@ msgstr "Profil yükleniyor..."
 msgid "Loading recent activity..."
 msgstr "Son etkinlikler yükleniyor..."
 
-#: src/components/shared/abstracts/AbstractView.js:596
+#: src/components/shared/abstracts/AbstractView.js:652
 msgid "Loading submission details..."
 msgstr "Başvuru ayrıntıları yükleniyor..."
 
@@ -2743,7 +3022,7 @@ msgstr "Başvuru ayrıntıları yükleniyor..."
 msgid "Loading Submissions..."
 msgstr "Başvurular yükleniyor..."
 
-#: src/components/admin/appearance/Appearance.js:270
+#: src/components/admin/appearance/Appearance.js:385
 msgid "Loading theme settings..."
 msgstr "Tema ayarları yükleniyor..."
 
@@ -2751,8 +3030,8 @@ msgstr "Tema ayarları yükleniyor..."
 msgid "Loading track chairs..."
 msgstr "Oturum Grubu Başkanları yükleniyor..."
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:414
-#: src/components/shared/abstracts/AbstractWizard.js:154
+#: src/components/shared/abstracts/AbstractSinglePage.js:421
+#: src/components/shared/abstracts/AbstractWizard.js:156
 msgid "Loading tracks..."
 msgstr "Oturum Grupları yükleniyor..."
 
@@ -2763,11 +3042,12 @@ msgstr "Kullanıcı bilgileri yükleniyor..."
 
 #: src/Frontend.js:265 src/Frontend.js:275
 #: src/components/admin/abstracts/Abstracts.js:822
-#: src/components/admin/users/Users.js:898
+#: src/components/admin/users/Users.js:914
 #: src/components/frontend/dashboard/Dashboard.js:33
+#: src/components/frontend/registration/RegistrationShortcode.js:47
 #: src/components/frontend/submissions/Submissions.js:502
-#: src/components/shared/abstracts/AbstractView.js:409
-#: src/components/shared/abstracts/AbstractView.js:1406
+#: src/components/shared/abstracts/AbstractView.js:465
+#: src/components/shared/abstracts/AbstractView.js:1488
 #: src/hooks/useAbstractColumns.js:287 blocks/dashboard/index.js:117
 #: blocks/login/index.js:113 blocks/register/index.js:113
 msgid "Loading..."
@@ -2786,20 +3066,20 @@ msgstr "Giriş Yönlendirme URL'si"
 msgid "Login Settings"
 msgstr "Giriş Ayarları"
 
-#: src/components/frontend/auth/Login.js:72
+#: src/components/frontend/auth/Login.js:75
 msgid "Login successful!"
 msgstr "Giriş başarılı!"
 
-#: src/components/admin/appearance/Appearance.js:420
-#: src/components/admin/appearance/Appearance.js:427
+#: src/components/admin/appearance/Appearance.js:578
+#: src/components/admin/appearance/Appearance.js:585
 msgid "Logo Preview"
 msgstr "Logo Önizleme"
 
-#: src/components/admin/appearance/Appearance.js:239
+#: src/components/admin/appearance/Appearance.js:354
 msgid "Logo uploaded successfully"
 msgstr "Logo başarıyla yüklendi"
 
-#: src/components/admin/appearance/Appearance.js:388
+#: src/components/admin/appearance/Appearance.js:503
 msgid "Logo URL"
 msgstr "Logo URL'si"
 
@@ -2807,7 +3087,7 @@ msgstr "Logo URL'si"
 msgid "Logout"
 msgstr "Çıkış Yap"
 
-#: src/Admin.js:245
+#: src/Admin.js:251
 msgid "Mail Log"
 msgstr "E-posta Günlüğü"
 
@@ -2815,7 +3095,7 @@ msgstr "E-posta Günlüğü"
 msgid "Main abstract document (PDF format)"
 msgstr "Ana Özet belgesi (PDF formatında)"
 
-#: src/components/admin/events/TerminologySettings.js:61
+#: src/components/admin/events/TerminologySettings.js:62
 msgid "Main submission entity"
 msgstr "Ana Başvuru varlığı"
 
@@ -2833,9 +3113,9 @@ msgstr "Başkanları Yönet"
 
 #: src/components/admin/abstracts/Abstracts.js:884
 #: src/components/admin/abstracts/Authors.js:571
-#: src/components/admin/users/Users.js:988
+#: src/components/admin/users/Users.js:1004
 #: src/components/frontend/submissions/Submissions.js:799
-#: src/components/frontend/submissions/Submissions.js:940
+#: src/components/frontend/submissions/Submissions.js:943
 msgid "Manage Columns"
 msgstr "Sütunları Yönet"
 
@@ -2847,7 +3127,7 @@ msgstr "%s Başvurularınız için dosyaları ve ekleri yönetin"
 msgid "Manage licenses"
 msgstr "Lisansları yönet"
 
-#: src/components/shared/UpgradePrompt.js:49
+#: src/components/shared/UpgradePrompt.js:53
 msgid "Manage Licenses"
 msgstr "Lisansları Yönet"
 
@@ -2858,14 +3138,6 @@ msgstr "Lisansları Yönet →"
 #: src/components/admin/events/StatusManagement.js:303
 msgid "Manage statuses for"
 msgstr "Durumları yönet:"
-
-#: src/components/admin/licenses/Licenses.js:366
-msgid ""
-"Manage your SimplyConf add-on licenses. Each add-on requires a separate "
-"license key for updates and support."
-msgstr ""
-"SimplyConf eklenti lisanslarınızı yönetin. Her eklenti, güncellemeler ve "
-"destek için ayrı bir lisans anahtarı gerektirir."
 
 #: src/components/shared/customFields/CustomFieldsAdmin.js:901
 msgid "Match ALL rules (AND)"
@@ -2901,7 +3173,7 @@ msgstr ""
 msgid "Maximum File Size (MB)"
 msgstr "Maksimum Dosya Boyutu (MB)"
 
-#: src/components/shared/attachments/DocumentsStep.js:264
+#: src/components/shared/attachments/DocumentsStep.js:273
 msgid "Maximum file size:"
 msgstr "Maksimum dosya boyutu:"
 
@@ -2909,7 +3181,7 @@ msgstr "Maksimum dosya boyutu:"
 msgid "Maximum number of abstracts a single user can submit"
 msgstr "Bir kullanıcının gönderebileceği maksimum Özet sayısı"
 
-#: src/components/admin/users/Settings.js:212
+#: src/components/admin/users/Settings.js:215
 msgid "Maximum number of characters allowed for passwords"
 msgstr "Parolalar için izin verilen maksimum karakter sayısı"
 
@@ -2917,11 +3189,11 @@ msgstr "Parolalar için izin verilen maksimum karakter sayısı"
 msgid "Maximum number of files allowed per submission"
 msgstr "Başvuru başına izin verilen maksimum dosya sayısı"
 
-#: src/components/shared/attachments/DocumentsStep.js:185
+#: src/components/shared/attachments/DocumentsStep.js:194
 msgid "Maximum of %d files allowed"
 msgstr "En fazla %d dosyaya izin verilir"
 
-#: src/components/admin/users/Settings.js:208
+#: src/components/admin/users/Settings.js:211
 msgid "Maximum Password Length"
 msgstr "Maksimum Parola Uzunluğu"
 
@@ -2937,7 +3209,7 @@ msgstr "Yüklenen her dosya için megabayt cinsinden maksimum boyut"
 msgid "Measure the abstract text limit in characters or words"
 msgstr "Özet metni sınırını karakter veya kelime olarak ölçün"
 
-#: src/components/admin/appearance/Appearance.js:715
+#: src/components/admin/appearance/Appearance.js:874
 msgid "Medium"
 msgstr "Orta"
 
@@ -2945,16 +3217,16 @@ msgstr "Orta"
 msgid "Menu"
 msgstr "Menü"
 
-#: src/components/admin/users/Settings.js:186
+#: src/components/admin/users/Settings.js:189
 msgid "Minimum number of characters required for passwords"
 msgstr "Parolalar için gereken minimum karakter sayısı"
 
-#: src/components/admin/users/Settings.js:182
+#: src/components/admin/users/Settings.js:185
 msgid "Minimum Password Length"
 msgstr "Minimum Parola Uzunluğu"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:179
-#: src/components/shared/abstracts/AbstractWizard.js:732
+#: src/components/shared/abstracts/AbstractSinglePage.js:180
+#: src/components/shared/abstracts/AbstractWizard.js:763
 msgid "Modifications are not permitted at this time."
 msgstr "Şu anda değişikliklere izin verilmemektedir."
 
@@ -2988,7 +3260,7 @@ msgstr "Profilim"
 msgid "My Submissions"
 msgstr "Başvurularım"
 
-#: src/components/shared/abstracts/AbstractView.js:1257
+#: src/components/shared/abstracts/AbstractView.js:1339
 #: src/hooks/useAbstractColumns.js:99 src/hooks/useAbstractColumns.js:152
 #: src/hooks/useAbstractColumns.js:331 src/hooks/useAbstractColumns.js:357
 msgid "N/A"
@@ -3021,11 +3293,11 @@ msgstr "Ad yalnızca küçük harf ve alt çizgi içermelidir"
 msgid "New Event"
 msgstr "Yeni Etkinlik"
 
-#: src/components/frontend/auth/Login.js:356
+#: src/components/frontend/auth/Login.js:376
 msgid "New password"
 msgstr "Yeni parola"
 
-#: src/components/frontend/auth/Login.js:146
+#: src/components/frontend/auth/Login.js:166
 msgid "New Password"
 msgstr "Yeni Parola"
 
@@ -3033,16 +3305,16 @@ msgstr "Yeni Parola"
 msgid "New users will be assigned the author role for the selected event."
 msgstr "Yeni kullanıcılara seçilen Etkinlik için Yazar rolü atanacaktır."
 
-#: src/components/shared/abstracts/AbstractWizard.js:238
-#: src/components/shared/abstracts/AbstractWizard.js:389
-#: src/components/shared/abstracts/AbstractWizard.js:466
-#: src/components/shared/abstracts/AbstractWizard.js:520
-#: src/components/shared/attachments/DocumentsStep.js:426
+#: src/components/shared/abstracts/AbstractWizard.js:240
+#: src/components/shared/abstracts/AbstractWizard.js:397
+#: src/components/shared/abstracts/AbstractWizard.js:478
+#: src/components/shared/abstracts/AbstractWizard.js:533
+#: src/components/shared/attachments/DocumentsStep.js:435
 msgid "Next"
 msgstr "İleri"
 
-#: src/components/frontend/auth/Register.js:382
-#: src/components/frontend/auth/Register.js:455
+#: src/components/frontend/auth/Register.js:400
+#: src/components/frontend/auth/Register.js:473
 msgid "Next Step"
 msgstr "Sonraki Adım"
 
@@ -3051,8 +3323,8 @@ msgstr "Sonraki Adım"
 #: src/components/admin/users/Users.js:239
 #: src/components/admin/users/ViewUser.js:55
 #: src/components/frontend/submissions/Submissions.js:668
-#: src/components/shared/abstracts/AbstractView.js:865
-#: src/components/shared/abstracts/AbstractView.js:1213
+#: src/components/shared/abstracts/AbstractView.js:947
+#: src/components/shared/abstracts/AbstractView.js:1295
 #: src/components/shared/customFields/CustomFieldsAdmin.js:266
 #: src/components/shared/customFields/CustomFieldsAdmin.js:272
 #: src/components/shared/customFields/CustomFieldsAdmin.js:278
@@ -3064,18 +3336,22 @@ msgstr "Hayır"
 msgid "No Active Licenses"
 msgstr "Etkin Lisans Yok"
 
-#: src/components/shared/abstracts/AbstractWizard.js:411
+#: src/components/admin/licenses/Licenses.js:80
+msgid "No add-ons were found on that license."
+msgstr "Bu lisansta herhangi bir eklenti bulunamadı."
+
+#: src/components/shared/abstracts/AbstractWizard.js:420
 msgid "No additional details are required for this event."
 msgstr "Bu Etkinlik için ek bilgi gerekmiyor."
 
-#: src/components/frontend/auth/Register.js:441
+#: src/components/frontend/auth/Register.js:459
 msgid ""
 "No additional information required. Click \"Next\" to review your "
 "registration."
 msgstr ""
 "Ek bilgi gerekmiyor. Kaydınızı incelemek için \"İleri\" düğmesine tıklayın."
 
-#: src/components/shared/abstracts/AbstractView.js:945
+#: src/components/shared/abstracts/AbstractView.js:1027
 msgid "No attachments found for this submission."
 msgstr "Bu Başvuru için ek dosya bulunamadı."
 
@@ -3102,7 +3378,7 @@ msgstr "Profiliniz için özel alan bulunmuyor."
 
 #: src/components/admin/abstracts/Abstracts.js:1054
 #: src/components/admin/abstracts/Authors.js:688
-#: src/components/admin/users/Users.js:1146
+#: src/components/admin/users/Users.js:1162
 msgid "No custom fields have been created for this event"
 msgstr "Bu Etkinlik için özel alan oluşturulmadı"
 
@@ -3118,8 +3394,14 @@ msgstr "Bu Etkinlik için panel sayfası bulunamadı."
 msgid "No deadline set"
 msgstr "Son Tarih belirlenmedi"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:135
-#: src/components/shared/abstracts/AbstractWizard.js:687
+#: inc/class-simplyconf-addon-installer.php:144
+msgid "No download is available for this add-on. Please contact support."
+msgstr ""
+"Bu eklenti için indirme mevcut değil. Lütfen destek ekibiyle iletişime "
+"geçin."
+
+#: src/components/shared/abstracts/AbstractSinglePage.js:136
+#: src/components/shared/abstracts/AbstractWizard.js:718
 msgid "No Draft Saved"
 msgstr "Kaydedilmiş Taslak Yok"
 
@@ -3127,7 +3409,7 @@ msgstr "Kaydedilmiş Taslak Yok"
 msgid "No Event Selected"
 msgstr "Etkinlik Seçilmedi"
 
-#: src/components/shared/abstracts/AbstractView.js:810
+#: src/components/shared/abstracts/AbstractView.js:892
 #: src/components/shared/customFields/CustomFieldFileUpload.js:187
 msgid "No file uploaded"
 msgstr "Dosya yüklenmedi"
@@ -3140,16 +3422,16 @@ msgstr "Dosya bulunamadı"
 msgid "No further changes allowed"
 msgstr "Başka değişikliğe izin verilmiyor"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:377
-#: src/components/shared/abstracts/AbstractWizard.js:125
+#: src/components/shared/abstracts/AbstractSinglePage.js:384
+#: src/components/shared/abstracts/AbstractWizard.js:127
 msgid "No global event selected"
 msgstr "Genel Etkinlik seçilmedi"
 
-#: src/components/admin/licenses/Licenses.js:165
+#: src/components/admin/licenses/Licenses.js:246
 msgid "No License"
 msgstr "Lisans Yok"
 
-#: src/components/admin/appearance/Appearance.js:433
+#: src/components/admin/appearance/Appearance.js:592
 msgid "No Logo Set"
 msgstr "Logo Ayarlanmadı"
 
@@ -3170,7 +3452,7 @@ msgstr "Durum Yok"
 msgid "No Statuses Found"
 msgstr "Durum Bulunamadı"
 
-#: src/hooks/useAbstractFormState.js:928
+#: src/hooks/useAbstractFormState.js:969
 msgid "No submitted status found. Please configure statuses for this event."
 msgstr ""
 "Gönderilmiş durum bulunamadı. Lütfen bu Etkinlik için durumları "
@@ -3180,16 +3462,16 @@ msgstr ""
 msgid "No track chairs available for this event"
 msgstr "Bu Etkinlik için uygun Oturum Grubu Başkanı yok"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:415
-#: src/components/shared/abstracts/AbstractWizard.js:155
+#: src/components/shared/abstracts/AbstractSinglePage.js:422
+#: src/components/shared/abstracts/AbstractWizard.js:157
 msgid "No tracks available"
 msgstr "Uygun Oturum Grubu yok"
 
-#: src/components/admin/appearance/Appearance.js:709
+#: src/components/admin/appearance/Appearance.js:868
 msgid "None"
 msgstr "Yok"
 
-#: src/components/shared/abstracts/AbstractView.js:1332
+#: src/components/shared/abstracts/AbstractView.js:1414
 msgid "Not available"
 msgstr "Kullanılamıyor"
 
@@ -3197,9 +3479,13 @@ msgstr "Kullanılamıyor"
 msgid "Not found"
 msgstr "Bulunamadı"
 
+#: src/components/admin/licenses/Licenses.js:276
+msgid "Not installed"
+msgstr "Kurulu değil"
+
 #: src/components/admin/users/ViewUser.js:49
-#: src/components/frontend/auth/Register.js:540
-#: src/components/shared/abstracts/AbstractView.js:872
+#: src/components/frontend/auth/Register.js:558
+#: src/components/shared/abstracts/AbstractView.js:954
 msgid "Not provided"
 msgstr "Belirtilmedi"
 
@@ -3214,6 +3500,18 @@ msgstr "Not:"
 #: src/components/shared/customFields/CustomFieldsAdmin.js:55
 msgid "Number"
 msgstr "Sayı"
+
+#: src/components/admin/support/Support.js:167
+msgid "Off"
+msgstr "Kapalı"
+
+#: src/components/admin/support/Support.js:165
+msgid "On"
+msgstr "Açık"
+
+#: src/components/admin/support/Support.js:197
+msgid "On until %s"
+msgstr "%s tarihine kadar açık"
 
 #: src/components/shared/auth/PasswordStrengthIndicator.js:120
 msgid "One lowercase letter"
@@ -3267,7 +3565,7 @@ msgid "Optional"
 msgstr "İsteğe bağlı"
 
 #: src/components/admin/abstracts/Abstracts.js:956
-#: src/components/admin/users/Users.js:1063
+#: src/components/admin/users/Users.js:1079
 msgid "Optional Fixed Columns"
 msgstr "İsteğe Bağlı Sabit Sütunlar"
 
@@ -3283,6 +3581,10 @@ msgstr "Seçenekler (isteğe bağlı - tek onay kutusu için boş bırakın)"
 msgid "Options are required for this field type"
 msgstr "Bu alan türü için seçenekler zorunludur"
 
+#: src/components/shared/UpgradePrompt.js:143
+msgid "or"
+msgstr "veya"
+
 #: src/components/admin/events/StatusManagement.js:183
 #: src/components/admin/events/StatusManagement.js:489
 #: src/components/shared/customFields/CustomFieldsAdmin.js:292
@@ -3293,15 +3595,15 @@ msgstr "Sıra"
 msgid "Order is required"
 msgstr "Sıra zorunludur"
 
-#: src/components/admin/appearance/Appearance.js:365
+#: src/components/admin/appearance/Appearance.js:480
 msgid "Organization Details"
 msgstr "Kurum Bilgileri"
 
-#: src/components/admin/appearance/Appearance.js:367
+#: src/components/admin/appearance/Appearance.js:482
 msgid "Organization Name"
 msgstr "Kurum Adı"
 
-#: src/components/admin/appearance/Appearance.js:372
+#: src/components/admin/appearance/Appearance.js:487
 msgid "Organization name must be less than 100 characters"
 msgstr "Kurum adı 100 karakterden az olmalıdır"
 
@@ -3313,20 +3615,28 @@ msgstr "Diğer Dosyalar"
 msgid "Overall Progress"
 msgstr "Genel İlerleme"
 
+#: src/components/admin/users/Settings.js:151
+msgid ""
+"Page users go to after signing in, as a path or full URL. Leave empty to "
+"stay on the SimplyConf dashboard."
+msgstr ""
+"Kullanıcıların oturum açtıktan sonra yönlendirileceği sayfa; bir yol veya "
+"tam URL olarak girin. SimplyConf panosunda kalmak için boş bırakın."
+
 #: src/components/admin/dashboard/DashboardSetup.js:160
 msgid "Page:"
 msgstr "Sayfa:"
 
-#: src/components/frontend/auth/Login.js:203
-#: src/components/frontend/auth/Register.js:343
+#: src/components/frontend/auth/Login.js:223
+#: src/components/frontend/auth/Register.js:361
 msgid "Password"
 msgstr "Şifre"
 
-#: src/components/frontend/auth/Login.js:347
+#: src/components/frontend/auth/Login.js:367
 msgid "Password must be at least 6 characters"
 msgstr "Şifre en az 6 karakter olmalıdır"
 
-#: src/components/admin/users/Settings.js:398
+#: src/components/admin/users/Settings.js:401
 msgid "Password Requirements"
 msgstr "Parola Gereksinimleri"
 
@@ -3334,11 +3644,11 @@ msgstr "Parola Gereksinimleri"
 msgid "Password Requirements:"
 msgstr "Parola Gereksinimleri:"
 
-#: src/components/frontend/auth/Login.js:94
+#: src/components/frontend/auth/Login.js:114
 msgid "Password reset email sent!"
 msgstr "Parola sıfırlama e-postası gönderildi!"
 
-#: src/components/frontend/auth/Login.js:106
+#: src/components/frontend/auth/Login.js:126
 msgid "Password reset successful! Please login."
 msgstr "Parola sıfırlama başarılı! Lütfen giriş yapın."
 
@@ -3346,28 +3656,33 @@ msgstr "Parola sıfırlama başarılı! Lütfen giriş yapın."
 msgid "Password Strength:"
 msgstr "Parola Güvenliği:"
 
-#: src/components/frontend/auth/Register.js:510
+#: src/components/frontend/auth/Register.js:528
 msgid "Password:"
 msgstr "Parola:"
 
-#: src/components/admin/users/Settings.js:274
+#: src/components/admin/users/Settings.js:277
 msgid "Passwords must contain at least one lowercase letter (a-z)"
 msgstr "Parolalar en az bir küçük harf içermelidir (a-z)"
 
-#: src/components/admin/users/Settings.js:305
+#: src/components/admin/users/Settings.js:308
 msgid "Passwords must contain at least one number (0-9)"
 msgstr "Parolalar en az bir sayı içermelidir (0-9)"
 
-#: src/components/admin/users/Settings.js:338
+#: src/components/admin/users/Settings.js:341
 msgid "Passwords must contain at least one special character (!@#$%^&*)"
 msgstr "Parolalar en az bir özel karakter içermelidir (!@#$%^&*)"
 
-#: src/components/admin/users/Settings.js:241
+#: src/components/admin/users/Settings.js:244
 msgid "Passwords must contain at least one uppercase letter (A-Z)"
 msgstr "Parolalar en az bir büyük harf içermelidir (A-Z)"
 
-#: src/Admin.js:257 src/components/admin/dashboard/Dashboard.js:342
-#: src/components/admin/dashboard/Dashboard.js:370 classes/admin-menu.php:86
+#: src/components/admin/support/Support.js:121
+msgid "Paste it into your reply to SimplyConf support."
+msgstr "Bunu SimplyConf destek ekibine vereceğiniz yanıta yapıştırın."
+
+#: src/Admin.js:263 src/components/admin/dashboard/Dashboard.js:342
+#: src/components/admin/dashboard/Dashboard.js:370
+#: inc/class-simplyconf-license-manager.php:201 classes/admin-menu.php:86
 #: classes/admin-menu.php:87
 msgid "Payments"
 msgstr "Ödemeler"
@@ -3376,7 +3691,7 @@ msgstr "Ödemeler"
 msgid "Payments & Registration Add-On"
 msgstr "Ödemeler ve Kayıt Eklentisi"
 
-#: src/components/admin/licenses/Licenses.js:383
+#: src/components/admin/licenses/Licenses.js:633
 msgid "Payments Add-On"
 msgstr "Ödemeler Eklentisi"
 
@@ -3386,20 +3701,28 @@ msgid "PDF"
 msgstr "PDF"
 
 #: src/components/admin/abstracts/Abstracts.js:374
-#: src/components/shared/abstracts/AbstractView.js:143
+#: src/components/shared/abstracts/AbstractView.js:153
 msgid "PDF exported successfully"
 msgstr "PDF başarıyla dışa aktarıldı"
 
-#: src/components/admin/events/TerminologySettings.js:79
+#: src/components/admin/events/TerminologySettings.js:80
 msgid "Peer review entities"
 msgstr "Akran Değerlendirme Birimleri"
+
+#: inc/class-simplyconf-license-manager.php:190
+msgid ""
+"Peer review workflow with reviewer assignments, scoring, and track-chair "
+"decisions."
+msgstr ""
+"Değerlendiren atamaları, puanlama ve Oturum Grubu Başkanı kararlarını içeren"
+" hakem değerlendirme iş akışı."
 
 #: src/components/admin/dashboard/Dashboard.js:256
 #: src/components/admin/dashboard/Dashboard.js:363
 msgid "pending"
 msgstr "beklemede"
 
-#: src/components/shared/attachments/DocumentsStep.js:266
+#: src/components/shared/attachments/DocumentsStep.js:275
 msgid "per file"
 msgstr "dosya başına"
 
@@ -3411,7 +3734,15 @@ msgstr "bir işlem gerçekleştirdi"
 msgid "Performed an Action"
 msgstr "Bir İşlem Gerçekleştirdi"
 
-#: src/components/shared/abstracts/AbstractWizard.js:557
+#: src/components/admin/appearance/Appearance.js:315
+msgid ""
+"Please choose a PNG, JPG, GIF or SVG logo. Other formats cannot be printed "
+"on PDF invoices."
+msgstr ""
+"Lütfen PNG, JPG, GIF veya SVG biçiminde bir logo seçin. Diğer biçimler PDF "
+"faturalarına yazdırılamaz."
+
+#: src/components/shared/abstracts/AbstractWizard.js:573
 msgid ""
 "Please complete the previous steps to see a preview of your submission."
 msgstr "Başvurunuzun önizlemesini görmek için önceki adımları tamamlayın."
@@ -3427,7 +3758,7 @@ msgstr ""
 msgid "Please create an event to get started."
 msgstr "Başlamak için lütfen bir Etkinlik oluşturun."
 
-#: src/hooks/useAbstractFormState.js:573
+#: src/hooks/useAbstractFormState.js:609
 msgid "Please ensure an event is selected globally"
 msgstr "Lütfen genel olarak bir Etkinlik seçildiğinden emin olun"
 
@@ -3440,15 +3771,15 @@ msgstr "Lütfen bir Son Tarih girin"
 msgid "please enter a event description"
 msgstr "lütfen bir Etkinlik açıklaması girin"
 
-#: src/components/frontend/auth/Register.js:347
+#: src/components/frontend/auth/Register.js:365
 msgid "Please enter a password"
 msgstr "Lütfen bir parola girin"
 
-#: src/hooks/useAbstractFormState.js:713
+#: src/hooks/useAbstractFormState.js:754
 msgid "Please enter a title before adding attachments."
 msgstr "Ek eklemeden önce lütfen bir başlık girin."
 
-#: src/hooks/useAbstractFormState.js:799
+#: src/hooks/useAbstractFormState.js:840
 msgid "Please enter a title before saving draft"
 msgstr "Taslağı kaydetmeden önce lütfen bir başlık girin"
 
@@ -3456,16 +3787,16 @@ msgstr "Taslağı kaydetmeden önce lütfen bir başlık girin"
 msgid "Please enter a track name"
 msgstr "Lütfen bir Oturum Grubu adı girin"
 
-#: src/components/frontend/auth/Login.js:287
+#: src/components/frontend/auth/Login.js:307
 #: src/components/shared/authors/AuthorForm.js:111
 msgid "Please enter a valid email"
 msgstr "Lütfen geçerli bir e-posta girin"
 
-#: src/components/frontend/auth/Register.js:327
+#: src/components/frontend/auth/Register.js:345
 msgid "Please enter a valid email address"
 msgstr "Lütfen geçerli bir e-posta adresi girin"
 
-#: src/components/admin/appearance/Appearance.js:397
+#: src/components/admin/appearance/Appearance.js:513
 msgid "Please enter a valid URL"
 msgstr "Lütfen geçerli bir URL girin"
 
@@ -3511,39 +3842,44 @@ msgstr "Lütfen Etkinlik kısaltmasını girin"
 msgid "Please enter the start date"
 msgstr "Lütfen başlangıç tarihini girin"
 
-#: src/components/frontend/auth/Login.js:283
-#: src/components/frontend/auth/Register.js:323
+#: src/components/frontend/auth/Login.js:303
+#: src/components/frontend/auth/Register.js:341
 msgid "Please enter your email"
 msgstr "Lütfen e-posta adresinizi girin"
 
-#: src/components/admin/licenses/Licenses.js:281
+#: src/components/admin/licenses/Licenses.js:427
+#: src/components/admin/licenses/Licenses.js:543
 msgid "Please enter your license key"
 msgstr "Lütfen lisans anahtarınızı girin"
 
-#: src/components/frontend/auth/Login.js:340
+#: inc/class-simplyconf-addon-installer.php:54
+msgid "Please enter your license key."
+msgstr "Lütfen lisans anahtarınızı girin."
+
+#: src/components/frontend/auth/Login.js:360
 msgid "Please enter your new password"
 msgstr "Lütfen yeni şifrenizi girin"
 
-#: src/components/frontend/auth/Login.js:196
+#: src/components/frontend/auth/Login.js:216
 msgid "Please enter your password"
 msgstr "Lütfen şifrenizi girin"
 
-#: src/components/frontend/auth/Login.js:177
+#: src/components/frontend/auth/Login.js:197
 msgid "Please enter your username or email"
 msgstr "Lütfen kullanıcı adınızı veya e-posta adresinizi girin"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:502
-#: src/components/shared/abstracts/AbstractWizard.js:233
-#: src/components/shared/abstracts/AbstractWizard.js:384
-#: src/components/shared/abstracts/AbstractWizard.js:451
+#: src/components/shared/abstracts/AbstractSinglePage.js:509
+#: src/components/shared/abstracts/AbstractWizard.js:235
+#: src/components/shared/abstracts/AbstractWizard.js:392
+#: src/components/shared/abstracts/AbstractWizard.js:463
 msgid "Please fill in all required fields"
 msgstr "Lütfen tüm zorunlu alanları doldurun"
 
-#: src/hooks/useAbstractFormState.js:908
+#: src/hooks/useAbstractFormState.js:949
 msgid "Please fix the following errors before submitting."
 msgstr "Lütfen göndermeden önce aşağıdaki hataları düzeltin."
 
-#: src/components/shared/abstracts/AbstractView.js:131
+#: src/components/shared/abstracts/AbstractView.js:141
 msgid ""
 "Please install and activate the Exports Add-on to export Abstracts to PDF."
 msgstr ""
@@ -3563,11 +3899,11 @@ msgstr ""
 msgid "Please provide %s"
 msgstr "Lütfen %s girin"
 
-#: src/components/frontend/auth/Register.js:421
+#: src/components/frontend/auth/Register.js:439
 msgid "Please provide some additional details to complete your registration."
 msgstr "Kaydınızı tamamlamak için lütfen bazı ek bilgiler sağlayın."
 
-#: src/components/frontend/auth/Register.js:477
+#: src/components/frontend/auth/Register.js:495
 msgid "Please review your information before submitting your registration."
 msgstr "Kaydınızı göndermeden önce lütfen bilgilerinizi gözden geçirin."
 
@@ -3576,7 +3912,7 @@ msgstr "Kaydınızı göndermeden önce lütfen bilgilerinizi gözden geçirin."
 msgid "Please select a status"
 msgstr "Lütfen bir durum seçin"
 
-#: src/hooks/useAbstractFormState.js:578
+#: src/hooks/useAbstractFormState.js:614
 msgid "Please select a track first"
 msgstr "Lütfen önce bir Oturum Grubu seçin"
 
@@ -3589,7 +3925,7 @@ msgstr "Durumları yönetmek için lütfen bir Etkinlik seçin"
 msgid "Please select at least one abstract"
 msgstr "Lütfen en az bir Özet seçin"
 
-#: src/components/admin/users/Users.js:494
+#: src/components/admin/users/Users.js:510
 msgid "Please select at least one role."
 msgstr "Lütfen en az bir rol seçin."
 
@@ -3597,17 +3933,27 @@ msgstr "Lütfen en az bir rol seçin."
 msgid "Please select at least one track"
 msgstr "Lütfen en az bir Oturum Grubu seçin"
 
-#: src/components/shared/attachments/DocumentsStep.js:328
+#: src/components/shared/attachments/DocumentsStep.js:337
 msgid "Please wait"
 msgstr "Lütfen bekleyin"
 
-#: src/components/admin/events/TerminologySettings.js:216
+#: src/components/admin/events/TerminologySettings.js:241
 msgid "Plural Form"
 msgstr "Çoğul Biçim"
 
 #: src/components/admin/abstracts/Settings.js:439
 msgid "PNG Images"
 msgstr "PNG Görselleri"
+
+#: src/components/admin/appearance/Appearance.js:505
+msgid ""
+"PNG with a transparent background works best: about 600 × 200 px (a wide 3:1"
+" shape), at least 120 × 40 px, under 2 MB. JPG, GIF and SVG also work. Used "
+"in the dashboard header and on invoices."
+msgstr ""
+"Şeffaf arka planlı PNG en iyi sonucu verir: yaklaşık 600 × 200 piksel (geniş"
+" 3:1 oran), en az 120 × 40 piksel ve 2 MB'ın altında. JPG, GIF ve SVG de "
+"kullanılabilir. Pano başlığında ve Faturalarda kullanılır."
 
 #: src/components/admin/events/CreateEvent.js:204
 #: src/components/admin/events/EditEvent.js:252
@@ -3626,20 +3972,20 @@ msgstr "Sunum Dosyaları"
 msgid "Presentation slides (if applicable)"
 msgstr "Sunum slaytları (varsa)"
 
-#: src/components/shared/abstracts/AbstractView.js:1282
+#: src/components/shared/abstracts/AbstractView.js:1364
 #: src/components/shared/abstracts/AuthorManagement.js:311
 msgid "Presenter"
 msgstr "Sunum Yapan"
 
-#: src/components/admin/appearance/Appearance.js:137
+#: src/components/admin/appearance/Appearance.js:217
 msgid "Preset applied and saved"
 msgstr "Ön ayar uygulandı ve kaydedildi"
 
-#: src/components/admin/appearance/Appearance.js:139
+#: src/components/admin/appearance/Appearance.js:219
 msgid "Preset applied but failed to save"
 msgstr "Ön ayar uygulandı ancak kaydedilemedi"
 
-#: src/components/admin/appearance/Appearance.js:799
+#: src/components/admin/appearance/Appearance.js:958
 msgid "Preset:"
 msgstr "Ön Ayar:"
 
@@ -3654,21 +4000,21 @@ msgstr "Önizleme"
 msgid "Preview not available for this file type"
 msgstr "Bu dosya türü için önizleme kullanılamıyor"
 
-#: src/components/admin/events/TerminologySettings.js:224
+#: src/components/admin/events/TerminologySettings.js:249
 msgid "Preview:"
 msgstr "Önizleme:"
 
-#: src/components/frontend/auth/Register.js:452
-#: src/components/frontend/auth/Register.js:557
+#: src/components/frontend/auth/Register.js:470
+#: src/components/frontend/auth/Register.js:575
 msgid "Previous"
 msgstr "Önceki"
 
-#: src/components/admin/appearance/Appearance.js:453
+#: src/components/admin/appearance/Appearance.js:612
 msgid "Primary Color"
 msgstr "Birincil Renk"
 
-#: src/components/frontend/auth/Login.js:58
-#: src/components/frontend/auth/Register.js:87
+#: src/components/frontend/auth/Login.js:61
+#: src/components/frontend/auth/Register.js:92
 msgid "Profile"
 msgstr "Profil"
 
@@ -3680,11 +4026,11 @@ msgstr "Profil güncellendi!"
 msgid "Protect login and registration forms with Google reCAPTCHA v3"
 msgstr "Giriş ve Kayıt formlarını Google reCAPTCHA v3 ile koruyun"
 
-#: src/components/admin/licenses/Licenses.js:315
+#: src/components/admin/licenses/Licenses.js:461
 msgid "Purchase a license for this add-on at"
 msgstr "Bu eklenti için bir lisans satın alın:"
 
-#: src/components/shared/UpgradePrompt.js:54
+#: src/components/shared/UpgradePrompt.js:58
 msgid ""
 "Purchase and install the add-on to unlock this feature and enhance your "
 "conference management capabilities."
@@ -3709,7 +4055,7 @@ msgstr "Radyo Düğmeleri"
 msgid "reCAPTCHA Secret Key"
 msgstr "reCAPTCHA Gizli Anahtarı"
 
-#: src/components/admin/users/Settings.js:403
+#: src/components/admin/users/Settings.js:406
 msgid "reCAPTCHA Settings"
 msgstr "reCAPTCHA Ayarları"
 
@@ -3725,7 +4071,8 @@ msgstr "Son Aktiviteler"
 #: src/components/admin/abstracts/Abstracts.js:794
 #: src/components/admin/abstracts/Attachments.js:426
 #: src/components/admin/events/Events.js:531
-#: src/components/admin/users/Users.js:863
+#: src/components/admin/support/Support.js:229
+#: src/components/admin/users/Users.js:879
 #: src/components/frontend/attachments/Attachments.js:367
 #: src/components/frontend/submissions/Submissions.js:788
 msgid "Refresh"
@@ -3739,6 +4086,10 @@ msgstr "Aktiviteyi yenile"
 msgid "Refresh attachments list"
 msgstr "Ek dosya listesini yenile"
 
+#: inc/class-simplyconf-addon-installer.php:149
+msgid "Refused to install from an untrusted location."
+msgstr "Güvenilir olmayan bir konumdan yükleme reddedildi."
+
 #: src/state/dashboardSlice.js:42
 msgid "registered for the event"
 msgstr "etkinliğe kayıt oldu"
@@ -3747,35 +4098,44 @@ msgstr "etkinliğe kayıt oldu"
 msgid "Registered for the Event"
 msgstr "Etkinliğe Kayıtlı"
 
-#: src/components/admin/events/TerminologySettings.js:95 inc/functions.php:131
+#: src/components/admin/events/TerminologySettings.js:96 inc/functions.php:133
 msgid "Registration"
 msgstr "Kayıt"
 
-#: src/components/frontend/auth/Register.js:593
+#: src/components/frontend/auth/Register.js:611
 msgid "Registration Disabled"
 msgstr "Kayıt Devre Dışı"
 
-#: src/components/frontend/auth/Register.js:266
-#: src/components/frontend/auth/Register.js:269
+#: src/components/frontend/auth/Register.js:280
+#: src/components/frontend/auth/Register.js:286
 msgid "Registration failed. Please try again."
 msgstr "Kayıt başarısız oldu. Lütfen tekrar deneyin."
+
+#: inc/class-simplyconf-license-manager.php:204
+msgid ""
+"Registration fees, payment collection, discount codes, and revenue reports."
+msgstr "Kayıt Ücretleri, Ödeme tahsilatı, İndirim kodları ve gelir raporları."
+
+#: classes/frontend-dashboard.php:294
+msgid "Registration is not available at the moment."
+msgstr "Kayıt şu anda kullanılamıyor."
 
 #: src/components/admin/events/CreateEvent.js:144
 #: src/components/admin/events/EditEvent.js:191
 #: src/components/admin/events/Events.js:780
-#: src/components/admin/users/Settings.js:393 blocks/register/index.js:49
+#: src/components/admin/users/Settings.js:396 blocks/register/index.js:49
 msgid "Registration Settings"
 msgstr "Kayıt Ayarları"
 
-#: src/components/frontend/auth/Register.js:254
+#: src/components/frontend/auth/Register.js:259
 msgid "Registration successful! Please login with your new account."
 msgstr "Kayıt başarılı! Lütfen yeni hesabınızla giriş yapın."
 
-#: src/components/frontend/auth/Login.js:87
+#: src/components/frontend/auth/Login.js:107
 msgid "Registration successful! Please login."
 msgstr "Kayıt başarılı! Lütfen giriş yapın."
 
-#: src/Admin.js:263
+#: src/Admin.js:269
 msgid "Registration Types"
 msgstr "Kayıt Türleri"
 
@@ -3783,7 +4143,7 @@ msgstr "Kayıt Türleri"
 msgid "registrations"
 msgstr "kayıtlar"
 
-#: src/components/admin/events/TerminologySettings.js:96 inc/functions.php:131
+#: src/components/admin/events/TerminologySettings.js:97 inc/functions.php:133
 msgid "Registrations"
 msgstr "Kayıtlar"
 
@@ -3799,7 +4159,7 @@ msgstr "Kaldır"
 msgid "Remove Author"
 msgstr "Yazarı Kaldır"
 
-#: src/components/admin/licenses/Licenses.js:251
+#: src/components/admin/licenses/Licenses.js:397
 msgid "renew your license"
 msgstr "lisansınızı yenileyin"
 
@@ -3807,7 +4167,7 @@ msgstr "lisansınızı yenileyin"
 msgid "Report Issue"
 msgstr "Sorun Bildir"
 
-#: src/Admin.js:273
+#: src/Admin.js:279
 msgid "Reports"
 msgstr "Raporlar"
 
@@ -3816,19 +4176,19 @@ msgstr "Raporlar"
 msgid "Require Conference Registration Payment"
 msgstr "Konferans Kayıt Ödemesi Gerektir"
 
-#: src/components/admin/users/Settings.js:270
+#: src/components/admin/users/Settings.js:273
 msgid "Require Lowercase Letters"
 msgstr "Küçük Harf Gerektir"
 
-#: src/components/admin/users/Settings.js:302
+#: src/components/admin/users/Settings.js:305
 msgid "Require Numbers"
 msgstr "Rakam Gerektir"
 
-#: src/components/admin/users/Settings.js:334
+#: src/components/admin/users/Settings.js:337
 msgid "Require Special Characters"
 msgstr "Özel Karakter Gerektir"
 
-#: src/components/admin/users/Settings.js:237
+#: src/components/admin/users/Settings.js:240
 msgid "Require Uppercase Letters"
 msgstr "Büyük Harf Gerektir"
 
@@ -3846,11 +4206,11 @@ msgstr "Gerekli"
 msgid "requires"
 msgstr "gerektirir"
 
-#: src/components/shared/UpgradePrompt.js:53
+#: src/components/shared/UpgradePrompt.js:57
 msgid "requires a separate add-on to be installed."
 msgstr "ayrı bir eklentinin kurulmasını gerektirir."
 
-#: src/components/shared/UpgradePrompt.js:44
+#: src/components/shared/UpgradePrompt.js:48
 msgid "requires an active license to use."
 msgstr "kullanmak için etkin bir lisans gerektirir."
 
@@ -3858,37 +4218,42 @@ msgstr "kullanmak için etkin bir lisans gerektirir."
 msgid "requires the"
 msgstr "şunu gerektirir:"
 
-#: src/components/admin/appearance/Appearance.js:334
+#: src/components/admin/appearance/Appearance.js:449
 msgid "Reset"
 msgstr "Sıfırla"
 
-#: src/components/admin/appearance/Appearance.js:825
+#: src/components/admin/appearance/Appearance.js:984
 msgid "Reset & Save"
 msgstr "Sıfırla ve Kaydet"
 
-#: src/components/frontend/auth/Login.js:145
-#: src/components/frontend/auth/Login.js:375
+#: src/components/frontend/auth/Login.js:165
+#: src/components/frontend/auth/Login.js:395
 msgid "Reset Password"
 msgstr "Parolayı Sıfırla"
 
-#: src/components/admin/events/TerminologySettings.js:238
+#: src/components/admin/events/TerminologySettings.js:263
 msgid "Reset to Defaults"
 msgstr "Varsayılanlara Sıfırla"
 
-#: src/components/admin/appearance/Appearance.js:820
+#: src/components/admin/appearance/Appearance.js:979
 msgid "Reset to Factory Defaults?"
 msgstr "Fabrika Ayarlarına Sıfırlansın mı?"
 
-#: src/components/admin/abstracts/Settings.js:637
-#: src/components/admin/users/Settings.js:534
+#: src/components/admin/abstracts/Settings.js:617
+#: src/components/admin/users/Settings.js:537
 msgid "Reset to Saved"
 msgstr "Kaydedilene Sıfırla"
 
-#: src/components/admin/users/Users.js:1235
+#: src/components/admin/licenses/Licenses.js:298
+msgid "Return here — a license key field will appear for it."
+msgstr ""
+"Buraya geri dönün; bunun için bir lisans anahtarı alanı görüntülenecektir."
+
+#: src/components/admin/users/Users.js:1251
 msgid "Return to this page and click \"Sync Users\""
 msgstr "Bu sayfaya geri dönün ve \"Kullanıcıları Senkronize Et\"e tıklayın"
 
-#: src/components/admin/events/TerminologySettings.js:77 inc/functions.php:127
+#: src/components/admin/events/TerminologySettings.js:78 inc/functions.php:129
 msgid "Review"
 msgstr "Değerlendirme"
 
@@ -3902,7 +4267,7 @@ msgstr "Değerlendirme Son Tarihi"
 msgid "Review Documents"
 msgstr "Değerlendirme Belgeleri"
 
-#: src/index.js:196 src/index.js:225 src/index.js:273
+#: src/index.js:197 src/index.js:227 src/index.js:275
 msgid "Review functionality requires the Reviews add-on."
 msgstr "Değerlendirme işlevi Değerlendirmeler eklentisini gerektirir."
 
@@ -3910,19 +4275,19 @@ msgstr "Değerlendirme işlevi Değerlendirmeler eklentisini gerektirir."
 msgid "Review Notes"
 msgstr "Değerlendirme Notları"
 
-#: src/components/admin/events/TerminologySettings.js:73
+#: src/components/admin/events/TerminologySettings.js:74
 msgid "Review system roles"
 msgstr "Sistem rollerini gözden geçirin"
 
-#: src/index.js:271
+#: src/index.js:273
 msgid "Review View"
 msgstr "Değerlendirme Görünümü"
 
-#: src/components/frontend/auth/Register.js:474
+#: src/components/frontend/auth/Register.js:492
 msgid "Review Your Registration"
 msgstr "Kaydınızı Gözden Geçirin"
 
-#: src/components/admin/events/TerminologySettings.js:71 inc/functions.php:126
+#: src/components/admin/events/TerminologySettings.js:72 inc/functions.php:128
 msgid "Reviewer"
 msgstr "Değerlendiren"
 
@@ -3930,22 +4295,23 @@ msgstr "Değerlendiren"
 msgid "reviewers"
 msgstr "değerlendirenler"
 
-#: src/components/admin/events/TerminologySettings.js:72 inc/functions.php:126
+#: src/components/admin/events/TerminologySettings.js:73 inc/functions.php:128
 msgid "Reviewers"
 msgstr "Değerlendirenler"
 
-#: src/components/admin/events/TerminologySettings.js:78 inc/functions.php:127
+#: src/components/admin/events/TerminologySettings.js:79
+#: inc/class-simplyconf-license-manager.php:187 inc/functions.php:129
 #: classes/admin-menu.php:68 classes/admin-menu.php:69
 msgid "Reviews"
 msgstr "Değerlendirmeler"
 
 #: src/components/admin/abstracts/Abstracts.js:275
 #: src/components/admin/abstracts/Abstracts.js:310
-#: src/components/admin/users/Users.js:732
+#: src/components/admin/users/Users.js:748
 msgid "Reviews Add-on"
 msgstr "Değerlendirmeler Eklentisi"
 
-#: src/components/admin/licenses/Licenses.js:381 inc/addons.php:205
+#: src/components/admin/licenses/Licenses.js:631 inc/addons.php:205
 msgid "Reviews Add-On"
 msgstr "Değerlendirmeler Eklentisi"
 
@@ -3955,7 +4321,7 @@ msgstr "Değerlendirmeler eklentisi gerekli"
 
 #: src/components/admin/abstracts/Abstracts.js:270
 #: src/components/admin/abstracts/Abstracts.js:305
-#: src/components/admin/users/Users.js:728
+#: src/components/admin/users/Users.js:744
 msgid "Reviews Add-on Required"
 msgstr "Değerlendirmeler Eklentisi Gerekli"
 
@@ -3972,65 +4338,65 @@ msgid "Role"
 msgstr "Rol"
 
 #: src/components/admin/users/Users.js:256
-#: src/components/admin/users/Users.js:1084
+#: src/components/admin/users/Users.js:1100
 msgid "Roles"
 msgstr "Roller"
 
-#: src/components/admin/users/Users.js:506
+#: src/components/admin/users/Users.js:522
 msgid "Roles updated for {count} {users}"
 msgstr "{count} {users} için roller güncellendi"
 
-#: src/components/admin/users/Users.js:593
+#: src/components/admin/users/Users.js:609
 msgid "Roles updated for user {user}"
 msgstr "{user} kullanıcısı için roller güncellendi"
 
-#: src/components/admin/licenses/Licenses.js:348
+#: src/components/admin/licenses/Licenses.js:494
 msgid "SaaS Mode Active"
 msgstr "SaaS Modu Etkin"
 
-#: src/components/admin/appearance/Appearance.js:662
+#: src/components/admin/appearance/Appearance.js:821
 msgid "Sample bold text"
 msgstr "Örnek kalın metin"
 
-#: src/components/admin/appearance/Appearance.js:768
+#: src/components/admin/appearance/Appearance.js:927
 msgid "Sample Card"
 msgstr "Örnek Kart"
 
-#: src/components/admin/appearance/Appearance.js:653
+#: src/components/admin/appearance/Appearance.js:812
 msgid "Sample Heading"
 msgstr "Örnek Başlık"
 
-#: src/components/admin/appearance/Appearance.js:666
+#: src/components/admin/appearance/Appearance.js:825
 msgid "Sample secondary text"
 msgstr "Örnek ikincil metin"
 
 #: src/components/admin/abstracts/Authors.js:785
 #: src/components/admin/events/Events.js:1007
 #: src/components/admin/tracks/Tracks.js:602
-#: src/components/admin/users/Users.js:960
+#: src/components/admin/users/Users.js:976
 #: src/components/shared/customFields/CustomFieldsAdmin.js:429
 msgid "Save"
 msgstr "Kaydet"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:474
-#: src/components/shared/abstracts/AbstractWizard.js:186
-#: src/components/shared/abstracts/AbstractWizard.js:369
-#: src/components/shared/abstracts/AbstractWizard.js:440
-#: src/components/shared/abstracts/AbstractWizard.js:503
-#: src/components/shared/abstracts/AbstractWizard.js:584
+#: src/components/shared/abstracts/AbstractSinglePage.js:481
+#: src/components/shared/abstracts/AbstractWizard.js:188
+#: src/components/shared/abstracts/AbstractWizard.js:377
+#: src/components/shared/abstracts/AbstractWizard.js:452
+#: src/components/shared/abstracts/AbstractWizard.js:516
+#: src/components/shared/abstracts/AbstractWizard.js:600
 msgid "Save & Exit"
 msgstr "Kaydet ve Çık"
 
-#: src/components/admin/appearance/Appearance.js:342
+#: src/components/admin/appearance/Appearance.js:457
 msgid "Save Changes"
 msgstr "Değişiklikleri Kaydet"
 
-#: src/components/admin/abstracts/Settings.js:646
-#: src/components/admin/users/Settings.js:543
+#: src/components/admin/abstracts/Settings.js:626
+#: src/components/admin/users/Settings.js:546
 msgid "Save Settings"
 msgstr "Ayarları Kaydet"
 
-#: src/components/admin/events/TerminologySettings.js:235
+#: src/components/admin/events/TerminologySettings.js:260
 msgid "Save Terminology"
 msgstr "Terminolojiyi Kaydet"
 
@@ -4043,7 +4409,7 @@ msgstr "Kaydedildi"
 msgid "Saving..."
 msgstr "Kaydediliyor..."
 
-#: src/components/admin/events/TerminologySettings.js:91
+#: src/components/admin/events/TerminologySettings.js:92
 msgid "Schedule sessions"
 msgstr "Oturumları programla"
 
@@ -4051,13 +4417,14 @@ msgstr "Oturumları programla"
 msgid "scheduled"
 msgstr "planlandı"
 
-#: src/Admin.js:285 src/components/admin/dashboard/Dashboard.js:392
-#: src/components/admin/dashboard/Dashboard.js:420 classes/admin-menu.php:95
+#: src/Admin.js:291 src/components/admin/dashboard/Dashboard.js:392
+#: src/components/admin/dashboard/Dashboard.js:420
+#: inc/class-simplyconf-license-manager.php:208 classes/admin-menu.php:95
 #: classes/admin-menu.php:96
 msgid "Schedules"
 msgstr "Program Çizelgeleri"
 
-#: src/components/admin/licenses/Licenses.js:384
+#: src/components/admin/licenses/Licenses.js:634
 msgid "Schedules Add-On"
 msgstr "Program Çizelgeleri Eklentisi"
 
@@ -4073,7 +4440,7 @@ msgstr "{abstracts} ara..."
 msgid "Search {getTerm('abstract', 2).toLowerCase()}..."
 msgstr "{getTerm('abstract', 2).toLowerCase()} ara..."
 
-#: src/components/admin/users/Users.js:825
+#: src/components/admin/users/Users.js:841
 msgid "Search {users}..."
 msgstr "{users} ara..."
 
@@ -4111,6 +4478,7 @@ msgstr "%s Seç"
 
 #: src/components/admin/abstracts/Abstracts.js:1089
 #: src/components/admin/abstracts/Abstracts.js:1128
+#: src/components/shared/abstracts/AbstractView.js:783
 msgid "Select a status"
 msgstr "Bir durum seçin"
 
@@ -4131,23 +4499,23 @@ msgstr "Alan seç"
 msgid "Select field type"
 msgstr "Alan türü seç"
 
-#: src/components/admin/appearance/Appearance.js:510
+#: src/components/admin/appearance/Appearance.js:669
 msgid "Select font family"
 msgstr "Yazı tipi ailesi seç"
 
-#: src/components/admin/appearance/Appearance.js:412
+#: src/components/admin/appearance/Appearance.js:570
 msgid "Select from Media Library"
 msgstr "Medya Kitaplığından Seç"
 
-#: src/components/admin/appearance/Appearance.js:215
+#: src/components/admin/appearance/Appearance.js:295
 msgid "Select Logo"
 msgstr "Logo Seç"
 
-#: src/components/admin/appearance/Appearance.js:304
+#: src/components/admin/appearance/Appearance.js:419
 msgid "Select Preset"
 msgstr "Ön Ayar Seç"
 
-#: src/components/admin/appearance/Appearance.js:703
+#: src/components/admin/appearance/Appearance.js:862
 msgid "Select shadow intensity"
 msgstr "Gölge yoğunluğunu seçin"
 
@@ -4156,16 +4524,16 @@ msgstr "Gölge yoğunluğunu seçin"
 msgid "Select Status"
 msgstr "Durum Seçin"
 
-#: src/components/admin/users/Users.js:704
+#: src/components/admin/users/Users.js:720
 msgid "Select the roles for this user:"
 msgstr "Bu kullanıcı için rolleri seçin:"
 
-#: src/components/admin/users/Users.js:1314
+#: src/components/admin/users/Users.js:1330
 msgid "Select the roles to assign:"
 msgstr "Atanacak rolleri seçin:"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:404
-#: src/components/shared/abstracts/AbstractWizard.js:144
+#: src/components/shared/abstracts/AbstractSinglePage.js:411
+#: src/components/shared/abstracts/AbstractWizard.js:146
 msgid "Select track"
 msgstr "Oturum Grubu seçin"
 
@@ -4193,7 +4561,7 @@ msgstr "Kullanıcıların yükleyebileceği dosya türlerini seçin"
 msgid "Selected Event:"
 msgstr "Seçilen Etkinlik:"
 
-#: src/components/frontend/auth/Login.js:312
+#: src/components/frontend/auth/Login.js:332
 msgid "Send Reset Email"
 msgstr "Sıfırlama E-postası Gönder"
 
@@ -4209,15 +4577,15 @@ msgstr "Bir E-posta Gönderildi"
 msgid "Server-side key — never exposed to visitors"
 msgstr "Sunucu tarafı anahtar — ziyaretçilere asla gösterilmez"
 
-#: src/components/admin/events/TerminologySettings.js:89 inc/functions.php:128
+#: src/components/admin/events/TerminologySettings.js:90 inc/functions.php:130
 msgid "Session"
 msgstr "Oturum"
 
-#: src/components/admin/events/TerminologySettings.js:90 inc/functions.php:128
+#: src/components/admin/events/TerminologySettings.js:91 inc/functions.php:130
 msgid "Sessions"
 msgstr "Oturumlar"
 
-#: classes/frontend-dashboard.php:411
+#: classes/frontend-dashboard.php:477
 msgid "Set Up Dashboard Page"
 msgstr "Panel Sayfasını Kurun"
 
@@ -4226,8 +4594,8 @@ msgid "Set whether file uploads are optional or required"
 msgstr ""
 "Dosya yüklemelerinin isteğe bağlı mı yoksa zorunlu mu olacağını belirleyin"
 
-#: src/Admin.js:196 src/Admin.js:214 src/Admin.js:232 src/Admin.js:250
-#: src/Admin.js:278 src/Admin.js:316
+#: src/Admin.js:202 src/Admin.js:220 src/Admin.js:238 src/Admin.js:256
+#: src/Admin.js:284 src/Admin.js:322
 #: src/components/admin/abstracts/Wrapper.js:111
 #: src/components/admin/users/Wrapper.js:74
 #: src/components/shared/customFields/CustomFieldsAdmin.js:654
@@ -4235,33 +4603,33 @@ msgstr ""
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: src/components/admin/appearance/Appearance.js:208
+#: src/components/admin/appearance/Appearance.js:288
 msgid "Settings exported successfully"
 msgstr "Ayarlar başarıyla dışa aktarıldı"
 
-#: src/components/admin/appearance/Appearance.js:254
+#: src/components/admin/appearance/Appearance.js:369
 msgid "Settings imported successfully"
 msgstr "Ayarlar başarıyla içe aktarıldı"
 
-#: src/components/admin/appearance/Appearance.js:181
+#: src/components/admin/appearance/Appearance.js:261
 msgid "Settings reset but failed to save"
 msgstr "Ayarlar sıfırlandı ancak kaydedilemedi"
 
-#: src/components/admin/appearance/Appearance.js:178
+#: src/components/admin/appearance/Appearance.js:258
 msgid "Settings reset to factory defaults and saved"
 msgstr "Ayarlar fabrika varsayılanlarına sıfırlandı ve kaydedildi"
 
-#: src/components/admin/abstracts/Settings.js:590
-#: src/components/admin/users/Settings.js:488
+#: src/components/admin/abstracts/Settings.js:570
+#: src/components/admin/users/Settings.js:491
 msgid "Settings reset to saved values."
 msgstr "Ayarlar kaydedilmiş değerlere sıfırlandı."
 
-#: src/components/admin/abstracts/Settings.js:577
-#: src/components/admin/users/Settings.js:475
+#: src/components/admin/abstracts/Settings.js:557
+#: src/components/admin/users/Settings.js:478
 msgid "Settings saved successfully!"
 msgstr "Ayarlar başarıyla kaydedildi!"
 
-#: src/components/admin/appearance/Appearance.js:699
+#: src/components/admin/appearance/Appearance.js:858
 msgid "Shadow Intensity"
 msgstr "Gölge Yoğunluğu"
 
@@ -4298,9 +4666,25 @@ msgstr "Kayıtta Göster"
 msgid "Show this field when conditions are met"
 msgstr "Koşullar karşılandığında bu alanı göster"
 
-#: src/components/frontend/auth/Login.js:237
+#: src/components/frontend/auth/Login.js:257
 msgid "Sign In"
 msgstr "Giriş Yap"
+
+#: src/services/auth.js:8
+msgid ""
+"Sign-in could not be completed because the site sent back an unexpected "
+"page. Another plugin may be redirecting sign-ins. Please contact the site "
+"administrator."
+msgstr ""
+"Site beklenmeyen bir sayfa döndürdüğü için oturum açma tamamlanamadı. Başka "
+"bir eklenti oturum açma işlemlerini yönlendiriyor olabilir. Lütfen site "
+"yöneticisiyle iletişime geçin."
+
+#: routes/auth.php:245
+msgid "Sign-in failed. Check your username and password and try again."
+msgstr ""
+"Oturum açılamadı. Kullanıcı adınızı ve parolanızı kontrol edip tekrar "
+"deneyin."
 
 #: classes/admin-menu.php:17
 msgid "SimplyConf"
@@ -4310,15 +4694,30 @@ msgstr "SimplyConf"
 msgid "SimplyConf Add-Ons (%d registered)"
 msgstr "SimplyConf Eklentileri (%d kayıtlı)"
 
+#: inc/class-simplyconf-license-manager.php:511
+msgid ""
+"SimplyConf could not identify this site. Please reload the page and try "
+"again."
+msgstr ""
+"SimplyConf bu siteyi tanımlayamadı. Lütfen sayfayı yenileyip tekrar deneyin."
+
+#: inc/class-simplyconf-license-manager.php:510
+msgid ""
+"SimplyConf could not tell which add-on to license. Please reload the page "
+"and try again."
+msgstr ""
+"SimplyConf hangi eklentinin lisanslanacağını belirleyemedi. Lütfen sayfayı "
+"yenileyip tekrar deneyin."
+
 #: blocks/dashboard/index.js:94
 msgid "SimplyConf Dashboard"
 msgstr "SimplyConf Kontrol Paneli"
 
-#: blocks/dashboard/render.php:31 simplyconf.php:243
+#: blocks/dashboard/render.php:31 simplyconf.php:249
 msgid "SimplyConf Dashboard is not available."
 msgstr "SimplyConf Kontrol Paneli kullanılamıyor."
 
-#: classes/frontend-dashboard.php:404
+#: classes/frontend-dashboard.php:470
 msgid "SimplyConf Dashboard Update"
 msgstr "SimplyConf Kontrol Paneli Güncellemesi"
 
@@ -4326,7 +4725,7 @@ msgstr "SimplyConf Kontrol Paneli Güncellemesi"
 msgid "SimplyConf Login"
 msgstr "SimplyConf Girişi"
 
-#: blocks/login/render.php:20 simplyconf.php:283
+#: blocks/login/render.php:20 simplyconf.php:289
 msgid "SimplyConf Login is not available."
 msgstr "SimplyConf Girişi kullanılamıyor."
 
@@ -4334,7 +4733,7 @@ msgstr "SimplyConf Girişi kullanılamıyor."
 msgid "SimplyConf Register"
 msgstr "SimplyConf Kayıt"
 
-#: blocks/register/render.php:20 simplyconf.php:323
+#: blocks/register/render.php:20 simplyconf.php:329
 msgid "SimplyConf Registration is not available."
 msgstr "SimplyConf Kaydı kullanılamıyor."
 
@@ -4342,11 +4741,19 @@ msgstr "SimplyConf Kaydı kullanılamıyor."
 msgid "SimplyConf version %s or higher."
 msgstr "SimplyConf sürüm %s veya üzeri."
 
+#: classes/frontend-dashboard.php:293
+msgid ""
+"SimplyConf: there is no active registration type with ID %d. Check the type "
+"attribute of [simplyconf_registration]."
+msgstr ""
+"SimplyConf: %d ID'sine sahip etkin bir Kayıt türü yok. "
+"[simplyconf_registration] kısa kodunun type özniteliğini kontrol edin."
+
 #: src/components/admin/abstracts/Settings.js:214
 msgid "Single Page"
 msgstr "Tek Sayfa"
 
-#: src/components/admin/events/TerminologySettings.js:208
+#: src/components/admin/events/TerminologySettings.js:233
 msgid "Singular Form"
 msgstr "Tekil Biçim"
 
@@ -4436,10 +4843,10 @@ msgstr "İstatistikler"
 
 #: src/components/admin/abstracts/Abstracts.js:991
 #: src/components/admin/events/Events.js:279
-#: src/components/admin/licenses/Licenses.js:197
+#: src/components/admin/licenses/Licenses.js:343
 #: src/components/admin/users/ViewUser.js:139
 #: src/components/frontend/submissions/Submissions.js:688
-#: src/components/frontend/submissions/Submissions.js:987
+#: src/components/frontend/submissions/Submissions.js:990
 #: src/hooks/useAbstractColumns.js:260
 msgid "Status"
 msgstr "Durum"
@@ -4463,18 +4870,19 @@ msgstr "{selectedRowKeys.length} özetin durumu başarıyla güncellendi"
 
 #: src/components/admin/abstracts/Abstracts.js:423
 #: src/components/admin/events/StatusManagement.js:90
+#: src/components/shared/abstracts/AbstractView.js:191
 msgid "Status updated successfully"
 msgstr "Durum başarıyla güncellendi"
 
-#: src/components/shared/abstracts/AbstractView.js:673
+#: src/components/shared/abstracts/AbstractView.js:729
 msgid "Status:"
 msgstr "Durum:"
 
-#: src/Admin.js:168 src/components/admin/events/Wrapper.js:78
+#: src/Admin.js:174 src/components/admin/events/Wrapper.js:78
 msgid "Statuses"
 msgstr "Durumlar"
 
-#: src/components/admin/users/Users.js:1222
+#: src/components/admin/users/Users.js:1238
 msgid "Steps to create a user:"
 msgstr "Kullanıcı oluşturma adımları:"
 
@@ -4483,8 +4891,8 @@ msgstr "Kullanıcı oluşturma adımları:"
 msgid "Street Address"
 msgstr "Adres"
 
-#: src/components/admin/appearance/Appearance.js:718
-#: src/utils/userSettings.js:183
+#: src/components/admin/appearance/Appearance.js:877
+#: src/utils/userSettings.js:236
 msgid "Strong"
 msgstr "Güçlü"
 
@@ -4492,12 +4900,12 @@ msgstr "Güçlü"
 msgid "Sub-text (optional)"
 msgstr "Alt metin (isteğe bağlı)"
 
-#: src/components/admin/events/TerminologySettings.js:107
-#: inc/functions.php:130
+#: src/components/admin/events/TerminologySettings.js:115
+#: inc/functions.php:132
 msgid "Submission"
 msgstr "Başvuru"
 
-#: src/components/admin/events/TerminologySettings.js:67
+#: src/components/admin/events/TerminologySettings.js:68
 msgid "Submission authors"
 msgstr "Başvuru yazarları"
 
@@ -4507,11 +4915,11 @@ msgstr "Başvuru yazarları"
 msgid "Submission Deadline"
 msgstr "Başvuru Son Tarihi"
 
-#: src/hooks/useAbstractFormState.js:1015
+#: src/hooks/useAbstractFormState.js:1056
 msgid "Submission failed"
 msgstr "Başvuru başarısız oldu"
 
-#: src/components/admin/events/TerminologySettings.js:109
+#: src/components/admin/events/TerminologySettings.js:117
 msgid "Submission form references"
 msgstr "Başvuru formu referansları"
 
@@ -4523,21 +4931,21 @@ msgstr "Kullanıcı Başına Başvuru Sınırı"
 msgid "Submission Mode"
 msgstr "Başvuru Modu"
 
-#: src/components/shared/abstracts/AbstractView.js:605
+#: src/components/shared/abstracts/AbstractView.js:661
 msgid "Submission Not Found"
 msgstr "Başvuru Bulunamadı"
 
-#: src/index.js:254
+#: src/index.js:256
 msgid "Submission Review"
 msgstr "Başvuru Değerlendirmesi"
 
-#: src/index.js:256
+#: src/index.js:258
 msgid "Submission review functionality requires the Reviews add-on."
 msgstr ""
 "Başvuru değerlendirme işlevi, Değerlendirmeler eklentisini gerektirir."
 
-#: src/components/admin/events/TerminologySettings.js:108
-#: inc/functions.php:130
+#: src/components/admin/events/TerminologySettings.js:116
+#: inc/functions.php:132
 msgid "Submissions"
 msgstr "Başvurular"
 
@@ -4545,17 +4953,17 @@ msgstr "Başvurular"
 msgid "Submissions are closed for this event."
 msgstr "Bu etkinlik için başvurular kapatılmıştır."
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:513
-#: src/components/shared/abstracts/AbstractWizard.js:618
+#: src/components/shared/abstracts/AbstractSinglePage.js:520
+#: src/components/shared/abstracts/AbstractWizard.js:634
 msgid "Submit Abstract"
 msgstr "Özet Gönder"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:512
-#: src/components/shared/abstracts/AbstractWizard.js:617
+#: src/components/shared/abstracts/AbstractSinglePage.js:519
+#: src/components/shared/abstracts/AbstractWizard.js:633
 msgid "Submit Draft"
 msgstr "Taslağı Gönder"
 
-#: src/index.js:223
+#: src/index.js:225
 msgid "Submit Review"
 msgstr "Değerlendirmeyi Gönder"
 
@@ -4576,7 +4984,7 @@ msgid "Submitted an Abstract"
 msgstr "Bir Özet Gönderdi"
 
 #: src/components/admin/abstracts/Abstracts.js:984
-#: src/components/shared/abstracts/AbstractView.js:1399
+#: src/components/shared/abstracts/AbstractView.js:1481
 #: src/hooks/useAbstractColumns.js:234
 msgid "Submitted By"
 msgstr "Gönderen"
@@ -4585,11 +4993,12 @@ msgstr "Gönderen"
 msgid "Success"
 msgstr "Başarılı"
 
-#: src/components/admin/appearance/Appearance.js:464
+#: src/components/admin/appearance/Appearance.js:623
 msgid "Success Color"
 msgstr "Başarı Rengi"
 
-#: simplyconf.php:42
+#: src/Admin.js:150 src/components/admin/settings/Wrapper.js:39
+#: src/components/admin/settings/Wrapper.js:90 simplyconf.php:42
 msgid "Support"
 msgstr "Destek"
 
@@ -4597,15 +5006,15 @@ msgstr "Destek"
 msgid "Supporting Documents"
 msgstr "Destekleyici Belgeler"
 
-#: src/components/admin/licenses/Licenses.js:150
+#: src/components/admin/licenses/Licenses.js:231
 msgid "Suspended"
 msgstr "Askıya Alındı"
 
-#: src/components/admin/users/Users.js:872
+#: src/components/admin/users/Users.js:888
 msgid "Sync Users"
 msgstr "Kullanıcıları Senkronize Et"
 
-#: src/components/admin/users/Users.js:869
+#: src/components/admin/users/Users.js:885
 msgid "Sync users from WordPress"
 msgstr "Kullanıcıları WordPress'ten senkronize edin"
 
@@ -4613,23 +5022,23 @@ msgstr "Kullanıcıları WordPress'ten senkronize edin"
 msgid "System"
 msgstr "Sistem"
 
-#: src/components/admin/appearance/Appearance.js:513
+#: src/components/admin/appearance/Appearance.js:672
 msgid "System Default"
 msgstr "Sistem Varsayılanı"
 
-#: src/Admin.js:136 src/components/admin/settings/Wrapper.js:67
+#: src/Admin.js:137 src/components/admin/settings/Wrapper.js:73
 msgid "Terminology"
 msgstr "Terminoloji"
 
-#: src/components/admin/events/TerminologySettings.js:186
+#: src/components/admin/events/TerminologySettings.js:211
 msgid "Terminology Customization"
 msgstr "Terminoloji Özelleştirmesi"
 
-#: src/components/admin/settings/Wrapper.js:31
+#: src/components/admin/settings/Wrapper.js:35
 msgid "Terminology Settings"
 msgstr "Terminoloji Ayarları"
 
-#: src/components/admin/events/TerminologySettings.js:163
+#: src/components/admin/events/TerminologySettings.js:188
 msgid "Terminology settings saved successfully"
 msgstr "Terminoloji ayarları başarıyla kaydedildi"
 
@@ -4641,15 +5050,46 @@ msgstr "Metin Alanı"
 msgid "Text Input"
 msgstr "Metin Girişi"
 
+#: inc/class-simplyconf-addon-installer.php:226
+msgid ""
+"The add-on could not be installed. Your host may require filesystem "
+"credentials."
+msgstr ""
+"Eklenti yüklenemedi. Barındırma sağlayıcınız dosya sistemi kimlik "
+"bilgilerini gerektiriyor olabilir."
+
+#: inc/class-simplyconf-addon-installer.php:165
+msgid "The add-on installed but could not be activated: %s"
+msgstr "Eklenti yüklendi ancak etkinleştirilemedi: %s"
+
 #: src/components/admin/abstracts/Abstracts.js:353
 msgid "The Exports add-on is required to export abstracts to PDF."
 msgstr "Özetleri PDF olarak dışa aktarmak için Exports eklentisi gereklidir."
 
-#: src/components/shared/abstracts/AbstractView.js:606
+#: inc/class-simplyconf-license-manager.php:520
+msgid ""
+"The license could not be activated. Please try again, or contact support and"
+" quote this code: %s"
+msgstr ""
+"Lisans etkinleştirilemedi. Lütfen tekrar deneyin veya destek ekibiyle "
+"iletişime geçip şu kodu belirtin: %s"
+
+#: src/components/admin/appearance/Appearance.js:531
+msgid "The logo must be a PNG, JPG, GIF or SVG file."
+msgstr "Logo PNG, JPG, GIF veya SVG dosyası olmalıdır."
+
+#: src/components/admin/support/Support.js:133
+msgid ""
+"The report is selected below. Press Ctrl+C (Cmd+C on a Mac) to copy it."
+msgstr ""
+"Rapor aşağıda seçilidir. Kopyalamak için Ctrl+C (Mac'te Cmd+C) tuşlarına "
+"basın."
+
+#: src/components/shared/abstracts/AbstractView.js:662
 msgid "The requested submission could not be found."
 msgstr "İstenen başvuru bulunamadı."
 
-#: src/components/admin/users/Users.js:731
+#: src/components/admin/users/Users.js:747
 msgid "The Reviewer role requires the"
 msgstr "Değerlendiren rolü şunu gerektirir:"
 
@@ -4661,6 +5101,14 @@ msgstr ""
 "Değerlendirmeler hizmeti kullanılamıyor. Lütfen Reviews eklentisinin "
 "etkinleştirildiğinden ve düzgün yüklendiğinden emin olun."
 
+#: inc/class-simplyconf-addon-installer.php:92
+msgid ""
+"The SimplyConf store is not responding correctly right now. Please try again"
+" shortly, or contact support if it continues."
+msgstr ""
+"SimplyConf mağazası şu anda doğru yanıt vermiyor. Lütfen kısa süre sonra "
+"tekrar deneyin; sorun devam ederse destek ekibiyle iletişime geçin."
+
 #: inc/class-simplyconf-addon-updater.php:203
 msgid ""
 "The store did not return a download for this license. Check that your "
@@ -4670,8 +5118,8 @@ msgstr ""
 "emin olun."
 
 #: src/components/frontend/submissions/Submissions.js:842
-#: src/components/shared/abstracts/AbstractSinglePage.js:480
-#: src/components/shared/abstracts/AbstractWizard.js:590
+#: src/components/shared/abstracts/AbstractSinglePage.js:487
+#: src/components/shared/abstracts/AbstractWizard.js:606
 msgid "The submission deadline for this event has passed."
 msgstr "Bu etkinlik için başvuru son tarihi geçti."
 
@@ -4679,7 +5127,7 @@ msgstr "Bu etkinlik için başvuru son tarihi geçti."
 msgid "The submission has been successfully deleted."
 msgstr "Başvuru başarıyla silindi."
 
-#: src/hooks/useAbstractFormState.js:483
+#: src/hooks/useAbstractFormState.js:519
 msgid ""
 "The track previously assigned to this %s no longer exists. Please select a "
 "valid track."
@@ -4687,11 +5135,15 @@ msgstr ""
 "Bu %s'e daha önce atanan oturum grubu artık mevcut değil. Lütfen geçerli bir"
 " oturum grubu seçin."
 
-#: src/components/admin/appearance/Appearance.js:288
+#: routes/auth.php:211
+msgid "The username or password is incorrect."
+msgstr "Kullanıcı adı veya parola hatalı."
+
+#: src/components/admin/appearance/Appearance.js:403
 msgid "Theme Customization"
 msgstr "Tema Özelleştirme"
 
-#: src/components/admin/appearance/Appearance.js:107
+#: src/components/admin/appearance/Appearance.js:187
 msgid "Theme settings saved successfully!"
 msgstr "Tema ayarları başarıyla kaydedildi!"
 
@@ -4703,12 +5155,12 @@ msgstr "Burada hiçbir şey yok!"
 msgid "These columns help you identify abstracts"
 msgstr "Bu sütunlar özetleri tanımlamanıza yardımcı olur"
 
-#: src/components/admin/users/Users.js:1032
+#: src/components/admin/users/Users.js:1048
 msgid "These columns help you identify users across events"
 msgstr ""
 "Bu sütunlar, Etkinlikler genelinde kullanıcıları tanımlamanıza yardımcı olur"
 
-#: src/components/admin/users/Users.js:1111
+#: src/components/admin/users/Users.js:1127
 msgid ""
 "These fields change based on the current event configuration. Default "
 "visibility is set by event administrators, but you can override these "
@@ -4723,7 +5175,15 @@ msgstr ""
 msgid "This action cannot be undone."
 msgstr "Bu işlem geri alınamaz."
 
-#: src/components/admin/appearance/Appearance.js:771
+#: inc/class-simplyconf-addon-installer.php:136
+msgid ""
+"This add-on is not included in your license. Connect the license that covers"
+" it first."
+msgstr ""
+"Bu eklenti lisansınıza dahil değil. Önce bu eklentiyi kapsayan lisansı "
+"bağlayın."
+
+#: src/components/admin/appearance/Appearance.js:930
 msgid ""
 "This card demonstrates your layout settings including border radius and "
 "shadow intensity."
@@ -4760,7 +5220,27 @@ msgstr "Bu özellik şunu gerektirir:"
 msgid "This field has conditional logic"
 msgstr "Bu alan koşullu mantığa sahiptir"
 
-#: src/components/admin/appearance/Appearance.js:656
+#: src/components/admin/appearance/Appearance.js:545
+msgid "This image could not be loaded. Check the URL."
+msgstr "Bu görsel yüklenemedi. URL'yi kontrol edin."
+
+#: src/components/admin/appearance/Appearance.js:80
+msgid ""
+"This image is %1$d × %2$d px. Logos must be at least %3$d × %4$d px so they "
+"stay sharp on invoices."
+msgstr ""
+"Bu görsel %1$d × %2$d piksel. Logoların Faturalarda net görünmesi için en az"
+" %3$d × %4$d piksel olması gerekir."
+
+#: src/components/admin/appearance/Appearance.js:324
+msgid ""
+"This image is larger than 2 MB. Please use a smaller file — the logo loads "
+"on every page and invoice."
+msgstr ""
+"Bu görsel 2 MB'tan büyük. Lütfen daha küçük bir dosya kullanın; logo her "
+"sayfada ve Faturada yüklenir."
+
+#: src/components/admin/appearance/Appearance.js:815
 msgid ""
 "This is a sample paragraph showing how your typography settings will look. "
 "The quick brown fox jumps over the lazy dog."
@@ -4768,12 +5248,66 @@ msgstr ""
 "Bu, tipografi ayarlarınızın nasıl görüneceğini gösteren örnek bir "
 "paragraftır. The quick brown fox jumps over the lazy dog."
 
-#: src/components/admin/users/Users.js:1307
+#: inc/class-simplyconf-license-manager.php:505
+msgid ""
+"This license is already in use on every site it allows. Deactivate %s on "
+"another site first, or contact support to raise the site limit."
+msgstr ""
+"Bu lisans, izin verilen tüm sitelerde zaten kullanılıyor. Önce %s "
+"eklentisini başka bir sitede devre dışı bırakın veya site sınırını artırmak "
+"için destek ekibiyle iletişime geçin."
+
+#: inc/class-simplyconf-license-manager.php:490
+msgid "This license is not active for this site yet. Try activating it again."
+msgstr ""
+"Bu lisans bu site için henüz etkin değil. Lütfen yeniden etkinleştirmeyi "
+"deneyin."
+
+#: inc/class-simplyconf-license-manager.php:488
+msgid "This license key has been disabled. Please contact support."
+msgstr ""
+"Bu lisans anahtarı devre dışı bırakıldı. Lütfen destek ekibiyle iletişime "
+"geçin."
+
+#: inc/class-simplyconf-license-manager.php:487
+msgid "This license key has been revoked. Please contact support."
+msgstr ""
+"Bu lisans anahtarı iptal edildi. Lütfen destek ekibiyle iletişime geçin."
+
+#: inc/class-simplyconf-license-manager.php:486
+msgid ""
+"This license key has expired. Renew it to keep receiving updates and "
+"support."
+msgstr ""
+"Bu lisans anahtarının süresi doldu. Güncellemeleri ve desteği almaya devam "
+"etmek için yenileyin."
+
+#: src/components/admin/appearance/Appearance.js:95
+msgid ""
+"This logo is taller than it is wide, so it will look small in the header and"
+" on invoices. A wide logo (about 3:1) works best."
+msgstr ""
+"Bu logo genişliğinden daha uzun olduğundan üst bilgide ve Faturalarda küçük "
+"görünecektir. En iyi sonucu geniş bir logo (yaklaşık 3:1) verir."
+
+#: src/components/admin/appearance/Appearance.js:106
+msgid ""
+"This logo will work, but one at least %d px wide will look sharper on high-"
+"resolution screens and printed invoices."
+msgstr ""
+"Bu logo çalışacaktır, ancak en az %d px genişliğindeki bir logo yüksek "
+"çözünürlüklü ekranlarda ve basılı Faturalarda daha net görünür."
+
+#: classes/frontend-dashboard.php:284
+msgid "This registration form needs the SimplyConf Payments add-on."
+msgstr "Bu Kayıt formu için SimplyConf Payments eklentisi gereklidir."
+
+#: src/components/admin/users/Users.js:1323
 msgid "This will replace the existing roles for all selected users."
 msgstr ""
 "Bu işlem, seçili tüm kullanıcıların mevcut rollerinin yerini alacaktır."
 
-#: src/components/admin/appearance/Appearance.js:831
+#: src/components/admin/appearance/Appearance.js:990
 msgid ""
 "This will reset ALL theme settings to factory defaults. Any custom "
 "configurations will be lost. This action cannot be undone."
@@ -4781,11 +5315,11 @@ msgstr ""
 "Bu işlem TÜM tema ayarlarını fabrika varsayılanlarına sıfırlayacaktır. Özel "
 "yapılandırmalarınız kaybolacaktır. Bu işlem geri alınamaz."
 
-#: src/components/shared/abstracts/AbstractView.js:1297
+#: src/components/shared/abstracts/AbstractView.js:1379
 msgid "Timeline"
 msgstr "Zaman Çizelgesi"
 
-#: src/components/admin/appearance/Appearance.js:522
+#: src/components/admin/appearance/Appearance.js:681
 msgid "Times New Roman"
 msgstr "Times New Roman"
 
@@ -4795,11 +5329,15 @@ msgstr "Times New Roman"
 msgid "Title"
 msgstr "Başlık"
 
-#: src/components/admin/licenses/Licenses.js:253
+#: src/components/admin/licenses/Licenses.js:285
+msgid "To activate this add-on:"
+msgstr "Bu eklentiyi etkinleştirmek için:"
+
+#: src/components/admin/licenses/Licenses.js:399
 msgid "to continue receiving updates and support."
 msgstr "güncellemeleri ve desteği almaya devam etmek için."
 
-#: src/components/admin/users/Users.js:1215
+#: src/components/admin/users/Users.js:1231
 msgid ""
 "To create a new user, please use the WordPress user management system. "
 "SimplyConf focuses on managing conference-specific user data and custom "
@@ -4830,14 +5368,14 @@ msgstr "toplam Oturum"
 msgid "Total Submissions"
 msgstr "Toplam Başvuru"
 
-#: src/components/admin/events/TerminologySettings.js:83 inc/functions.php:129
+#: src/components/admin/events/TerminologySettings.js:84 inc/functions.php:131
 msgid "Track"
 msgstr "Oturum Grubu"
 
 #: src/components/admin/users/Users.js:281
-#: src/components/admin/users/Users.js:667
-#: src/components/admin/users/Users.js:845
-#: src/components/admin/users/Users.js:1320
+#: src/components/admin/users/Users.js:683
+#: src/components/admin/users/Users.js:861
+#: src/components/admin/users/Users.js:1336
 msgid "Track Chair"
 msgstr "Oturum Grubu Başkanı"
 
@@ -4851,7 +5389,7 @@ msgstr "Oturum Grubu Başkanı başarıyla atandı"
 msgid "Track chair assignment not available"
 msgstr "Oturum Grubu Başkanı ataması kullanılamıyor"
 
-#: src/index.js:239
+#: src/index.js:241
 msgid "Track chair management requires the Reviews add-on."
 msgstr ""
 "Oturum Grubu Başkanı yönetimi, Değerlendirmeler eklentisini gerektirir."
@@ -4874,7 +5412,7 @@ msgstr "Oturum Grubu Başkanları"
 msgid "Track Information"
 msgstr "Oturum Grubu Bilgileri"
 
-#: src/index.js:237
+#: src/index.js:239
 msgid "Track Management"
 msgstr "Oturum Grubu Yönetimi"
 
@@ -4882,7 +5420,7 @@ msgstr "Oturum Grubu Yönetimi"
 msgid "Track Name"
 msgstr "Oturum Grubu Adı"
 
-#: src/hooks/useAbstractFormState.js:641
+#: src/hooks/useAbstractFormState.js:682
 msgid "Track selection is required"
 msgstr "Oturum Grubu seçimi gereklidir"
 
@@ -4894,7 +5432,7 @@ msgstr "Oturum Grubu Başvuruları"
 msgid "tracks"
 msgstr "oturum grupları"
 
-#: src/components/admin/events/TerminologySettings.js:84 inc/functions.php:129
+#: src/components/admin/events/TerminologySettings.js:85 inc/functions.php:131
 msgid "Tracks"
 msgstr "Oturum Grupları"
 
@@ -4910,6 +5448,17 @@ msgstr "tetikleyiciler"
 msgid "Try Again"
 msgstr "Yeniden Deneyin"
 
+#: src/components/admin/support/Support.js:172
+msgid ""
+"Turn this on when SimplyConf support asks you to, or when something is not "
+"working. Then repeat what went wrong, for example try to log in again. "
+"SimplyConf records what fails so support can see it in the debug report."
+msgstr ""
+"SimplyConf desteği sizden istediğinde veya bir şey çalışmadığında bunu açın."
+" Ardından yanlış giden işlemi tekrarlayın; örneğin yeniden oturum açmayı "
+"deneyin. SimplyConf, başarısız olanları kaydeder, böylece destek ekibi "
+"bunları hata ayıklama raporunda görebilir."
+
 #: src/components/shared/customFields/CustomFieldsAdmin.js:237
 msgid "Type"
 msgstr "Tür"
@@ -4922,11 +5471,11 @@ msgstr "Tür gereklidir"
 msgid "Type:"
 msgstr "Tür:"
 
-#: src/components/admin/appearance/Appearance.js:621
+#: src/components/admin/appearance/Appearance.js:780
 msgid "Typography Preview"
 msgstr "Tipografi Önizlemesi"
 
-#: src/components/shared/abstracts/AbstractWizard.js:556
+#: src/components/shared/abstracts/AbstractWizard.js:572
 msgid "Unable to load preview"
 msgstr "Önizleme yüklenemiyor"
 
@@ -4943,7 +5492,7 @@ msgid "Unassign"
 msgstr "Atamayı Kaldır"
 
 #: src/components/frontend/submissions/Submissions.js:511
-#: src/components/shared/abstracts/AbstractView.js:418
+#: src/components/shared/abstracts/AbstractView.js:474
 #: src/hooks/useAbstractColumns.js:244 src/hooks/useAbstractColumns.js:314
 msgid "Unknown"
 msgstr "Bilinmiyor"
@@ -4952,27 +5501,28 @@ msgstr "Bilinmiyor"
 msgid "Unknown (ID: {status})"
 msgstr "Bilinmiyor (ID: {status})"
 
-#: src/components/shared/abstracts/AbstractView.js:431
+#: src/components/shared/abstracts/AbstractView.js:487
 msgid "Unknown (ID: %s)"
 msgstr "Bilinmiyor (ID: %s)"
 
+#: inc/class-simplyconf-addon-installer.php:131
 #: inc/class-simplyconf-addon-updater.php:188
 msgid "Unknown add-on."
 msgstr "Bilinmeyen eklenti."
 
-#: src/components/shared/abstracts/AbstractView.js:305
-#: src/components/shared/abstracts/AbstractView.js:308
+#: src/components/shared/abstracts/AbstractView.js:361
+#: src/components/shared/abstracts/AbstractView.js:364
 msgid "Unknown Event"
 msgstr "Bilinmeyen Etkinlik"
 
-#: src/components/shared/abstracts/AbstractView.js:291
-#: src/components/shared/abstracts/AbstractView.js:295
+#: src/components/shared/abstracts/AbstractView.js:347
+#: src/components/shared/abstracts/AbstractView.js:351
 msgid "Unknown Track"
 msgstr "Bilinmeyen Oturum Grubu"
 
 #: src/components/admin/abstracts/Attachments.js:262
 #: src/components/admin/tracks/TrackChairAssignmentModal.js:273
-#: src/components/shared/abstracts/AbstractView.js:1405
+#: src/components/shared/abstracts/AbstractView.js:1487
 #: routes/attachments.php:190 routes/attachments.php:229
 msgid "Unknown User"
 msgstr "Bilinmeyen Kullanıcı"
@@ -4981,12 +5531,12 @@ msgstr "Bilinmeyen Kullanıcı"
 msgid "Untitled"
 msgstr "Başlıksız"
 
-#: src/components/shared/abstracts/AbstractView.js:658
+#: src/components/shared/abstracts/AbstractView.js:714
 msgid "Untitled %s"
 msgstr "Başlıksız %s"
 
-#: src/components/shared/abstracts/AbstractSinglePage.js:510
-#: src/components/shared/abstracts/AbstractWizard.js:615
+#: src/components/shared/abstracts/AbstractSinglePage.js:517
+#: src/components/shared/abstracts/AbstractWizard.js:631
 msgid "Update Abstract"
 msgstr "Özeti Güncelle"
 
@@ -4994,7 +5544,7 @@ msgstr "Özeti Güncelle"
 msgid "Update all add-ons"
 msgstr "Tüm eklentileri güncelle"
 
-#: src/hooks/useAbstractFormState.js:1014
+#: src/hooks/useAbstractFormState.js:1055
 msgid "Update failed"
 msgstr "Güncelleme başarısız oldu"
 
@@ -5006,7 +5556,7 @@ msgstr "Şimdi güncelle"
 msgid "Update Profile"
 msgstr "Profili Güncelle"
 
-#: src/components/admin/users/Users.js:759
+#: src/components/admin/users/Users.js:775
 msgid "Update Roles"
 msgstr "Rolleri Güncelle"
 
@@ -5043,11 +5593,11 @@ msgstr "Bir Özet Güncellendi"
 msgid "Updates are available for your SimplyConf add-ons:"
 msgstr "SimplyConf eklentileriniz için güncellemeler mevcut:"
 
-#: src/components/shared/UpgradePrompt.js:40
+#: src/components/shared/UpgradePrompt.js:44
 msgid "Upgrade Plan"
 msgstr "Planı Yükselt"
 
-#: src/components/shared/UpgradePrompt.js:36
+#: src/components/shared/UpgradePrompt.js:40
 msgid ""
 "Upgrade your plan to unlock advanced features like Reviews, Emails, "
 "Schedules, Payments, and more."
@@ -5059,7 +5609,7 @@ msgstr ""
 msgid "Upload a PDF or Word document (max 50MB)"
 msgstr "Bir PDF veya Word belgesi yükleyin (maks. 50MB)"
 
-#: src/components/shared/attachments/DocumentsStep.js:247
+#: src/components/shared/attachments/DocumentsStep.js:256
 msgid "Upload Documents"
 msgstr "Belgeleri Yükle"
 
@@ -5079,30 +5629,26 @@ msgstr "%s'nizi oluştururken veya düzenlerken dosya yükleyin."
 msgid "Upload Limit"
 msgstr "Yükleme Sınırı"
 
-#: src/components/admin/appearance/Appearance.js:407
+#: src/components/admin/appearance/Appearance.js:565
 msgid "Upload Logo"
 msgstr "Logo Yükle"
 
-#: src/components/admin/appearance/Appearance.js:434
+#: src/components/admin/appearance/Appearance.js:593
 msgid "Upload or enter a logo URL to see preview"
 msgstr "Önizlemeyi görmek için bir logo yükleyin veya URL girin"
-
-#: src/components/admin/appearance/Appearance.js:390
-msgid "Upload or enter the URL of your organization logo"
-msgstr "Kuruluşunuzun logosunu yükleyin veya URL'sini girin"
 
 #: src/components/shared/attachments/AbstractFileManager.js:67
 msgid "Upload supporting documents for your abstract submission"
 msgstr "Özet başvurunuz için destekleyici belgeler yükleyin"
 
-#: src/components/shared/attachments/DocumentsStep.js:258
+#: src/components/shared/attachments/DocumentsStep.js:267
 msgid "Upload supporting documents for your abstract. Accepted formats: %s."
 msgstr ""
 "Özetiniz için destekleyici belgeler yükleyin. Kabul edilen formatlar: %s."
 
 #: src/components/admin/abstracts/Attachments.js:245
 #: src/components/frontend/attachments/Attachments.js:283
-#: src/components/shared/abstracts/AbstractView.js:523
+#: src/components/shared/abstracts/AbstractView.js:579
 msgid "Uploaded"
 msgstr "Yüklendi"
 
@@ -5118,11 +5664,11 @@ msgstr "Bir Dosya Yüklendi"
 msgid "Uploaded By"
 msgstr "Yükleyen"
 
-#: src/components/shared/attachments/DocumentsStep.js:337
+#: src/components/shared/attachments/DocumentsStep.js:346
 msgid "Uploaded Files"
 msgstr "Yüklenen Dosyalar"
 
-#: src/components/shared/attachments/DocumentsStep.js:325
+#: src/components/shared/attachments/DocumentsStep.js:334
 msgid "Uploading %s..."
 msgstr "%s yükleniyor..."
 
@@ -5130,10 +5676,6 @@ msgstr "%s yükleniyor..."
 #: src/components/shared/customFields/CustomFieldFileUpload.js:201
 msgid "Uploading..."
 msgstr "Yükleniyor..."
-
-#: src/components/admin/users/Settings.js:151
-msgid "URL where users are redirected after successful login"
-msgstr "Kullanıcıların başarılı girişten sonra yönlendirileceği URL"
 
 #: src/components/admin/events/StatusManagement.js:376
 msgid "Use \"Initialize Default Statuses\" in the page header to get started"
@@ -5149,7 +5691,7 @@ msgstr ""
 "Yazarları yeniden sıralamak için yukarı/aşağı düğmelerini kullanın. İlk "
 "yazar sorumlu yazar olarak kabul edilir."
 
-#: src/components/admin/appearance/Appearance.js:217
+#: src/components/admin/appearance/Appearance.js:297
 msgid "Use this image"
 msgstr "Bu görseli kullan"
 
@@ -5161,16 +5703,16 @@ msgstr "Yeni başvurular için kullanılır"
 msgid "Used internally - should be unique and contain no spaces"
 msgstr "Dahili olarak kullanılır - benzersiz olmalı ve boşluk içermemelidir"
 
-#: src/components/admin/events/TerminologySettings.js:113
-#: inc/functions.php:133
+#: src/components/admin/events/TerminologySettings.js:121
+#: inc/functions.php:136
 msgid "User"
 msgstr "Kullanıcı"
 
-#: src/components/admin/events/TerminologySettings.js:115
+#: src/components/admin/events/TerminologySettings.js:123
 msgid "User account references"
 msgstr "Kullanıcı hesabı referansları"
 
-#: src/components/admin/users/Users.js:1211
+#: src/components/admin/users/Users.js:1227
 msgid "User Creation in WordPress"
 msgstr "WordPress'te Kullanıcı Oluşturma"
 
@@ -5191,7 +5733,7 @@ msgstr "Kullanıcı Kimliği"
 msgid "User Information"
 msgstr "Kullanıcı Bilgileri"
 
-#: src/components/frontend/auth/Register.js:595
+#: src/components/frontend/auth/Register.js:613
 msgid ""
 "User registration is currently disabled. Please contact the administrator if"
 " you need an account."
@@ -5199,7 +5741,7 @@ msgstr ""
 "Kullanıcı kaydı şu anda devre dışı. Bir hesaba ihtiyacınız varsa lütfen "
 "yöneticiyle iletişime geçin."
 
-#: src/components/admin/users/Settings.js:504
+#: src/components/admin/users/Settings.js:507
 #: src/components/admin/users/Wrapper.js:30
 msgid "User Settings"
 msgstr "Kullanıcı Ayarları"
@@ -5213,16 +5755,16 @@ msgid "User updated successfully!"
 msgstr "Kullanıcı başarıyla güncellendi!"
 
 #: src/components/admin/users/Users.js:208
-#: src/components/admin/users/Users.js:1077
+#: src/components/admin/users/Users.js:1093
 msgid "Username"
 msgstr "Kullanıcı Adı"
 
-#: src/components/frontend/auth/Login.js:186
+#: src/components/frontend/auth/Login.js:206
 msgid "Username or Email"
 msgstr "Kullanıcı Adı veya E-posta"
 
-#: src/components/admin/events/TerminologySettings.js:114
-#: inc/functions.php:133 classes/admin-menu.php:59 classes/admin-menu.php:60
+#: src/components/admin/events/TerminologySettings.js:122
+#: inc/functions.php:136 classes/admin-menu.php:59 classes/admin-menu.php:60
 msgid "Users"
 msgstr "Kullanıcılar"
 
@@ -5230,15 +5772,15 @@ msgstr "Kullanıcılar"
 msgid "users deleted successfully"
 msgstr "kullanıcılar başarıyla silindi"
 
-#: src/components/frontend/auth/Login.js:56
+#: src/components/frontend/auth/Login.js:59
 msgid "Validate"
 msgstr "Doğrula"
 
-#: src/components/admin/licenses/Licenses.js:236
+#: src/components/admin/licenses/Licenses.js:382
 msgid "Validate Now"
 msgstr "Şimdi Doğrula"
 
-#: src/components/admin/licenses/Licenses.js:124
+#: src/components/admin/licenses/Licenses.js:205
 msgid "Validation failed"
 msgstr "Doğrulama başarısız oldu"
 
@@ -5250,11 +5792,15 @@ msgstr "Değer"
 msgid "Value is required"
 msgstr "Değer gereklidir"
 
+#: inc/class-simplyconf-addon-guard.php:191
+msgid "Version %1$s is older than the oldest supported version (%2$s)."
+msgstr "%1$s sürümü, desteklenen en eski sürümden (%2$s) daha eski."
+
 #: src/components/shared/attachments/FilePreview.js:222
 msgid "Version:"
 msgstr "Sürüm:"
 
-#: src/utils/userSettings.js:142
+#: src/utils/userSettings.js:195
 msgid "Very Weak"
 msgstr "Çok Zayıf"
 
@@ -5277,9 +5823,9 @@ msgid "View %s"
 msgstr "%s Görüntüle"
 
 #: src/components/admin/users/Users.js:284
-#: src/components/admin/users/Users.js:676
-#: src/components/admin/users/Users.js:854
-#: src/components/admin/users/Users.js:1331
+#: src/components/admin/users/Users.js:692
+#: src/components/admin/users/Users.js:870
+#: src/components/admin/users/Users.js:1347
 msgid "Viewer"
 msgstr "Görüntüleyici"
 
@@ -5287,15 +5833,27 @@ msgstr "Görüntüleyici"
 msgid "Viewers"
 msgstr "Görüntüleyiciler"
 
-#: src/components/admin/appearance/Appearance.js:830
+#: src/components/admin/appearance/Appearance.js:989
 msgid "Warning"
 msgstr "Uyarı"
 
-#: src/components/admin/appearance/Appearance.js:475
+#: src/components/admin/appearance/Appearance.js:634
 msgid "Warning Color"
 msgstr "Uyarı Rengi"
 
-#: src/components/admin/appearance/Appearance.js:840
+#: inc/class-simplyconf-addon-installer.php:74
+msgid "We could not reach the SimplyConf store. Please try again in a moment."
+msgstr "SimplyConf mağazasına ulaşılamadı. Lütfen birazdan tekrar deneyin."
+
+#: inc/class-simplyconf-addon-installer.php:94
+msgid ""
+"We could not verify that license key. Please double-check it or contact "
+"support."
+msgstr ""
+"Bu lisans anahtarı doğrulanamadı. Lütfen anahtarı tekrar kontrol edin veya "
+"destek ekibiyle iletişime geçin."
+
+#: src/components/admin/appearance/Appearance.js:999
 msgid ""
 "We recommend exporting your current settings before resetting, so you can "
 "restore them later if needed."
@@ -5311,11 +5869,11 @@ msgstr ""
 "Yaşanan sorun için özür dileriz. Sayfa otomatik olarak yeniden yüklenecek "
 "veya tekrar deneyebilirsiniz."
 
-#: src/utils/userSettings.js:174
+#: src/utils/userSettings.js:227
 msgid "Weak"
 msgstr "Zayıf"
 
-#: src/components/frontend/auth/Login.js:143
+#: src/components/frontend/auth/Login.js:163
 msgid "Welcome Back"
 msgstr "Yeniden Hoş Geldiniz"
 
@@ -5332,7 +5890,7 @@ msgstr ""
 "Etkinleştirildiğinde, kabul edilen yazarların Ödemeler eklentisi tarafından "
 "yönetilen ücretli konferans kaydını tamamlaması gerekir."
 
-#: src/components/admin/users/Users.js:1257
+#: src/components/admin/users/Users.js:1273
 msgid "Why this approach?"
 msgstr "Neden bu yaklaşım?"
 
@@ -5340,15 +5898,15 @@ msgstr "Neden bu yaklaşım?"
 msgid "Word (DOC/DOCX)"
 msgstr "Word (DOC/DOCX)"
 
-#: src/components/shared/abstracts/AbstractView.js:1385
+#: src/components/shared/abstracts/AbstractView.js:1467
 msgid "Word Count"
 msgstr "Kelime Sayısı"
 
-#: src/components/admin/appearance/Appearance.js:244
+#: src/components/admin/appearance/Appearance.js:359
 msgid "WordPress Media Library not available"
 msgstr "WordPress Medya Kütüphanesi kullanılamıyor"
 
-#: src/components/admin/users/Users.js:1259
+#: src/components/admin/users/Users.js:1275
 msgid ""
 "WordPress provides robust user management with security features, email "
 "notifications, and proper user account handling. SimplyConf enhances this "
@@ -5377,8 +5935,8 @@ msgstr "WP Hesabı"
 #: src/components/admin/users/Users.js:238
 #: src/components/admin/users/ViewUser.js:55
 #: src/components/frontend/submissions/Submissions.js:667
-#: src/components/shared/abstracts/AbstractView.js:864
-#: src/components/shared/abstracts/AbstractView.js:1212
+#: src/components/shared/abstracts/AbstractView.js:946
+#: src/components/shared/abstracts/AbstractView.js:1294
 #: src/components/shared/customFields/CustomFieldsAdmin.js:266
 #: src/components/shared/customFields/CustomFieldsAdmin.js:272
 #: src/components/shared/customFields/CustomFieldsAdmin.js:278
@@ -5398,12 +5956,12 @@ msgstr "Evet, Kaldır"
 msgid "You are running version %s."
 msgstr "%s sürümünü kullanıyorsunuz."
 
-#: src/components/admin/licenses/Licenses.js:411
+#: src/components/admin/licenses/Licenses.js:661
 msgid "You can deactivate and transfer licenses between sites"
 msgstr ""
 "Lisansları devre dışı bırakabilir ve siteler arasında aktarabilirsiniz"
 
-#: src/components/admin/appearance/Appearance.js:809
+#: src/components/admin/appearance/Appearance.js:968
 msgid ""
 "You can export your current settings before applying a preset to restore "
 "them for later."
@@ -5411,7 +5969,7 @@ msgstr ""
 "Bir hazır ayarı uygulamadan önce, mevcut ayarlarınızı daha sonra geri "
 "yüklemek üzere dışa aktarabilirsiniz."
 
-#: src/components/shared/attachments/DocumentsStep.js:294
+#: src/components/shared/attachments/DocumentsStep.js:303
 msgid "You can upload up to %d more file(s)"
 msgstr "En fazla %d dosya daha yükleyebilirsiniz"
 
@@ -5421,8 +5979,8 @@ msgid "You do not have permission to do this."
 msgstr "Bunu yapmak için izniniz yok."
 
 #: src/components/admin/abstracts/Abstracts.js:237
-#: src/components/frontend/submissions/Submissions.js:875
-#: src/hooks/useAbstractFormState.js:363
+#: src/components/frontend/submissions/Submissions.js:878
+#: src/hooks/useAbstractFormState.js:399
 msgid "You have reached the maximum submission limit of %d %s for this event."
 msgstr "Bu Etkinlik için maksimum %d %s Başvuru sınırına ulaştınız."
 
@@ -5438,14 +5996,27 @@ msgstr "Tarayıcınız video oynatmayı desteklemiyor."
 msgid "Your dashboard page is set up and ready to use."
 msgstr "Kontrol paneli sayfanız kuruldu ve kullanıma hazır."
 
-#: src/components/admin/licenses/Licenses.js:245
+#: src/components/admin/licenses/Licenses.js:391
 msgid "Your license has expired. Please"
 msgstr "Lisansınızın süresi doldu. Lütfen"
 
-#: src/components/admin/appearance/Appearance.js:380
+#: src/components/shared/UpgradePrompt.js:133
+msgid "Your license key"
+msgstr "Lisans anahtarınız"
+
+#: src/components/admin/appearance/Appearance.js:495
 msgid "Your Organization Name"
 msgstr "Kuruluşunuzun Adı"
 
-#: src/components/frontend/auth/Register.js:336
+#: src/components/frontend/auth/Register.js:354
 msgid "your.email@example.com"
 msgstr "adiniz@ornek.com"
+
+#~ msgid "e.g., /dashboard or /profile"
+#~ msgstr "örn. /dashboard veya /profile"
+
+#~ msgid "Upload or enter the URL of your organization logo"
+#~ msgstr "Kuruluşunuzun logosunu yükleyin veya URL'sini girin"
+
+#~ msgid "URL where users are redirected after successful login"
+#~ msgstr "Kullanıcıların başarılı girişten sonra yönlendirileceği URL"

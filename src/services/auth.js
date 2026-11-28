@@ -1,4 +1,22 @@
 import axios from '@utils/axios';
+import { __ } from '@wordpress/i18n';
+
+// The auth routes always answer with a JSON object. Anything else (an HTML
+// page, an empty body) means another plugin on the site took over the
+// request, usually by redirecting it. Say so instead of failing silently.
+const unexpectedResponse = () =>
+	__(
+		'Sign-in could not be completed because the site sent back an unexpected page. Another plugin may be redirecting sign-ins. Please contact the site administrator.',
+		'simplyconf'
+	);
+
+const authResult = (resp) => {
+	const data = resp?.data;
+	if (data && typeof data === 'object' && !Array.isArray(data)) {
+		return data;
+	}
+	return { success: false, message: unexpectedResponse(), unexpected: true };
+};
 
 class AuthService {
 	async login({ username, password, recaptcha_token }) {
@@ -10,14 +28,15 @@ class AuthService {
 			event_id,
 		});
 
-		if (resp.data.success && resp.data.token) {
+		const data = authResult(resp);
+		if (data.success && data.token) {
 			// Store token in localStorage
-			localStorage.setItem('simplyconf_token', resp.data.token);
+			localStorage.setItem('simplyconf_token', data.token);
 			// Update axios default headers
-			axios.defaults.headers.common.Authorization = `Bearer ${resp.data.token}`;
+			axios.defaults.headers.common.Authorization = `Bearer ${data.token}`;
 		}
 
-		return resp.data;
+		return data;
 	}
 
 	async register({
@@ -38,17 +57,17 @@ class AuthService {
 			recaptcha_token,
 			event_id,
 		});
-		return resp.data;
+		return authResult(resp);
 	}
 
 	async forgotPassword(email) {
 		const resp = await axios.post('/auth/forgot', { email });
-		return resp.data;
+		return authResult(resp);
 	}
 
 	async resetPassword({ key, login, password }) {
 		const resp = await axios.post('/auth/reset', { key, login, password });
-		return resp.data;
+		return authResult(resp);
 	}
 
 	async logout() {

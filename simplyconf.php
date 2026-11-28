@@ -3,7 +3,7 @@
  * Plugin Name: SimplyConf
  * Plugin URI: https://simplyconf.com
  * Description: A lightweight and flexible conference submission and event management plugin for WordPress. Create events, accept submissions, manage users, and export submission data — all from your dashboard.
- * Version: 1.2.0
+ * Version: 1.3.0
  * Author: SimplyConf
  * Author URI: https://simplyconf.com
  * Text Domain: simplyconf
@@ -48,8 +48,8 @@ add_filter('plugin_row_meta', function ($links, $file) {
  */
 define('SIMPLYCONF_PATH', trailingslashit(plugin_dir_path(__FILE__)));
 define('SIMPLYCONF_URL', trailingslashit(plugins_url('/', __FILE__)));
-define('SIMPLYCONF_VERSION', '1.2.0');
-define('SIMPLYCONF_BUILD', '1.2.0-20261123.521d0a2');
+define('SIMPLYCONF_VERSION', '1.3.0');
+define('SIMPLYCONF_BUILD', '1.3.0-20261128.90df4b2');
 
 
 /**
@@ -127,6 +127,7 @@ function simplyconf_maybe_create_tables() {
 // load functions and actions
 require_once SIMPLYCONF_PATH . 'inc/helpers.php'; // Shared route utilities
 require_once SIMPLYCONF_PATH . 'inc/class-simplyconf-rate-limiter.php';
+require_once SIMPLYCONF_PATH . 'inc/class-simplyconf-debug.php'; // Debug mode + debug report
 require_once SIMPLYCONF_PATH . 'inc/functions.php';
 require_once SIMPLYCONF_PATH . 'inc/actions.php';
 require_once SIMPLYCONF_PATH . 'inc/addons.php';
@@ -443,6 +444,7 @@ function simplyconf_load_scripts() {
 			simplyconf_asset_version(SIMPLYCONF_PATH . 'dist/simplyconf.js', SIMPLYCONF_VERSION),
 			true
 		);
+		simplyconf_add_chunk_path( 'simplyconf-scripts' );
 
 		// Version modal toggle — enqueued here to avoid inline <script> in admin_footer output.
 		wp_add_inline_script( 'simplyconf-scripts', '(function(){var m=document.getElementById("simplyconf-version-modal"),l=document.getElementById("simplyconf-version-info"),c=document.getElementById("simplyconf-version-close");if(l){l.onclick=function(e){e.preventDefault();if(m)m.style.display="block";};}if(c){c.onclick=function(){if(m)m.style.display="none";};}window.addEventListener("click",function(e){if(e.target===m)m.style.display="none";});})();' );

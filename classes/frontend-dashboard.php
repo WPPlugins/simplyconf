@@ -116,6 +116,7 @@ class SimplyConf_Frontend_Dashboard {
 			simplyconf_asset_version( SIMPLYCONF_PATH . 'dist/simplyconf.js', SIMPLYCONF_VERSION ),
 			true
 		);
+		simplyconf_add_chunk_path( 'simplyconf' );
 		wp_enqueue_style('simplyconf-frontend', SIMPLYCONF_URL . 'assets/css/frontend.css', array(), SIMPLYCONF_VERSION);
 
 		// Load translations

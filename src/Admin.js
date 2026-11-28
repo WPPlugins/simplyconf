@@ -1,6 +1,7 @@
 import {
 	BarChartOutlined,
 	BgColorsOutlined,
+	BugOutlined,
 	CalendarOutlined,
 	CommentOutlined,
 	DashboardOutlined,
@@ -144,6 +145,11 @@ const Admin = () => {
 			label: __('Licenses', 'simplyconf'),
 			key: 'settings/licenses',
 			icon: <SafetyCertificateOutlined />,
+		});
+		settingsChildren.push({
+			label: __('Support', 'simplyconf'),
+			key: 'settings/support',
+			icon: <BugOutlined />,
 		});
 	}
 

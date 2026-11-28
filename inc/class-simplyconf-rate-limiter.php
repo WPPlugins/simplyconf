@@ -25,6 +25,7 @@ class SimplyConf_Rate_Limiter {
 		'register'    => array( 5, 3600 ),  // failures per attempted login + IP
 		'register_ip' => array( 50, 3600 ), // failures per IP, any login
 		'forgot'      => array( 5, 3600 ),  // requests per email + IP
+		'debug_client' => array( 60, 3600 ), // browser errors per IP, debug mode only
 	);
 
 	private static function enabled() {

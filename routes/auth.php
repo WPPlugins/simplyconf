@@ -103,12 +103,34 @@ class SimplyConf_Auth_Routes {
 
 		$removed_filters = $this->suspend_third_party_auth_filters();
 
+		// Some sites send failed logins to their own page from wp_login_failed
+		// (custom login pages, SSO setups: "/login/?login=failed"). Over REST
+		// that turned the answer into a redirect to an HTML page and the form
+		// showed "undefined" (BUG-F059). Keep every listener running (lockout
+		// plugins count failures there) but answer in JSON instead of
+		// following the redirect.
+		$this->guard_login_redirects( $username );
+
+		// Application passwords are for API clients, not this form. Because
+		// the form posts over REST, WordPress ran its application-password
+		// check too, and a mistyped password was reported as "an invalid
+		// application password" instead of "incorrect password".
+		$app_password_priority = has_filter( 'authenticate', 'wp_authenticate_application_password' );
+		if ( false !== $app_password_priority ) {
+			remove_filter( 'authenticate', 'wp_authenticate_application_password', $app_password_priority );
+		}
+
 		$user = wp_authenticate($username, $password);
+
+		if ( false !== $app_password_priority ) {
+			add_filter( 'authenticate', 'wp_authenticate_application_password', $app_password_priority, 3 );
+		}
 
 		// Restore removed filters
 		$this->restore_auth_filters($removed_filters);
 
 		if (is_wp_error($user)) {
+			$this->release_login_redirects();
 			SimplyConf_Rate_Limiter::hit( 'login', $username );
 			SimplyConf_Rate_Limiter::hit( 'login_ip' );
 			$message = $user->get_error_message();
@@ -132,25 +154,100 @@ class SimplyConf_Auth_Routes {
 		wp_set_current_user($user->ID);
 		wp_set_auth_cookie($user->ID, true);
 
+		// The answer is built before wp_login runs: a "redirect after login"
+		// plugin may redirect and exit there, and the guard then sends this.
+		$this->login_success = array(
+			'success' => true,
+			'token'   => SimplyConf_JWT_Auth::generate_token( $user->ID ),
+			'user'    => array(
+				'ID'           => $user->ID,
+				'display_name' => $user->display_name,
+				'email'        => $user->user_email,
+				'roles'        => $user->roles,
+				'status'       => 1,
+			),
+		);
+
 		// wp_signon() would fire this; setting the cookie directly does not.
 		// Plugins that record last login, cap concurrent sessions, or run
 		// post-login steps listen here — make this login look like any other.
 		do_action( 'wp_login', $user->user_login, $user );
 
-		// Generate JWT token
-		$token = SimplyConf_JWT_Auth::generate_token($user->ID);
+		$this->release_login_redirects();
 
-		return rest_ensure_response(
+		return rest_ensure_response( $this->login_success );
+	}
+
+	/** WP_Error from wp_login_failed during this REST login, if any. */
+	private $login_error = null;
+
+	/** Success payload once credentials pass, for a redirect during wp_login. */
+	private $login_success = null;
+
+	/** Username being signed in, for the rate limiter. */
+	private $login_username = '';
+
+	/**
+	 * Answer this REST login in JSON even if another plugin redirects.
+	 */
+	private function guard_login_redirects( $username ) {
+		$this->login_error    = null;
+		$this->login_success  = null;
+		$this->login_username = $username;
+		add_action( 'wp_login_failed', array( $this, 'capture_login_error' ), PHP_INT_MIN, 2 );
+		add_filter( 'wp_redirect', array( $this, 'answer_redirect_in_json' ), PHP_INT_MAX, 2 );
+	}
+
+	private function release_login_redirects() {
+		remove_action( 'wp_login_failed', array( $this, 'capture_login_error' ), PHP_INT_MIN );
+		remove_filter( 'wp_redirect', array( $this, 'answer_redirect_in_json' ), PHP_INT_MAX );
+	}
+
+	/**
+	 * @param string        $username Username tried.
+	 * @param WP_Error|null $error    Why it failed (WordPress 5.4+).
+	 */
+	public function capture_login_error( $username, $error = null ) {
+		$this->login_error = is_wp_error( $error ) ? $error : new WP_Error( 'login_failed', __( 'The username or password is incorrect.', 'simplyconf' ) );
+	}
+
+	/**
+	 * wp_redirect filter while a REST login runs: send the JSON answer the
+	 * form expects and stop, instead of redirecting to an HTML page.
+	 *
+	 * @param string $location Where another plugin wanted to send the visitor.
+	 * @return string Unchanged when no login is being guarded.
+	 */
+	public function answer_redirect_in_json( $location, $status = 302 ) {
+		$this->release_login_redirects();
+
+		if ( function_exists( 'simplyconf_debug_log' ) ) {
+			simplyconf_debug_log(
+				'login',
+				'Another plugin redirected a SimplyConf sign-in',
+				array(
+					'redirect_to' => esc_url_raw( (string) $location ),
+					'stage'       => $this->login_success ? 'after_login' : 'failed_login',
+					'error_code'  => $this->login_error ? $this->login_error->get_error_code() : '',
+				)
+			);
+		}
+
+		if ( $this->login_success ) {
+			wp_send_json( $this->login_success );
+		}
+
+		SimplyConf_Rate_Limiter::hit( 'login', $this->login_username );
+		SimplyConf_Rate_Limiter::hit( 'login_ip' );
+
+		$message = $this->login_error ? wp_strip_all_tags( $this->login_error->get_error_message() ) : '';
+		if ( '' === trim( $message ) ) {
+			$message = __( 'Sign-in failed. Check your username and password and try again.', 'simplyconf' );
+		}
+		wp_send_json(
 			array(
-				'success' => true,
-				'token'   => $token,
-				'user'    => array(
-					'ID'           => $user->ID,
-					'display_name' => $user->display_name,
-					'email'        => $user->user_email,
-					'roles'        => $user->roles,
-					'status'       => 1,
-				),
+				'success' => false,
+				'message' => $message,
 			)
 		);
 	}
