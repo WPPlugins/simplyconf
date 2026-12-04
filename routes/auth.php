@@ -469,9 +469,17 @@ class SimplyConf_Auth_Routes {
 
 	/**
 	 * If Jetpack Brute Force Protection has blocked this IP, a message for
-	 * the user; otherwise ''. Jetpack normally answers a blocked login with a
-	 * math challenge rendered on wp-login.php; solving it there sets a cookie
-	 * that also clears this form.
+	 * the user; otherwise ''. On wp-login.php Jetpack answers a blocked IP
+	 * with a math question; solving it there sets the jpp_math_pass cookie,
+	 * which also clears this form.
+	 *
+	 * check_login_ability() is not the block test: it returns true for a
+	 * blocked IP (it only queues the math question), and false when Jetpack
+	 * cannot reach its protection service. In that second case Jetpack asks
+	 * wp-login.php's form for a math answer but lets every other sign-in
+	 * through, so this form does too; SimplyConf's own rate limits still
+	 * apply. Treating it as a block locked everyone out of sites whose
+	 * Jetpack could not reach the service, such as WordPress.com (BUG-F063).
 	 *
 	 * @return string
 	 */
@@ -482,7 +490,23 @@ class SimplyConf_Auth_Routes {
 		}
 		try {
 			$protect = $class::instance();
-			if ( ! method_exists( $protect, 'check_login_ability' ) || $protect->check_login_ability( true ) ) {
+			foreach ( array( 'check_login_ability', 'get_cached_status', 'get_transient' ) as $method ) {
+				if ( ! method_exists( $protect, $method ) ) {
+					return '';
+				}
+			}
+			// Jetpack's allow list and private networks are never blocked.
+			if ( method_exists( $protect, 'is_current_ip_allowed' ) && $protect->is_current_ip_allowed() ) {
+				return '';
+			}
+			// Looks the IP up and caches its status; exits for a hard block.
+			$protect->check_login_ability( true );
+			if ( 'blocked' !== $protect->get_cached_status() ) {
+				return '';
+			}
+			// Answered the math question on wp-login.php already.
+			$pass = isset( $_COOKIE['jpp_math_pass'] ) ? sanitize_key( wp_unslash( $_COOKIE['jpp_math_pass'] ) ) : '';
+			if ( '' !== $pass && (int) $protect->get_transient( 'jpp_math_pass_' . $pass ) > 0 ) {
 				return '';
 			}
 		} catch ( \Throwable $e ) {

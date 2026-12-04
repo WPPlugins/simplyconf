@@ -3,7 +3,7 @@ Contributors: kevonadonis
 Tags: conference, academic, abstracts, peer-review, submissions
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -107,6 +107,9 @@ Yes. Visit [simplyconf.com](https://simplyconf.com) for the managed hosted versi
 4. Export options for CSV, PDF abstract books, and conference programs
 
 == Changelog ==
+
+= 1.3.1 - 2026-12-03 =
+* Fix - Sign-ins through the SimplyConf form no longer fail with "Jetpack has temporarily blocked sign-ins" on WordPress.com and other sites where Jetpack can't reach its protection service.
 
 = 1.3.0 - 2026-11-28 =
 * New - Debug report under Settings > Support: turn on debug mode, repeat the problem, and copy the report into your support ticket. Passwords and keys are never included.
