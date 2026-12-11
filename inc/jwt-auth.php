@@ -52,13 +52,17 @@ class SimplyConf_JWT_Auth {
 			return false;
 		}
 
-		// Check expiration
-		if (isset($payload['exp']) && $payload['exp'] < time()) {
+		// Every token we issue has an expiry; one without is not ours or
+		// was tampered with, and must not live forever (checklist 16).
+		if ( ! isset( $payload['exp'] ) || ! is_numeric( $payload['exp'] ) || (int) $payload['exp'] < time() ) {
 			return false;
 		}
 
-		// Return user ID
-		return isset($payload['user_id']) ? (int) $payload['user_id'] : false;
+		if ( empty( $payload['user_id'] ) || ! is_numeric( $payload['user_id'] ) ) {
+			return false;
+		}
+
+		return (int) $payload['user_id'];
 	}
 
 	/**
@@ -112,14 +116,21 @@ class SimplyConf_JWT_Auth {
 		);
 		$signature_check = self::base64url_encode($signature);
 
-		if ($signature_check !== $signature_encoded) {
+		// Constant-time comparison, so the signature can't be guessed byte by
+		// byte from response timing (checklist 16).
+		if ( ! is_string( $signature_encoded ) || ! hash_equals( $signature_check, $signature_encoded ) ) {
 			return false;
 		}
 
-		// Decode payload
+		// Only HS256 is issued; refuse anything else (e.g. "alg": "none").
+		$header = json_decode( self::base64url_decode( $header_encoded ), true );
+		if ( ! is_array( $header ) || ( $header['alg'] ?? '' ) !== 'HS256' ) {
+			return false;
+		}
+
 		$payload = json_decode(self::base64url_decode($payload_encoded), true);
 
-		return $payload;
+		return is_array( $payload ) ? $payload : false;
 	}
 
 	/**

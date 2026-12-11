@@ -68,7 +68,9 @@ axiosInstance.interceptors.request.use(
 		const knownLoggedOut =
 			flag === '' || flag === false || flag === '0' || flag === 0;
 		const hasSession = currentToken || !knownLoggedOut;
-		if (hasSession && window.simplyconf?.nonce) {
+		// A retry after "Cookie check failed" must go without the nonce, or
+		// this would put the stale one straight back.
+		if (hasSession && window.simplyconf?.nonce && !config._nonceRetry) {
 			config.headers['X-WP-Nonce'] = window.simplyconf.nonce;
 		}
 		return config;

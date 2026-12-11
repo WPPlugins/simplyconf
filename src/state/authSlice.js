@@ -43,6 +43,11 @@ export const login = createAsyncThunk(
 			// Check if login was actually successful
 			if (!result.success) {
 				dispatch(clearProgress());
+				// Two-factor accounts finish signing in on wp-login.php, which
+				// sends them back to this page afterwards.
+				if (result.two_factor && result.login_url) {
+					window.location.assign(result.login_url);
+				}
 				return rejectWithValue(stripHtml(result.message) || 'Login failed');
 			}
 
@@ -297,7 +302,8 @@ const authSlice = createSlice({
 			})
 			.addCase(forgotPassword.fulfilled, (state, _action) => {
 				state.isLoading = false;
-				state.successMessage = 'Password reset email sent!';
+				state.successMessage =
+					'If an account exists for that email, we have sent a link to reset the password.';
 			})
 			.addCase(forgotPassword.rejected, (state, action) => {
 				state.isLoading = false;

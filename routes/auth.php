@@ -131,6 +131,13 @@ class SimplyConf_Auth_Routes {
 
 		if (is_wp_error($user)) {
 			$this->release_login_redirects();
+			// A two-factor plugin refused this login because the form can't
+			// ask for the code. The password was right, so send the person to
+			// wp-login.php to finish there, and back to this page afterwards.
+			$handoff = $this->two_factor_handoff( $username, $password, $params['redirect_to'] ?? '' );
+			if ( $handoff ) {
+				return rest_ensure_response( $handoff );
+			}
 			SimplyConf_Rate_Limiter::hit( 'login', $username );
 			SimplyConf_Rate_Limiter::hit( 'login_ip' );
 			$message = $user->get_error_message();
@@ -176,6 +183,82 @@ class SimplyConf_Auth_Routes {
 		$this->release_login_redirects();
 
 		return rest_ensure_response( $this->login_success );
+	}
+
+	/**
+	 * Hand a two-factor account off to wp-login.php (checklist 44, #101).
+	 *
+	 * The form signs in over REST and has no step for a two-factor code, so
+	 * two-factor plugins refuse it (WP 2FA: "Error: API login for user
+	 * disabled."). Only when the password is right and the account really
+	 * uses two-factor does the answer say so; a wrong password gets the
+	 * normal error, so the form never reveals which accounts use two-factor.
+	 * The two-factor check itself is never skipped: it runs on wp-login.php.
+	 *
+	 * @param string $username    Username or email from the form.
+	 * @param string $password    Password from the form.
+	 * @param string $redirect_to Page to return to; this site only.
+	 * @return array|null Hand-off answer, or null to report the error as is.
+	 */
+	private function two_factor_handoff( $username, $password, $redirect_to ) {
+		$user = get_user_by( 'login', $username );
+		if ( ! $user && is_email( $username ) ) {
+			$user = get_user_by( 'email', $username );
+		}
+		if ( ! $user || ! wp_check_password( $password, $user->user_pass, $user->ID ) ) {
+			return null;
+		}
+		if ( ! $this->user_uses_two_factor( $user ) ) {
+			return null;
+		}
+
+		$back = wp_validate_redirect( esc_url_raw( (string) $redirect_to ), home_url( '/' ) );
+
+		return array(
+			'success'    => false,
+			'two_factor' => true,
+			'login_url'  => wp_login_url( $back ),
+			'message'    => __( 'This account uses two-step verification. Taking you to the sign-in page to enter your code…', 'simplyconf' ),
+		);
+	}
+
+	/**
+	 * Whether a two-factor plugin has the user enrolled.
+	 *
+	 * Knows WP 2FA (tested), Two Factor and Wordfence Login Security. Other
+	 * plugins can answer through the simplyconf_user_uses_two_factor filter.
+	 *
+	 * @param WP_User $user The account.
+	 * @return bool
+	 */
+	private function user_uses_two_factor( $user ) {
+		$uses = false;
+
+		$wp2fa = '\\WP2FA\\Admin\\Helpers\\User_Helper';
+		if ( class_exists( $wp2fa ) && method_exists( $wp2fa, 'is_user_using_two_factor' ) ) {
+			$uses = (bool) $wp2fa::is_user_using_two_factor( $user );
+		}
+
+		if ( ! $uses && class_exists( 'Two_Factor_Core' ) && method_exists( 'Two_Factor_Core', 'is_user_using_two_factor' ) ) {
+			$uses = (bool) Two_Factor_Core::is_user_using_two_factor( $user->ID );
+		}
+
+		$wordfence = '\\WordfenceLS\\Controller_Users';
+		if ( ! $uses && class_exists( $wordfence ) && method_exists( $wordfence, 'shared' ) ) {
+			$users = $wordfence::shared();
+			if ( method_exists( $users, 'has_2fa_active' ) ) {
+				$uses = (bool) $users->has_2fa_active( $user );
+			}
+		}
+
+		/**
+		 * Filters whether the SimplyConf sign-in form hands this account off to
+		 * wp-login.php for its two-factor step.
+		 *
+		 * @param bool    $uses Whether a known two-factor plugin has the user enrolled.
+		 * @param WP_User $user The account.
+		 */
+		return (bool) apply_filters( 'simplyconf_user_uses_two_factor', $uses, $user );
 	}
 
 	/** WP_Error from wp_login_failed during this REST login, if any. */
@@ -346,11 +429,22 @@ class SimplyConf_Auth_Routes {
 		}
 		SimplyConf_Rate_Limiter::hit( 'forgot', $email );
 
+		// Same answer whether or not the email has an account, so the form
+		// can't be used to find out who is registered (checklist 12).
+		$neutral = array(
+			'success' => true,
+			'message' => __( 'If an account exists for that email, we have sent a link to reset the password.', 'simplyconf' ),
+		);
+
 		$user = get_user_by('email', $email);
 		if ( ! $user) {
-			return rest_ensure_response(array( 'success' => false, 'message' => 'User not found.' ));
+			return rest_ensure_response( $neutral );
 		}
 		$reset_key = get_password_reset_key($user);
+		if ( is_wp_error( $reset_key ) ) {
+			// Resets disallowed for this user (allow_password_reset filter).
+			return rest_ensure_response( $neutral );
+		}
 
 		// get_password_reset_key() fires the 'retrieve_password_key' action,
 		// which the emails addon hooks into to send a branded reset email.
@@ -360,7 +454,7 @@ class SimplyConf_Auth_Routes {
 			wp_mail($user->user_email, 'Password Reset', "Reset your password: $reset_url");
 		}
 
-		return rest_ensure_response(array( 'success' => true ));
+		return rest_ensure_response( $neutral );
 	}
 	public function reset( $req ) {
 		$params = $req->get_json_params();

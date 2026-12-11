@@ -248,7 +248,26 @@ class SimplyConf_Event_Routes {
 		$data = apply_filters('simplyconf_create_event', $data);
 		$data['modified'] = current_time('mysql');
 
-		$wpdb->update($this->events_tbl, $data, array( 'event_id' => $id ));
+		// Same 8-character limit as on create (#93).
+		if ( isset( $data['initials'] ) && mb_strlen( (string) $data['initials'] ) > 8 ) {
+			return new WP_Error(
+				'invalid_initials',
+				__( 'Initials can be at most 8 characters, for example ICHR27.', 'simplyconf' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		// A refused update used to answer with the unchanged row, as if saved.
+		if ( false === $wpdb->update($this->events_tbl, $data, array( 'event_id' => $id )) ) {
+			return new WP_Error(
+				'event_update_failed',
+				$wpdb->last_error
+					/* translators: %s: database error message */
+					? sprintf( __( 'The event could not be saved: %s', 'simplyconf' ), $wpdb->last_error )
+					: __( 'The event could not be saved. Check that every field is filled in correctly.', 'simplyconf' ),
+				array( 'status' => 500 )
+			);
+		}
 		$event = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$this->events_tbl} WHERE event_id = %d", $id));
 
 		/**

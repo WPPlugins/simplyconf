@@ -3,7 +3,7 @@
  * Plugin Name: SimplyConf
  * Plugin URI: https://simplyconf.com
  * Description: A lightweight and flexible conference submission and event management plugin for WordPress. Create events, accept submissions, manage users, and export submission data — all from your dashboard.
- * Version: 1.3.1
+ * Version: 1.3.2
  * Author: SimplyConf
  * Author URI: https://simplyconf.com
  * Text Domain: simplyconf
@@ -48,8 +48,8 @@ add_filter('plugin_row_meta', function ($links, $file) {
  */
 define('SIMPLYCONF_PATH', trailingslashit(plugin_dir_path(__FILE__)));
 define('SIMPLYCONF_URL', trailingslashit(plugins_url('/', __FILE__)));
-define('SIMPLYCONF_VERSION', '1.3.1');
-define('SIMPLYCONF_BUILD', '1.3.1-20261203.b8132a9');
+define('SIMPLYCONF_VERSION', '1.3.2');
+define('SIMPLYCONF_BUILD', '1.3.2-20261211.f863b8a');
 
 
 /**
@@ -111,6 +111,29 @@ function simplyconf_activate_new_site( $new_site, $args ) {
 // Runtime migration — creates tables on sub-sites cloned from a WP Ultimo template
 // (template cloning copies active_plugins but doesn't trigger activation hooks)
 add_action('init', 'simplyconf_maybe_create_tables');
+
+/**
+ * Hide the WordPress toolbar from participants when the event asks for it
+ * (Users > Settings > Hide WordPress Toolbar, Answyr #95). Only users who
+ * can't edit posts are affected; admins and editors keep their toolbar.
+ *
+ * @param bool $show Whether WordPress would show the toolbar.
+ * @return bool
+ */
+function simplyconf_maybe_hide_admin_bar( $show ) {
+	if ( ! $show || ! is_user_logged_in() || current_user_can( 'edit_posts' ) ) {
+		return $show;
+	}
+	if ( ! function_exists( 'simplyconf_get_current_event_id' ) || ! class_exists( 'SimplyConf_DB' ) ) {
+		return $show;
+	}
+	$event_id = simplyconf_get_current_event_id();
+	if ( ! $event_id ) {
+		return $show;
+	}
+	return '1' === (string) simplyconf_get_setting( 'hide_admin_bar', $event_id, 'user' ) ? false : $show;
+}
+add_filter('show_admin_bar', 'simplyconf_maybe_hide_admin_bar', 20);
 function simplyconf_maybe_create_tables() {
 	if ( ! class_exists('SimplyConf_DB') ) {
 		return;

@@ -66,6 +66,57 @@ class SimplyConf_Migrations {
             self::migrate_auto_link_authors_category();
             self::set_migration_version('1.8.0');
         }
+
+        if (version_compare($current_version, '1.9.0', '<')) {
+            self::migrate_hide_admin_bar_setting();
+            self::set_migration_version('1.9.0');
+        }
+    }
+
+    /**
+     * Migration: add the "Hide WordPress Toolbar" user setting (off) to every
+     * event that doesn't have it (Answyr #95).
+     */
+    private static function migrate_hide_admin_bar_setting() {
+        global $wpdb;
+
+        if (!class_exists('SimplyConf_DB')) {
+            require_once SIMPLYCONF_PATH . 'inc/database.php';
+        }
+
+        $events_table   = SimplyConf_DB::get_table('events');
+        $settings_table = SimplyConf_DB::get_table('settings');
+
+        $events = $wpdb->get_results("SELECT event_id FROM $events_table");
+        if (empty($events)) {
+            return;
+        }
+
+        foreach ($events as $event) {
+            $existing = $wpdb->get_var($wpdb->prepare(
+                "SELECT setting_id FROM $settings_table WHERE event_id = %d AND name = %s",
+                $event->event_id,
+                'hide_admin_bar'
+            ));
+            if ($existing) {
+                continue;
+            }
+            $wpdb->insert(
+                $settings_table,
+                array(
+                    'event_id'      => $event->event_id,
+                    'category'      => 'user',
+                    'name'          => 'hide_admin_bar',
+                    'label'         => 'Hide WordPress Toolbar',
+                    'type'          => 'boolean',
+                    'value'         => 0,
+                    'default_value' => 0,
+                    'description'   => 'Hide the WordPress toolbar on the site for signed-in participants (users who cannot edit posts).',
+                    'autoload'      => 0,
+                    'order'         => 99,
+                )
+            );
+        }
     }
 
     /**

@@ -27,12 +27,29 @@ function simplyconf_create_event( $data ) {
 	// Apply filter for extensibility
 	$data = apply_filters('simplyconf_create_event', $data);
 
+	// The initials column holds 8 characters; $wpdb->insert() refuses a longer
+	// value, which used to surface only as "Failed to create event" (#93).
+	if ( isset( $data['initials'] ) && mb_strlen( (string) $data['initials'] ) > 8 ) {
+		return new WP_Error(
+			'invalid_initials',
+			__( 'Initials can be at most 8 characters, for example ICHR27.', 'simplyconf' ),
+			array( 'status' => 400 )
+		);
+	}
+
 	// Insert event
 	$events_table = SimplyConf_DB::get_table('events');
 	$result       = $wpdb->insert($events_table, $data);
 
 	if ( ! $result) {
-		return new WP_Error('event_creation_failed', 'Failed to create event', array( 'status' => 500 ));
+		return new WP_Error(
+			'event_creation_failed',
+			$wpdb->last_error
+				/* translators: %s: database error message */
+				? sprintf( __( 'The event could not be saved: %s', 'simplyconf' ), $wpdb->last_error )
+				: __( 'The event could not be saved. Check that every field is filled in correctly.', 'simplyconf' ),
+			array( 'status' => 500 )
+		);
 	}
 
 	$event_id = $wpdb->insert_id;

@@ -3,7 +3,7 @@ Contributors: kevonadonis
 Tags: conference, academic, abstracts, peer-review, submissions
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -83,6 +83,10 @@ The `npm run build:skip-lint` command runs webpack in production mode, which min
 
 == Frequently Asked Questions ==
 
+= Does deleting the plugin delete my conference data? =
+
+No. Deleting SimplyConf from the Plugins screen keeps your events, abstracts, reviews, registrations and settings, so you can reinstall without losing anything. To remove all SimplyConf data when you delete the plugin, first add `define( 'SIMPLYCONF_REMOVE_ALL_DATA', true );` to wp-config.php (or run `wp option update simplyconf_remove_data_on_uninstall 1`). Pages SimplyConf created and files in your media library are not removed.
+
 = Can I customize the submission form? =
 
 Yes. SimplyConf includes 25+ custom field types with conditional logic. You can create admin-only fields, frontend-only fields, or fields visible in both contexts.
@@ -107,6 +111,14 @@ Yes. Visit [simplyconf.com](https://simplyconf.com) for the managed hosted versi
 4. Export options for CSV, PDF abstract books, and conference programs
 
 == Changelog ==
+
+= 1.3.2 - 2026-12-11 =
+* New - Accounts that use two-step verification (WP 2FA, Two Factor, Wordfence Login Security) are taken to the WordPress sign-in page to enter their code, then straight back to the conference page.
+* New - "Hide WordPress Toolbar" setting under Users > Settings hides the toolbar from participants.
+* Fix - Signing in again after signing out no longer fails with "Cookie check failed".
+* Fix - Create Event and Edit Event now say why an event couldn't be saved, and Initials are limited to 8 characters.
+* Security - The forgot-password form no longer reveals whether an email has an account, and sign-in tokens are checked more strictly.
+* Tweak - Deleting the plugin keeps your data unless you opt in to removing it (see the FAQ).
 
 = 1.3.1 - 2026-12-03 =
 * Fix - Sign-ins through the SimplyConf form no longer fail with "Jetpack has temporarily blocked sign-ins" on WordPress.com and other sites where Jetpack can't reach its protection service.

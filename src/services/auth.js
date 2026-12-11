@@ -26,6 +26,9 @@ class AuthService {
 			password,
 			recaptcha_token,
 			event_id,
+			// Where to come back to if the account needs its two-factor step
+			// on wp-login.php.
+			redirect_to: window.location.href,
 		});
 
 		const data = authResult(resp);
@@ -82,6 +85,15 @@ class AuthService {
 		// Now clear client-side auth state
 		localStorage.removeItem('simplyconf_token');
 		axios.defaults.headers.common.Authorization = undefined;
+
+		// The page was rendered for the signed-in user: its REST nonce belongs
+		// to the session that just ended. Sent with the next sign-in it fails
+		// with "Cookie check failed" (Answyr #95). Treat the page as signed out
+		// from here; a successful sign-in reloads it with a fresh nonce.
+		if (window.simplyconf) {
+			window.simplyconf.isLoggedIn = false;
+			window.simplyconf.nonce = '';
+		}
 
 		return { success: true };
 	}

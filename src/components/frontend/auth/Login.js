@@ -111,7 +111,12 @@ const Login = ({ onLogin, followLoginRedirect = true }) => {
 	const handleForgot = (values) => {
 		dispatch(forgotPassword(values.email)).then((res) => {
 			if (res.meta.requestStatus === 'fulfilled') {
-				showSuccess(__('Password reset email sent!', 'simplyconf'));
+				showSuccess(
+					__(
+						'If an account exists for that email, we have sent a link to reset the password.',
+						'simplyconf'
+					)
+				);
 				switchFormType('login');
 			}
 		});

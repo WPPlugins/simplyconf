@@ -5,6 +5,7 @@ import {
 } from '@ant-design/icons';
 import FormSection from '@shared/FormSection';
 import { createEvent } from '@state/eventSlice';
+import { showError } from '@utils/feedback';
 import { __ } from '@wordpress/i18n';
 import { Col, DatePicker, Form, Input, Row, Switch } from 'antd';
 import PropTypes from 'prop-types';
@@ -22,8 +23,16 @@ const CreateEvent = ({ onClose }) => {
 			deadline: formData.deadline?.format('YYYY-MM-DD'),
 			review_deadline: formData.review_deadline?.format('YYYY-MM-DD') || null,
 		};
-		await dispatch(createEvent(payload));
-		onClose();
+		// Close only when the event was saved; otherwise keep the form and its
+		// values, and say why (Answyr #93).
+		const res = await dispatch(createEvent(payload));
+		if (createEvent.fulfilled.match(res)) {
+			onClose();
+			return;
+		}
+		showError(
+			res.payload || __('The event could not be created.', 'simplyconf')
+		);
 	};
 
 	const onFinishFailed = (errorInfo) => {
@@ -63,9 +72,13 @@ const CreateEvent = ({ onClose }) => {
 								required: true,
 								message: __('Please enter the event initials', 'simplyconf'),
 							},
+							{
+								max: 8,
+								message: __('At most 8 characters', 'simplyconf'),
+							},
 						]}
 					>
-						<Input placeholder={__('Initials', 'simplyconf')} />
+						<Input placeholder={__('Initials', 'simplyconf')} maxLength={8} />
 					</Form.Item>
 				</Col>
 			</Row>

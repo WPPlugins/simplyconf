@@ -169,6 +169,34 @@ const RegistrationSettingsPanel = () => (
 					</Row>
 				</Card>
 			</Col>
+			<Col xs={24} md={12}>
+				<Card key='hide_admin_bar' className='simplyconf-settings-card'>
+					<Row justify='space-between' align='middle'>
+						<Col flex='auto'>
+							<div>
+								<Text strong>{__('Hide WordPress Toolbar', 'simplyconf')}</Text>
+								<div>
+									<Text type='secondary' style={{ fontSize: '12px' }}>
+										{__(
+											'Hide the black WordPress toolbar for signed-in participants (users who cannot edit posts). Admins and editors keep it.',
+											'simplyconf'
+										)}
+									</Text>
+								</div>
+							</div>
+						</Col>
+						<Col>
+							<Form.Item
+								name='hide_admin_bar'
+								valuePropName='checked'
+								style={{ marginBottom: 0 }}
+							>
+								<Switch />
+							</Form.Item>
+						</Col>
+					</Row>
+				</Card>
+			</Col>
 		</Row>
 	</>
 );

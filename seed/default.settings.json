@@ -249,6 +249,14 @@
 	},
 	{
 		"category": "user",
+		"name": "hide_admin_bar",
+		"label": "Hide WordPress Toolbar",
+		"type": "boolean",
+		"default_value": 0,
+		"description": "Hide the WordPress toolbar on the site for signed-in participants (users who cannot edit posts)."
+	},
+	{
+		"category": "user",
 		"name": "password_min_length",
 		"label": "Minimum Password Length",
 		"type": "number",

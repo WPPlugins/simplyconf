@@ -5,6 +5,7 @@ import {
 } from '@ant-design/icons';
 import FormSection from '@shared/FormSection';
 import { updateEvent } from '@state/eventSlice';
+import { showError } from '@utils/feedback';
 import { __ } from '@wordpress/i18n';
 import { Col, DatePicker, Form, Input, Row, Switch } from 'antd';
 import dayjs from 'dayjs';
@@ -52,8 +53,12 @@ const EditEvent = ({ eventId, onClose }) => {
 			deadline: formData.deadline?.format('YYYY-MM-DD'),
 			review_deadline: formData.review_deadline?.format('YYYY-MM-DD') || null,
 		};
-		await dispatch(updateEvent({ eventId, payload }));
-		onClose();
+		const res = await dispatch(updateEvent({ eventId, payload }));
+		if (updateEvent.fulfilled.match(res)) {
+			onClose();
+			return;
+		}
+		showError(res.payload || __('The event could not be saved.', 'simplyconf'));
 	};
 
 	const onFinishFailed = (errorInfo) => {
@@ -99,9 +104,16 @@ const EditEvent = ({ eventId, onClose }) => {
 											'simplyconf'
 										),
 									},
+									{
+										max: 8,
+										message: __('At most 8 characters', 'simplyconf'),
+									},
 								]}
 							>
-								<Input placeholder={__('Initials', 'simplyconf')} />
+								<Input
+									placeholder={__('Initials', 'simplyconf')}
+									maxLength={8}
+								/>
 							</Form.Item>
 						</Col>
 					</Row>
